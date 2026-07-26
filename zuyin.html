@@ -184,7 +184,7 @@
       font-weight: bold; border-radius: 10px; cursor: pointer; height: 52px; white-space: nowrap;
     }
 
-    /* 螢幕注音虛擬鍵盤樣式 */
+    /* 原版螢幕注音虛擬鍵盤樣式 */
     .keyboard-container {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; margin-top: 10px;
     }
@@ -336,63 +336,63 @@
         </div>
 
         <div class="user-input-container">
-          <input type="text" class="user-input-input" id="userInputDisplay" placeholder="點選下方鍵盤輸入..." readonly />
+          <input type="text" class="user-input-input" id="userInputDisplay" placeholder="點選下方鍵盤輸入..." />
           <button class="btn-submit-answer" onclick="checkAnswer()">送出 ✔</button>
         </div>
 
         <div class="keyboard-container" id="virtualKeyboard">
           <div class="keyboard-row">
-            <button class="key-btn" onclick="pressSymbol('ㄅ')">ㄅ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄉ')">ㄉ</button>
-            <button class="key-btn" onclick="pressSymbol('ˇ')">ˇ</button>
-            <button class="key-btn" onclick="pressSymbol('ˋ')">ˋ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄓ')">ㄓ</button>
-            <button class="key-btn" onclick="pressSymbol('ˊ')">ˊ</button>
-            <button class="key-btn" onclick="pressSymbol('˙')">˙</button>
-            <button class="key-btn" onclick="pressSymbol('ㄚ')">ㄚ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄞ')">ㄞ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄢ')">ㄢ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄅ')">ㄅ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄉ')">ㄉ</button>
+            <button class="key-btn tone" onmousedown="event.preventDefault(); pressSymbol('ˇ')">ˇ</button>
+            <button class="key-btn tone" onmousedown="event.preventDefault(); pressSymbol('ˋ')">ˋ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄓ')">ㄓ</button>
+            <button class="key-btn tone" onmousedown="event.preventDefault(); pressSymbol('ˊ')">ˊ</button>
+            <button class="key-btn tone" onmousedown="event.preventDefault(); pressSymbol('˙')">˙</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄚ')">ㄚ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄞ')">ㄞ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄢ')">ㄢ</button>
           </div>
           <div class="keyboard-row">
-            <button class="key-btn" onclick="pressSymbol('ㄆ')">ㄆ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄊ')">ㄊ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄍ')">ㄍ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄐ')">ㄐ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄔ')">ㄔ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄗ')">ㄗ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄧ')">ㄧ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄛ')">ㄛ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄟ')">ㄟ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄣ')">ㄣ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄆ')">ㄆ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄊ')">ㄊ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄍ')">ㄍ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄐ')">ㄐ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄔ')">ㄔ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄗ')">ㄗ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄧ')">ㄧ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄛ')">ㄛ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄟ')">ㄟ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄣ')">ㄣ</button>
           </div>
           <div class="keyboard-row">
-            <button class="key-btn" onclick="pressSymbol('ㄇ')">ㄇ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄋ')">ㄋ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄎ')">ㄎ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄑ')">ㄑ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄕ')">ㄕ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄘ')">ㄘ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄨ')">ㄨ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄜ')">ㄜ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄠ')">ㄠ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄤ')">ㄤ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄇ')">ㄇ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄋ')">ㄋ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄎ')">ㄎ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄑ')">ㄑ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄕ')">ㄕ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄘ')">ㄘ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄨ')">ㄨ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄜ')">ㄜ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄠ')">ㄠ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄤ')">ㄤ</button>
           </div>
           <div class="keyboard-row">
-            <button class="key-btn" onclick="pressSymbol('ㄈ')">ㄈ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄌ')">ㄌ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄏ')">ㄏ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄒ')">ㄒ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄖ')">ㄖ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄙ')">ㄙ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄩ')">ㄩ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄝ')">ㄝ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄡ')">ㄡ</button>
-            <button class="key-btn" onclick="pressSymbol('ㄥ')">ㄥ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄈ')">ㄈ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄌ')">ㄌ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄏ')">ㄏ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄒ')">ㄒ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄖ')">ㄖ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄙ')">ㄙ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄩ')">ㄩ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄝ')">ㄝ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄡ')">ㄡ</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄥ')">ㄥ</button>
           </div>
           <div class="keyboard-row">
-            <button class="key-btn tone" onclick="pressSymbol('ㄦ')">ㄦ</button>
-            <button class="key-btn tone" onclick="pressSymbol(' ')">␣ 空格</button>
-            <button class="key-btn action" onclick="pressBackspace()">⌫ 刪除</button>
+            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄦ')">ㄦ</button>
+            <button class="key-btn tone" onmousedown="event.preventDefault(); pressSymbol(' ')">␣ 空格</button>
+            <button class="key-btn action" onmousedown="event.preventDefault(); pressBackspace()">⌫ 刪除</button>
           </div>
         </div>
         
@@ -614,7 +614,7 @@
       // 在游標位置插入字元
       input.value = input.value.substring(0, startPos) + sym + input.value.substring(endPos);
       
-      // 將游標移到剛插入符號的後面，並保持 focus 焦點
+      // 將游標移到剛插入符號的後面，並保持聚焦
       const newPos = startPos + sym.length;
       input.setSelectionRange(newPos, newPos);
       input.focus();
@@ -629,11 +629,11 @@
       const endPos = input.selectionEnd ?? input.value.length;
 
       if (startPos !== endPos) {
-        // 如果有選取範圍，直接刪除選取的範圍
+        // 選取範圍刪除
         input.value = input.value.substring(0, startPos) + input.value.substring(endPos);
         input.setSelectionRange(startPos, startPos);
       } else if (startPos > 0) {
-        // 刪除游標前的一個字元
+        // 刪除游標前一個字元
         input.value = input.value.substring(0, startPos - 1) + input.value.substring(startPos);
         input.setSelectionRange(startPos - 1, startPos - 1);
       }
