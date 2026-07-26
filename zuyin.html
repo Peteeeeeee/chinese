@@ -171,7 +171,14 @@
     .meaning-box { display: none; margin-top: 10px; padding: 10px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; color: #166534; font-size: 15px; text-align: center; font-weight: 500; }
     .meaning-box.active { display: block; }
 
-    .user-input-box { font-size: 26px; font-weight: bold; letter-spacing: 6px; min-height: 46px; background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #0f172a; margin-bottom: 10px; }
+    .user-input-input {
+      font-size: 26px; font-weight: bold; letter-spacing: 6px; min-height: 46px; 
+      width: 100%; box-sizing: border-box; text-align: center;
+      background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 8px; 
+      color: #0f172a; margin-bottom: 10px; outline: none; font-family: inherit;
+    }
+    .user-input-input:focus { border-color: var(--primary); background: #ffffff; }
+
     .keyboard-container { display: flex; flex-direction: column; gap: 6px; width: 100%; }
     .kb-row { display: flex; gap: 4px; justify-content: center; width: 100%; }
     .key-btn {
@@ -320,7 +327,8 @@
           <div class="meaning-box" id="meaningDisplay"></div>
         </div>
 
-        <div class="user-input-box" id="userInputDisplay"></div>
+        <input type="text" class="user-input-input" id="userInputDisplay" placeholder="點擊此處輸入注音..." autocomplete="off" />
+        
         <div class="message" id="resultMessage"></div>
         <div class="keyboard-container" id="keyboard"></div>
       </div>
@@ -419,6 +427,22 @@
       ['ㄈ','ㄌ','ㄏ','ㄒ','ㄙ','ㄩ','ㄝ','ㄡ','ㄥ']
     ];
 
+    /* 標準大千/Solaris注音鍵盤精準映射表 */
+    const PHYSICAL_KEY_MAP = {
+      '1':'ㄅ', 'q':'ㄆ', 'a':'ㄇ', 'z':'ㄈ',
+      '2':'ㄉ', 'w':'ㄊ', 's':'ㄋ', 'x':'ㄌ',
+      'e':'ㄍ', 'd':'ㄎ', 'c':'ㄏ',
+      'r':'ㄐ', 'f':'ㄑ', 'v':'ㄒ',
+      '5':'ㄓ', 't':'ㄔ', 'g':'ㄕ', 'b':'ㄖ',
+      'y':'ㄗ', 'h':'ㄘ', 'n':'ㄙ',
+      'u':'ㄧ', 'j':'ㄨ', 'm':'ㄩ',
+      '8':'ㄚ', 'i':'ㄛ', 'k':'ㄜ', ',':'ㄝ',
+      '9':'ㄞ', 'o':'ㄟ', 'l':'ㄠ', '.':'ㄡ',
+      '0':'ㄢ', 'p':'ㄣ', ';':'ㄤ', '/':'ㄥ',
+      '-':'ㄦ',
+      '3':'ˇ', '4':'ˋ', '6':'ˊ', '7':'˙', ' ':' '
+    };
+
     const ZHUYIN_AUDIO_MAP = {
       'ㄅ':'F1','ㄆ':'F2','ㄇ':'F3','ㄈ':'F4','ㄉ':'F5','ㄊ':'F6','ㄋ':'F7','ㄌ':'F8','ㄍ':'F9','ㄎ':'F10',
       'ㄏ':'F11','ㄐ':'F12','ㄑ':'F13','ㄒ':'F14','ㄓ':'F15','ㄔ':'F16','ㄕ':'F17','ㄖ':'F18','ㄗ':'F19','ㄘ':'F20',
@@ -440,7 +464,6 @@
     let currentTaskId = null;
     let currentTaskText = "";
     let correctZhuyinAnswer = "";
-    let userTyped = "";
     let flashcardIndex = 0;
     let isPart1Completed = false;
     let isPart2Completed = false;
@@ -458,6 +481,36 @@
       const month = String(d.getMonth() + 1).padStart(2, '0');
       const day = String(d.getDate()).padStart(2, '0');
       return `${year}-${month}-${day}`;
+    }
+
+    function getLocalStorageKey() {
+      const date = formatDateStr(selectedDateObj);
+      return `zuyin_practice_${currentStudent}_${date}`;
+    }
+
+    function saveLocalProgress() {
+      if (!currentTaskId) return;
+      const key = getLocalStorageKey();
+      const inputVal = document.getElementById('userInputDisplay').value;
+      const progressData = {
+        currentTaskId,
+        inputVal,
+        taskStatusMap,
+        matchMatchedIds: Array.from(matchMatchedIds)
+      };
+      localStorage.setItem(key, JSON.stringify(progressData));
+    }
+
+    function loadLocalProgress() {
+      const key = getLocalStorageKey();
+      const saved = localStorage.getItem(key);
+      if (!saved) return null;
+      try {
+        const data = JSON.parse(saved);
+        if (data.taskStatusMap) taskStatusMap = data.taskStatusMap;
+        if (data.matchMatchedIds) matchMatchedIds = new Set(data.matchMatchedIds);
+        return data;
+      } catch(e) { return null; }
     }
 
     function selectDeviceMode(mode) {
@@ -527,8 +580,41 @@
       document.getElementById('adminDatePicker').value = formatDateStr(today);
 
       renderKeyboard();
+      setupPhysicalKeyboardEvents();
       await fetchStudentsList();
       await loadStudentTasks();
+    }
+
+    function setupPhysicalKeyboardEvents() {
+      const inputEl = document.getElementById('userInputDisplay');
+
+      inputEl.addEventListener('input', () => {
+        saveLocalProgress();
+      });
+
+      inputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          checkAnswer();
+        } else if (PHYSICAL_KEY_MAP[e.key.toLowerCase()]) {
+          e.preventDefault();
+          const sym = PHYSICAL_KEY_MAP[e.key.toLowerCase()];
+          playZhuyinAudio(sym);
+          insertSymbolAtCursor(sym);
+        }
+      });
+    }
+
+    function insertSymbolAtCursor(symbol) {
+      const input = document.getElementById('userInputDisplay');
+      const start = input.selectionStart;
+      const end = input.selectionEnd;
+      const val = input.value;
+
+      input.value = val.substring(0, start) + symbol + val.substring(end);
+      input.selectionStart = input.selectionEnd = start + symbol.length;
+      input.focus();
+      saveLocalProgress();
     }
 
     function setWeekStartFromDate(d) {
@@ -707,7 +793,6 @@
       if (side === 'front') {
         speakTTS(task.text);
       } else {
-        // 卡片背面：只朗讀「定義 / 意思」的輸入內容
         speakTTS(task.meaning || 'No definition available');
       }
     }
@@ -778,6 +863,7 @@
         card1.classList.add('matched'); card2.classList.add('matched');
         
         matchMatchedIds.add(wordId);
+        saveLocalProgress();
         recordFirebaseStat(selectedDate, wordId, 'part2', 'correct');
 
         const validTasksCount = taskKeysArr.filter(k => currentTasks[k].text && currentTasks[k].meaning).length;
@@ -836,6 +922,8 @@
           isPart2Completed = !!compData.p2;
         } catch(e){ isPart1Completed = false; isPart2Completed = false; }
 
+        const savedProgress = loadLocalProgress();
+
         document.getElementById('badgePart1').style.display = isPart1Completed ? 'inline-block' : 'none';
         document.getElementById('badgePart2').style.display = isPart2Completed ? 'inline-block' : 'none';
 
@@ -852,9 +940,19 @@
         }
 
         taskKeysArr.forEach((id, idx) => renderTaskChip(id, idx, data[id]));
-        selectTask(taskKeysArr[0]);
-        flashcardIndex = 0; 
+        
+        let targetTaskId = taskKeysArr[0];
+        if (savedProgress && savedProgress.currentTaskId && currentTasks[savedProgress.currentTaskId]) {
+          targetTaskId = savedProgress.currentTaskId;
+        }
 
+        selectTask(targetTaskId);
+
+        if (savedProgress && savedProgress.inputVal) {
+          document.getElementById('userInputDisplay').value = savedProgress.inputVal;
+        }
+
+        flashcardIndex = 0; 
         switchPracticeMode(currentPracticeMode);
 
       } catch(e){}
@@ -885,10 +983,14 @@
         meaningEl.classList.add('active');
       } else meaningEl.classList.remove('active');
 
-      userTyped = ""; updateDisplay(); document.getElementById('resultMessage').textContent = "";
+      document.getElementById('userInputDisplay').value = "";
+      document.getElementById('resultMessage').textContent = "";
+      saveLocalProgress();
     }
 
     async function checkAnswer() {
+      const inputEl = document.getElementById('userInputDisplay');
+      const userTyped = inputEl.value;
       const msgEl = document.getElementById('resultMessage');
       if (!userTyped || !currentTaskId) return msgEl.textContent = "⚠️ Please enter Zhuyin first!";
       const selectedDate = formatDateStr(selectedDateObj);
@@ -897,6 +999,7 @@
       if (isCorrect) {
         playSfx('correct'); msgEl.className = "message success"; msgEl.innerHTML = "🎉 Excellent! Correct!";
         taskStatusMap[currentTaskId] = 'correct'; recordFirebaseStat(selectedDate, currentTaskId, 'part1', 'correct');
+        saveLocalProgress();
 
         if (currentTasks[currentTaskId].meaning) {
           const meaningEl = document.getElementById('meaningDisplay');
@@ -924,6 +1027,7 @@
         taskWrongCountMap[currentTaskId] = (taskWrongCountMap[currentTaskId] || 0) + 1;
         msgEl.innerHTML = taskWrongCountMap[currentTaskId] === 1 ? `❌ Not quite, try again!` : `❌ Incorrect!<br><button class="btn-show-answer" onclick="revealAnswer()">💡 Show Answer</button>`;
         renderTaskChip(currentTaskId, taskKeysArr.indexOf(currentTaskId), currentTasks[currentTaskId]);
+        saveLocalProgress();
       }
     }
 
@@ -936,7 +1040,6 @@
     function revealAnswer() { document.getElementById('resultMessage').innerHTML = `💡 Answer: <b>${correctZhuyinAnswer}</b>`; }
     function playZhuyinAudio(sym) { if (audioCache[sym]) { audioCache[sym].currentTime = 0; audioCache[sym].play().catch(() => speakTTS(sym)); } else speakTTS(sym); }
     
-    /* 🔊 語音朗讀優化：中文極致慢速度 (0.45)，英文優先選用美式專業發音 (0.95) */
     function speakTTS(text) {
       if (!text) return;
       window.speechSynthesis.cancel();
@@ -951,7 +1054,7 @@
         if (preferredUsVoice) u.voice = preferredUsVoice;
       } else {
         u.lang = 'zh-TW';
-        u.rate = 0.45; // 超慢中文語速
+        u.rate = 0.45; 
       }
       window.speechSynthesis.speak(u);
     }
@@ -964,24 +1067,51 @@
         const rowEl = document.createElement('div'); rowEl.className = 'kb-row';
         rowSymbols.forEach(symbol => {
           const btn = document.createElement('button'); btn.className = ['ˊ','ˇ','ˋ','˙'].includes(symbol) ? 'key-btn tone' : 'key-btn';
-          btn.textContent = symbol; btn.onclick = () => { playZhuyinAudio(symbol); userTyped += symbol; updateDisplay(); };
+          btn.textContent = symbol; 
+          btn.onclick = () => { 
+            playZhuyinAudio(symbol); 
+            insertSymbolAtCursor(symbol);
+          };
           rowEl.appendChild(btn);
         });
         kbContainer.appendChild(rowEl);
       });
       const actionRow = document.createElement('div'); actionRow.className = 'kb-row';
       actionRow.innerHTML = `
-        <button class="key-btn action" onclick="userTyped=userTyped.slice(0,-1);updateDisplay();">⌫ Delete</button>
-        <button class="key-btn action" onclick="userTyped='';updateDisplay();">Clear</button>
+        <button class="key-btn action" onclick="deleteAtCursor()">⌫ Delete</button>
+        <button class="key-btn action" onclick="clearInput()">Clear</button>
         <button class="key-btn submit" onclick="checkAnswer()">Submit ✔</button>
       `;
       kbContainer.appendChild(actionRow);
     }
 
-    function updateDisplay() { document.getElementById('userInputDisplay').textContent = userTyped; }
+    function deleteAtCursor() {
+      const input = document.getElementById('userInputDisplay');
+      const start = input.selectionStart;
+      const end = input.selectionEnd;
+      const val = input.value;
+
+      if (start === end && start > 0) {
+        input.value = val.substring(0, start - 1) + val.substring(end);
+        input.selectionStart = input.selectionEnd = start - 1;
+      } else if (start !== end) {
+        input.value = val.substring(0, start) + val.substring(end);
+        input.selectionStart = input.selectionEnd = start;
+      }
+      input.focus();
+      saveLocalProgress();
+    }
+
+    function clearInput() {
+      const input = document.getElementById('userInputDisplay');
+      input.value = "";
+      input.focus();
+      saveLocalProgress();
+    }
+
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
-    /* 後台管理 functions */
+    /* 後台管理功能 */
     async function loadAdminTasks() {
       const date = document.getElementById('adminDatePicker').value;
       const selectedFilter = document.getElementById('adminStudentFilter').value;
