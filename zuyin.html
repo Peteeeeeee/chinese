@@ -136,6 +136,25 @@
     .view-section { display: none; }
     .view-section.active { display: block; }
 
+    /* 當日題目清單總覽表格 */
+    .today-summary-box {
+      background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 12px;
+      padding: 12px; margin-bottom: 15px;
+    }
+    .today-summary-title {
+      font-size: 14px; font-weight: bold; color: #334155; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .summary-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px;
+    }
+    .summary-card {
+      background: white; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 10px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 14px; cursor: pointer;
+    }
+    .summary-card:hover { border-color: var(--primary); background: #f0fdf4; }
+    .summary-card.active { border: 2px solid var(--primary); background: #e0e7ff; }
+
     .flashcard-wrapper { perspective: 1000px; width: 100%; height: 230px; margin: 15px 0; cursor: pointer; }
     .flashcard-inner {
       position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s;
@@ -177,6 +196,7 @@
       box-sizing: border-box; text-align: center;
       background: #ffffff; border: 2px solid #cbd5e1; border-radius: 10px;
       color: #0f172a; outline: none; font-family: inherit; transition: border-color 0.2s;
+      cursor: text;
     }
     .user-input-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); }
     .btn-submit-answer {
@@ -184,7 +204,6 @@
       font-weight: bold; border-radius: 10px; cursor: pointer; height: 52px; white-space: nowrap;
     }
 
-    /* 原版螢幕注音虛擬鍵盤樣式 */
     .keyboard-container {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; margin-top: 10px;
     }
@@ -325,6 +344,14 @@
       </div>
 
       <div id="practiceMode1" style="display:none;">
+        
+        <div class="today-summary-box">
+          <div class="today-summary-title">
+            <span>📚 當日所有題目清單 (<span id="totalTaskCount">0</span> 題)：</span>
+          </div>
+          <div class="summary-grid" id="todaySummaryGrid"></div>
+        </div>
+
         <h2 style="font-size:15px; margin-top:0; color:#475569;">📋 Select a word:</h2>
         <div class="task-selector" id="taskSelector"></div>
 
@@ -336,63 +363,63 @@
         </div>
 
         <div class="user-input-container">
-          <input type="text" class="user-input-input" id="userInputDisplay" placeholder="點選下方鍵盤輸入..." />
+          <input type="text" class="user-input-input" id="userInputDisplay" readonly inputmode="none" placeholder="點選下方鍵盤輸入..." />
           <button class="btn-submit-answer" onclick="checkAnswer()">送出 ✔</button>
         </div>
 
         <div class="keyboard-container" id="virtualKeyboard">
           <div class="keyboard-row">
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄅ')">ㄅ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄉ')">ㄉ</button>
-            <button class="key-btn tone" onmousedown="event.preventDefault(); pressSymbol('ˇ')">ˇ</button>
-            <button class="key-btn tone" onmousedown="event.preventDefault(); pressSymbol('ˋ')">ˋ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄓ')">ㄓ</button>
-            <button class="key-btn tone" onmousedown="event.preventDefault(); pressSymbol('ˊ')">ˊ</button>
-            <button class="key-btn tone" onmousedown="event.preventDefault(); pressSymbol('˙')">˙</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄚ')">ㄚ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄞ')">ㄞ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄢ')">ㄢ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄅ')">ㄅ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄉ')">ㄉ</button>
+            <button class="key-btn tone" onmousedown="handleKeyMouseDown(event, 'ˇ')">ˇ</button>
+            <button class="key-btn tone" onmousedown="handleKeyMouseDown(event, 'ˋ')">ˋ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄓ')">ㄓ</button>
+            <button class="key-btn tone" onmousedown="handleKeyMouseDown(event, 'ˊ')">ˊ</button>
+            <button class="key-btn tone" onmousedown="handleKeyMouseDown(event, '˙')">˙</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄚ')">ㄚ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄞ')">ㄞ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄢ')">ㄢ</button>
           </div>
           <div class="keyboard-row">
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄆ')">ㄆ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄊ')">ㄊ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄍ')">ㄍ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄐ')">ㄐ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄔ')">ㄔ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄗ')">ㄗ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄧ')">ㄧ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄛ')">ㄛ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄟ')">ㄟ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄣ')">ㄣ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄆ')">ㄆ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄊ')">ㄊ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄍ')">ㄍ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄐ')">ㄐ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄔ')">ㄔ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄗ')">ㄗ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄧ')">ㄧ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄛ')">ㄛ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄟ')">ㄟ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄣ')">ㄣ</button>
           </div>
           <div class="keyboard-row">
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄇ')">ㄇ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄋ')">ㄋ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄎ')">ㄎ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄑ')">ㄑ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄕ')">ㄕ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄘ')">ㄘ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄨ')">ㄨ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄜ')">ㄜ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄠ')">ㄠ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄤ')">ㄤ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄇ')">ㄇ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄋ')">ㄋ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄎ')">ㄎ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄑ')">ㄑ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄕ')">ㄕ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄘ')">ㄘ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄨ')">ㄨ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄜ')">ㄜ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄠ')">ㄠ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄤ')">ㄤ</button>
           </div>
           <div class="keyboard-row">
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄈ')">ㄈ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄌ')">ㄌ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄏ')">ㄏ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄒ')">ㄒ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄖ')">ㄖ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄙ')">ㄙ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄩ')">ㄩ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄝ')">ㄝ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄡ')">ㄡ</button>
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄥ')">ㄥ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄈ')">ㄈ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄌ')">ㄌ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄏ')">ㄏ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄒ')">ㄒ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄖ')">ㄖ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄙ')">ㄙ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄩ')">ㄩ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄝ')">ㄝ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄡ')">ㄡ</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄥ')">ㄥ</button>
           </div>
           <div class="keyboard-row">
-            <button class="key-btn" onmousedown="event.preventDefault(); pressSymbol('ㄦ')">ㄦ</button>
-            <button class="key-btn tone" onmousedown="event.preventDefault(); pressSymbol(' ')">␣ 空格</button>
-            <button class="key-btn action" onmousedown="event.preventDefault(); pressBackspace()">⌫ 刪除</button>
+            <button class="key-btn" onmousedown="handleKeyMouseDown(event, 'ㄦ')">ㄦ</button>
+            <button class="key-btn tone" onmousedown="handleKeyMouseDown(event, ' ')">␣ 空格</button>
+            <button class="key-btn action" onmousedown="handleBackspaceMouseDown(event)">⌫ 刪除</button>
           </div>
         </div>
         
@@ -604,40 +631,61 @@
       }
     }
 
-    /* 支援游標位置精準插入符號 */
+    /* 處理注音按鈕按下的 Event，阻斷失焦並保持游標精準位置 */
+    function handleKeyMouseDown(e, sym) {
+      e.preventDefault(); 
+      pressSymbol(sym);
+    }
+
+    /* 處理刪除按鈕按下的 Event，阻斷失焦並精準刪除 */
+    function handleBackspaceMouseDown(e) {
+      e.preventDefault();
+      pressBackspace();
+    }
+
     function pressSymbol(sym) {
       playZhuyinAudio(sym);
       const input = document.getElementById('userInputDisplay');
-      const startPos = input.selectionStart ?? input.value.length;
-      const endPos = input.selectionEnd ?? input.value.length;
+      
+      let startPos = input.selectionStart;
+      let endPos = input.selectionEnd;
 
-      // 在游標位置插入字元
+      if (startPos === null || startPos === undefined) {
+        startPos = input.value.length;
+        endPos = input.value.length;
+      }
+
       input.value = input.value.substring(0, startPos) + sym + input.value.substring(endPos);
       
-      // 將游標移到剛插入符號的後面，並保持聚焦
       const newPos = startPos + sym.length;
-      input.setSelectionRange(newPos, newPos);
       input.focus();
+      input.setSelectionRange(newPos, newPos);
       
       saveLocalProgress();
     }
 
-    /* 支援游標位置刪除字元 */
     function pressBackspace() {
       const input = document.getElementById('userInputDisplay');
-      const startPos = input.selectionStart ?? input.value.length;
-      const endPos = input.selectionEnd ?? input.value.length;
+      
+      let startPos = input.selectionStart;
+      let endPos = input.selectionEnd;
+
+      if (startPos === null || startPos === undefined) {
+        startPos = input.value.length;
+        endPos = input.value.length;
+      }
 
       if (startPos !== endPos) {
-        // 選取範圍刪除
         input.value = input.value.substring(0, startPos) + input.value.substring(endPos);
+        input.focus();
         input.setSelectionRange(startPos, startPos);
       } else if (startPos > 0) {
-        // 刪除游標前一個字元
         input.value = input.value.substring(0, startPos - 1) + input.value.substring(startPos);
+        input.focus();
         input.setSelectionRange(startPos - 1, startPos - 1);
+      } else {
+        input.focus();
       }
-      input.focus();
       saveLocalProgress();
     }
 
@@ -951,6 +999,37 @@
       } catch(e){}
     }
 
+    /* 渲染當日題目總覽表格 */
+    function renderTodaySummaryGrid() {
+      const grid = document.getElementById('todaySummaryGrid');
+      document.getElementById('totalTaskCount').textContent = taskKeysArr.length;
+      grid.innerHTML = '';
+
+      if (taskKeysArr.length === 0) {
+        grid.innerHTML = '<div style="color:#64748b; font-size:13px;">當日無題目</div>';
+        return;
+      }
+
+      taskKeysArr.forEach((id, idx) => {
+        const item = currentTasks[id];
+        const status = taskStatusMap[id];
+        const card = document.createElement('div');
+        const isActive = id === currentTaskId;
+        card.className = `summary-card ${isActive ? 'active' : ''}`;
+        
+        let statusBadge = status === 'correct' ? '✅' : status === 'wrong' ? '❌' : '⏳';
+        card.innerHTML = `
+          <div>
+            <b>${idx + 1}. ${item.text}</b>
+            <div style="font-size:11px; color:#64748b;">${item.zhuyin || ''}</div>
+          </div>
+          <div>${statusBadge}</div>
+        `;
+        card.onclick = () => selectTask(id);
+        grid.appendChild(card);
+      });
+    }
+
     async function loadStudentTasks() {
       const selectedDate = formatDateStr(selectedDateObj);
       const selectorEl = document.getElementById('taskSelector');
@@ -980,6 +1059,7 @@
           selectorEl.innerHTML = "<span style='color:#64748b; font-size:13px;'>No tasks for today!</span>";
           document.getElementById('displayWord').textContent = "No Tasks";
           currentTaskId = null; 
+          renderTodaySummaryGrid();
           updateFlashcardUI();
           if (currentPracticeMode === 2) initMatchGame();
           return;
@@ -1019,6 +1099,8 @@
     function selectTask(id) {
       currentTaskId = id;
       taskKeysArr.forEach((k, idx) => renderTaskChip(k, idx, currentTasks[k]));
+      renderTodaySummaryGrid();
+
       currentTaskText = currentTasks[id].text;
       document.getElementById('displayWord').textContent = currentTaskText;
       correctZhuyinAnswer = cleanFormat(currentTasks[id].zhuyin || "");
@@ -1054,6 +1136,7 @@
         }
 
         renderTaskChip(currentTaskId, taskKeysArr.indexOf(currentTaskId), currentTasks[currentTaskId]);
+        renderTodaySummaryGrid();
 
         if (taskKeysArr.every(id => taskStatusMap[id] === 'correct')) {
           isPart1Completed = true;
@@ -1073,6 +1156,7 @@
         taskWrongCountMap[currentTaskId] = (taskWrongCountMap[currentTaskId] || 0) + 1;
         msgEl.innerHTML = taskWrongCountMap[currentTaskId] === 1 ? `❌ Not quite, try again!` : `❌ Incorrect!<br><button class="btn-show-answer" onclick="revealAnswer()">💡 Show Answer</button>`;
         renderTaskChip(currentTaskId, taskKeysArr.indexOf(currentTaskId), currentTasks[currentTaskId]);
+        renderTodaySummaryGrid();
         saveLocalProgress();
       }
     }
