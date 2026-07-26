@@ -171,24 +171,20 @@
     .meaning-box { display: none; margin-top: 10px; padding: 10px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; color: #166534; font-size: 15px; text-align: center; font-weight: 500; }
     .meaning-box.active { display: block; }
 
+    .user-input-container {
+      display: flex; gap: 8px; width: 100%; margin-bottom: 12px;
+    }
     .user-input-input {
-      font-size: 26px; font-weight: bold; letter-spacing: 6px; min-height: 46px; 
-      width: 100%; box-sizing: border-box; text-align: center;
-      background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 8px; 
-      color: #0f172a; margin-bottom: 10px; outline: none; font-family: inherit;
+      flex: 1; font-size: 26px; font-weight: bold; letter-spacing: 6px; height: 52px;
+      box-sizing: border-box; text-align: center;
+      background: #ffffff; border: 2px solid #cbd5e1; border-radius: 10px;
+      color: #0f172a; outline: none; font-family: inherit; transition: border-color 0.2s;
     }
-    .user-input-input:focus { border-color: var(--primary); background: #ffffff; }
-
-    .keyboard-container { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-    .kb-row { display: flex; gap: 4px; justify-content: center; width: 100%; }
-    .key-btn {
-      flex: 1; padding: 12px 0; font-size: 16px; font-weight: bold; background: #ffffff; color: #334155;
-      border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 0 #cbd5e1; text-align: center;
+    .user-input-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); }
+    .btn-submit-answer {
+      background: #16a34a; color: white; border: none; padding: 0 20px; font-size: 16px;
+      font-weight: bold; border-radius: 10px; cursor: pointer; height: 52px; white-space: nowrap;
     }
-    .key-btn.tone { background: #fef3c7; border-color: #fde68a; color: #b45309; }
-    .key-btn:active { transform: translateY(2px); box-shadow: none; }
-    .key-btn.action { flex: 1.5; background: #f1f5f9; font-size: 14px; }
-    .key-btn.submit { flex: 2.5; background: #16a34a; color: white; font-size: 14px; }
 
     .message { text-align: center; font-size: 16px; font-weight: bold; min-height: 28px; margin-bottom: 10px; line-height: 1.5; }
     .success { color: #16a34a; }
@@ -327,10 +323,12 @@
           <div class="meaning-box" id="meaningDisplay"></div>
         </div>
 
-        <input type="text" class="user-input-input" id="userInputDisplay" placeholder="點擊此處輸入注音..." autocomplete="off" />
+        <div class="user-input-container">
+          <input type="text" class="user-input-input" id="userInputDisplay" placeholder="請用鍵盤輸入注音..." autocomplete="off" />
+          <button class="btn-submit-answer" onclick="checkAnswer()">送出 ✔</button>
+        </div>
         
         <div class="message" id="resultMessage"></div>
-        <div class="keyboard-container" id="keyboard"></div>
       </div>
 
       <div id="practiceMode2" style="display:none;">
@@ -420,13 +418,6 @@
     const FIREBASE_ROOT = "https://zuyin-f8797-default-rtdb.firebaseio.com";
     const AUDIO_BASE = "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/audio/";
 
-    const STANDARD_KEYBOARD_ROWS = [
-      ['ㄅ','ㄉ','ˇ','ˋ','ㄓ','ˊ','˙','ㄚ','ㄞ','ㄢ','ㄦ'],
-      ['ㄆ','ㄊ','ㄍ','ㄐ','ㄔ','ㄗ','ㄧ','ㄛ','ㄟ','ㄣ'],
-      ['ㄇ','ㄋ','ㄎ','ㄑ','ㄕ','ㄖ','ㄘ','ㄨ','ㄜ','ㄠ','ㄤ'],
-      ['ㄈ','ㄌ','ㄏ','ㄒ','ㄙ','ㄩ','ㄝ','ㄡ','ㄥ']
-    ];
-
     /* 標準大千/Solaris注音鍵盤精準映射表 */
     const PHYSICAL_KEY_MAP = {
       '1':'ㄅ', 'q':'ㄆ', 'a':'ㄇ', 'z':'ㄈ',
@@ -474,6 +465,7 @@
 
     let selectedDateObj = new Date(); 
     let currentWeekStartDate = new Date();
+    let previousInputValue = "";
 
     function cleanFormat(str) { return str ? str.replace(/\s+/g, '').normalize('NFC') : ''; }
     function formatDateStr(d) {
@@ -579,42 +571,42 @@
       document.getElementById('studentDatePicker').value = formatDateStr(today);
       document.getElementById('adminDatePicker').value = formatDateStr(today);
 
-      renderKeyboard();
-      setupPhysicalKeyboardEvents();
+      setupKeyboardListeners();
       await fetchStudentsList();
       await loadStudentTasks();
     }
 
-    function setupPhysicalKeyboardEvents() {
+    function setupKeyboardListeners() {
       const inputEl = document.getElementById('userInputDisplay');
 
-      inputEl.addEventListener('input', () => {
+      // 監聽輸入框變化（適用手機輸入法、中文/注音輸入法）
+      inputEl.addEventListener('input', (e) => {
+        const currentVal = inputEl.value;
+        
+        // 捕捉新增輸入的字元並播放音檔
+        if (currentVal.length > previousInputValue.length) {
+          const addedChars = currentVal.substring(previousInputValue.length);
+          for (let char of addedChars) {
+            if (ZHUYIN_AUDIO_MAP[char]) {
+              playZhuyinAudio(char);
+            }
+          }
+        }
+        previousInputValue = currentVal;
         saveLocalProgress();
       });
 
+      // 監聽實體按鍵（電腦鍵盤對照映射）
       inputEl.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
           checkAnswer();
         } else if (PHYSICAL_KEY_MAP[e.key.toLowerCase()]) {
-          e.preventDefault();
+          // 如果打入的是英文鍵映射的注音符號
           const sym = PHYSICAL_KEY_MAP[e.key.toLowerCase()];
           playZhuyinAudio(sym);
-          insertSymbolAtCursor(sym);
         }
       });
-    }
-
-    function insertSymbolAtCursor(symbol) {
-      const input = document.getElementById('userInputDisplay');
-      const start = input.selectionStart;
-      const end = input.selectionEnd;
-      const val = input.value;
-
-      input.value = val.substring(0, start) + symbol + val.substring(end);
-      input.selectionStart = input.selectionEnd = start + symbol.length;
-      input.focus();
-      saveLocalProgress();
     }
 
     function setWeekStartFromDate(d) {
@@ -950,6 +942,9 @@
 
         if (savedProgress && savedProgress.inputVal) {
           document.getElementById('userInputDisplay').value = savedProgress.inputVal;
+          previousInputValue = savedProgress.inputVal;
+        } else {
+          previousInputValue = "";
         }
 
         flashcardIndex = 0; 
@@ -984,6 +979,7 @@
       } else meaningEl.classList.remove('active');
 
       document.getElementById('userInputDisplay').value = "";
+      previousInputValue = "";
       document.getElementById('resultMessage').textContent = "";
       saveLocalProgress();
     }
@@ -1061,54 +1057,6 @@
 
     function playWordTTS() { if (currentTaskText) speakTTS(currentTaskText); }
 
-    function renderKeyboard() {
-      const kbContainer = document.getElementById('keyboard'); kbContainer.innerHTML = '';
-      STANDARD_KEYBOARD_ROWS.forEach(rowSymbols => {
-        const rowEl = document.createElement('div'); rowEl.className = 'kb-row';
-        rowSymbols.forEach(symbol => {
-          const btn = document.createElement('button'); btn.className = ['ˊ','ˇ','ˋ','˙'].includes(symbol) ? 'key-btn tone' : 'key-btn';
-          btn.textContent = symbol; 
-          btn.onclick = () => { 
-            playZhuyinAudio(symbol); 
-            insertSymbolAtCursor(symbol);
-          };
-          rowEl.appendChild(btn);
-        });
-        kbContainer.appendChild(rowEl);
-      });
-      const actionRow = document.createElement('div'); actionRow.className = 'kb-row';
-      actionRow.innerHTML = `
-        <button class="key-btn action" onclick="deleteAtCursor()">⌫ Delete</button>
-        <button class="key-btn action" onclick="clearInput()">Clear</button>
-        <button class="key-btn submit" onclick="checkAnswer()">Submit ✔</button>
-      `;
-      kbContainer.appendChild(actionRow);
-    }
-
-    function deleteAtCursor() {
-      const input = document.getElementById('userInputDisplay');
-      const start = input.selectionStart;
-      const end = input.selectionEnd;
-      const val = input.value;
-
-      if (start === end && start > 0) {
-        input.value = val.substring(0, start - 1) + val.substring(end);
-        input.selectionStart = input.selectionEnd = start - 1;
-      } else if (start !== end) {
-        input.value = val.substring(0, start) + val.substring(end);
-        input.selectionStart = input.selectionEnd = start;
-      }
-      input.focus();
-      saveLocalProgress();
-    }
-
-    function clearInput() {
-      const input = document.getElementById('userInputDisplay');
-      input.value = "";
-      input.focus();
-      saveLocalProgress();
-    }
-
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
     /* 後台管理功能 */
@@ -1128,7 +1076,7 @@
 
         if (keys.length === 0) return listEl.innerHTML = "<li style='color:#64748b;'>無任務！</li>";
 
-        keys.forEach((id, index) => {
+        keys.forEach((index, id) => {
           const item = data[id];
           let p1_c = 0, p1_w = 0, p2_c = 0, p2_w = 0;
 
