@@ -1,214 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bopomofo & Vocabulary Practice System</title>
-  <style>
-    :root {
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --bg: #f0f4f8;
-      --card-bg: #ffffff;
-      --accent: #059669;
-      --danger: #dc2626;
-      --user-theme: #d97706;
-      --max-width: 650px;
-      --font-scale: 1;
-    }
-
-    body.device-mobile { --max-width: 480px; --font-scale: 1.1; }
-    body.device-tablet { --max-width: 820px; --font-scale: 1.05; }
-    body.device-desktop { --max-width: 1050px; --font-scale: 1; }
-
-    body {
-      font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-      background-color: var(--bg);
-      margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center;
-      color: #334155; font-size: calc(16px * var(--font-scale));
-    }
-
-    .device-modal-overlay {
-      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(5px);
-      display: flex; align-items: center; justify-content: center; z-index: 9999;
-      opacity: 1; transition: opacity 0.3s ease;
-    }
-    .device-modal-overlay.hidden { opacity: 0; pointer-events: none; }
-    .device-card {
-      background: white; padding: 30px 20px; border-radius: 24px; text-align: center; max-width: 480px; width: 90%;
-      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
-    }
-    .device-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
-    .device-btn {
-      background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 16px; padding: 18px 8px; cursor: pointer;
-      transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px;
-    }
-    .device-btn:hover { border-color: var(--primary); background: #e0e7ff; transform: translateY(-3px); }
-    .device-icon { font-size: 36px; }
-    .device-title { font-weight: bold; font-size: 15px; color: #1e293b; }
-
-    .top-bar {
-      width: 100%; max-width: var(--max-width); display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
-      transition: max-width 0.3s ease;
-    }
-    .app-title { font-size: 18px; font-weight: bold; color: #1e293b; }
-    .device-switch-tag {
-      background: #e2e8f0; border: none; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; color: #475569; cursor: pointer; display: flex; align-items: center; gap: 4px;
-    }
-
-    .container {
-      max-width: var(--max-width); width: 100%; background: var(--card-bg); padding: 20px; border-radius: 16px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08); box-sizing: border-box; margin-bottom: 20px; transition: max-width 0.3s ease;
-    }
-
-    .user-select-bar {
-      display: flex; align-items: center; gap: 10px; background: #fef3c7; border: 1px solid #fde68a; padding: 10px 14px; border-radius: 10px; margin-bottom: 15px;
-    }
-    select.user-dropdown {
-      padding: 6px 12px; font-size: 15px; font-weight: bold; border-radius: 6px; border: 1px solid #cbd5e1; background: white; color: var(--user-theme);
-    }
-    .btn-add-user {
-      background: var(--user-theme); color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer;
-    }
-
-    .week-calendar-container { background: #e0f2fe; padding: 12px; border-radius: 12px; border: 2px solid #38bdf8; margin-bottom: 15px; }
-    .week-nav-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .week-nav-btn { background: #0284c7; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; }
-    .week-days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-    .day-card {
-      background: white; border: 2px solid #cbd5e1; border-radius: 8px; padding: 6px 2px; text-align: center; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    }
-    .day-card.active { border-color: #0284c7; background: #bae6fd; font-weight: bold; }
-    .day-name { font-size: 11px; color: #64748b; }
-    .day-date { font-size: 14px; font-weight: bold; color: #0369a1; margin: 2px 0; }
-    .day-status { font-size: 10px; font-weight: bold; border-radius: 4px; padding: 1px 2px; line-height: 1.1; word-break: break-all; }
-    .status-badge-complete { background: #dcfce7; color: #15803d; }
-    .status-badge-part { background: #fef9c3; color: #a16207; }
-
-    .mode-switch-bar { display: flex; gap: 6px; margin-bottom: 15px; }
-    .mode-btn {
-      flex: 1; padding: 12px 4px; font-size: 13px; font-weight: bold; border: 2px solid #cbd5e1; background: #f1f5f9; color: #64748b; border-radius: 10px; cursor: pointer; transition: all 0.2s; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    }
-    .mode-btn.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3); }
-    .badge-done { font-size: 11px; background: #22c55e; color: white; padding: 2px 6px; border-radius: 10px; margin-top: 2px; }
-
-    .view-section { display: none; }
-    .view-section.active { display: block; }
-
-    .flashcard-wrapper { perspective: 1000px; width: 100%; height: 230px; margin: 15px 0; cursor: pointer; }
-    .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; border-radius: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.1); }
-    .flashcard-wrapper.flipped .flashcard-inner { transform: rotateY(180deg); }
-    .flashcard-front, .flashcard-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 16px; border: 2px solid #cbd5e1; display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; padding: 15px; }
-    .flashcard-front { background: #ffffff; color: #1e1b4b; }
-    .flashcard-back { background: #f0fdf4; border-color: #86efac; color: #166534; transform: rotateY(180deg); }
-    .fc-word { font-size: 42px; font-weight: bold; }
-    .fc-zhuyin { font-size: 20px; color: #64748b; margin-top: 4px; }
-    .fc-meaning { font-size: 22px; font-weight: bold; }
-    .card-nav-btns { display: flex; justify-content: space-between; gap: 10px; width: 100%; margin-top: 10px; }
-    .nav-btn { flex: 1; padding: 12px; background: #e2e8f0; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
-
-    .match-game-container { display: flex; gap: 12px; margin-top: 15px; }
-    .match-column { flex: 1; display: flex; flex-direction: column; gap: 10px; }
-    .match-card { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 12px; text-align: center; font-size: 17px; font-weight: bold; color: #1e293b; cursor: pointer; user-select: none; transition: all 0.2s; min-height: 55px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .match-card:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .match-card.selected { border-color: var(--primary); background: #e0e7ff; color: var(--primary); }
-    .match-card.matched { opacity: 0; transform: scale(0.5); pointer-events: none; }
-
-    .target-card { background: #fffbebf5; border: 2px solid #fde68a; border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 15px; }
-    .target-word { font-size: 48px; font-weight: bold; color: #1e1b4b; margin: 8px 0; letter-spacing: 4px; }
-    .sound-btn { background-color: var(--accent); color: white; font-size: 14px; font-weight: bold; padding: 8px 16px; border: none; border-radius: 8px; cursor: pointer; }
-    .meaning-box { display: none; margin-top: 10px; padding: 10px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; color: #166534; font-size: 15px; text-align: center; font-weight: 500; }
-    .meaning-box.active { display: block; }
-
-    /* Part 1 錄音元件 */
-    .record-widget { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 12px; }
-    .record-status-text { font-size: 14px; font-weight: bold; color: #64748b; margin-bottom: 10px; min-height: 20px; }
-    .record-status-text.recorded { color: #0284c7; }
-    .record-status-text.recording { color: #dc2626; }
-    .record-btn-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-    .record-btn { border: none; border-radius: 10px; padding: 12px 16px; font-size: 14px; font-weight: bold; cursor: pointer; color: white; display: flex; align-items: center; gap: 6px; }
-    .btn-start-record { background: #dc2626; }
-    .btn-stop-record { background: #991b1b; animation: pulseRec 1s infinite; }
-    .btn-play-record { background: #0284c7; }
-    .btn-re-record { background: #d97706; }
-    @keyframes pulseRec { 0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.5); } 50% { box-shadow: 0 0 0 8px rgba(220,38,38,0); } }
-    .review-status-box { margin-top: 12px; padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: bold; display: none; }
-    .review-status-box.pending { display: block; background: #fef9c3; color: #a16207; }
-    .review-status-box.correct { display: block; background: #dcfce7; color: #15803d; }
-    .review-status-box.wrong { display: block; background: #fee2e2; color: #b91c1c; }
-    .task-chip .rec-icon { margin-left: 3px; }
-
-    .admin-record-box { margin-top: 8px; padding: 8px; background: #eef2ff; border-radius: 8px; }
-    .admin-record-box audio { width: 100%; height: 32px; margin-bottom: 6px; }
-    .grade-btn-row { display: flex; gap: 6px; }
-    .btn-grade-correct { background: #16a34a; color: white; border: none; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
-    .btn-grade-wrong { background: #dc2626; color: white; border: none; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
-    .btn-grade-correct.active-grade, .btn-grade-wrong.active-grade { outline: 3px solid #1e293b; }
-
-    /* 自製虛擬輸入框與閃爍游標 */
-    .custom-input-container { display: flex; gap: 8px; width: 100%; margin-bottom: 12px; }
-    .custom-input-box {
-      flex: 1; height: 52px; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center; padding: 0 10px; box-sizing: border-box;
-      font-size: 26px; font-weight: bold; letter-spacing: 4px; color: #0f172a; cursor: pointer; user-select: none;
-      transition: border-color 0.2s; position: relative; overflow-x: auto;
-    }
-    .custom-input-box.focused { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); }
-    .custom-char-slot { display: inline-block; padding: 0 1px; position: relative; cursor: pointer; }
-    .custom-cursor {
-      display: inline-block; width: 3px; height: 30px; background-color: #3b82f6;
-      animation: blink 1s infinite; vertical-align: middle; margin: 0 1px;
-    }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-    .btn-submit-answer { background: #16a34a; color: white; border: none; padding: 0 20px; font-size: 16px; font-weight: bold; border-radius: 10px; cursor: pointer; height: 52px; white-space: nowrap; }
-
-    .keyboard-container { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; margin-top: 10px; }
-    .keyboard-row { display: flex; justify-content: center; gap: 4px; margin-bottom: 6px; }
-    .key-btn {
-      flex: 1; height: 42px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px;
-      font-size: 17px; font-weight: bold; color: #1e293b; cursor: pointer; display: flex; align-items: center; justify-content: center; user-select: none; transition: all 0.1s; box-shadow: 0 2px 0 #cbd5e1;
-    }
-    .key-btn:active { transform: translateY(2px); box-shadow: none; background: #e0e7ff; }
-    .key-btn.tone { background: #fef3c7; border-color: #fde68a; color: #92400e; box-shadow: 0 2px 0 #fde68a; }
-    .key-btn.action { background: #fee2e2; border-color: #fca5a5; color: #991b1b; box-shadow: 0 2px 0 #fca5a5; flex: 1.5; }
-
-    .message { text-align: center; font-size: 16px; font-weight: bold; min-height: 28px; margin-bottom: 10px; line-height: 1.5; }
-    .success { color: #16a34a; }
-    .error { color: #dc2626; }
-    .btn-show-answer { background: #d97706; color: white; border: none; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; margin-top: 6px; display: inline-block; }
-
-    .task-selector { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
-    .task-chip { padding: 8px 14px; background: #e2e8f0; border-radius: 20px; font-size: 14px; font-weight: bold; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 4px; }
-    .task-chip.active { background: var(--user-theme); color: white; }
-
-    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.75); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
-    .modal-overlay.active { opacity: 1; pointer-events: auto; }
-    .modal-card { background: white; padding: 25px 20px; border-radius: 20px; text-align: center; max-width: 420px; width: 90%; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
-    .modal-btn { background-color: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; width: 100%; }
-
-    .admin-toggle-btn { background: #e2e8f0; color: #475569; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold; }
-    .admin-toggle-btn:hover { background: #cbd5e1; }
-    .admin-tab-group { display: flex; gap: 8px; margin-bottom: 12px; }
-    .tab-btn { flex: 1; padding: 8px; border: 1px solid #cbd5e1; background: #f1f5f9; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px; }
-    .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
-    .task-list { list-style: none; padding: 0; margin: 0; }
-    .task-item { display: flex; flex-direction: column; align-items: stretch; gap: 6px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; }
-    .task-item-top { display: flex; justify-content: space-between; align-items: center; }
-    .stat-badge { font-size: 12px; padding: 2px 6px; border-radius: 4px; margin-left: 4px; font-weight: bold; }
-    .badge-correct { background: #dcfce7; color: #15803d; }
-    .badge-wrong { background: #fee2e2; color: #b91c1c; }
-    .btn-edit { background: #3b82f6; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; margin-left: 6px; }
-    .btn-del { background: #ef4444; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; margin-left: 6px; }
-    .batch-action-bar { display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #cbd5e1; }
-
-    input[type="date"], input[type="text"], textarea { padding: 8px 12px; font-size: 15px; border: 2px solid #cbd5e1; border-radius: 8px; outline: none; font-family: inherit; }
-    button.btn-primary { padding: 8px 16px; font-size: 15px; font-weight: bold; color: white; background-color: var(--primary); border: none; border-radius: 8px; cursor: pointer; }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 
   <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.19.6/dist/index.js"></script>
 </head>
@@ -232,7 +28,7 @@
       <div class="app-title" id="appTitle">🎮 Learning Center</div>
       <button class="device-switch-tag" onclick="showDeviceSelectModal()"><span id="currentDeviceIcon">📱</span> <span id="currentDeviceLabel">Phone</span> ⚙️</button>
     </div>
-    <button class="admin-toggle-btn" id="toggleAdminBtn" onclick="handleAdminAccess()">👑 Admin</button>
+    <button class="admin-toggle-btn" id="toggleAdminBtn" onclick="handleAdminAccess()">👑 後台</button>
   </div>
 
   <div class="container">
@@ -256,12 +52,16 @@
       <div class="mode-switch-bar">
         <div class="mode-btn active" id="btnMode0" onclick="switchPracticeMode(0)"><span>🎴 Flashcards</span></div>
         <div class="mode-btn" id="btnMode1" onclick="switchPracticeMode(1)">
-          <span>🎤 Part 1: Recording</span>
+          <span>✍️ Part 1: Zhuyin</span>
           <span class="badge-done" id="badgePart1" style="display:none;">✅ Done</span>
         </div>
         <div class="mode-btn" id="btnMode2" onclick="switchPracticeMode(2)">
-          <span>🧩 Part 2: Matching</span>
+          <span>🧩 Part 2: Match</span>
           <span class="badge-done" id="badgePart2" style="display:none;">✅ Done</span>
+        </div>
+        <div class="mode-btn" id="btnMode3" onclick="switchPracticeMode(3)">
+          <span>🎙️ Part 3: Record</span>
+          <span class="badge-done" id="badgePart3" style="display:none;">✅ Done</span>
         </div>
       </div>
 
@@ -290,83 +90,159 @@
 
       <div id="practiceMode1" style="display:none;">
         <h2 style="font-size:15px; margin-top:0; color:#475569;">📋 Select a word:</h2>
-        <div class="task-selector" id="taskSelector"></div>
+        <div class="task-selector" id="taskSelectorPart1"></div>
 
         <div class="target-card">
-          <div id="targetPrompt">Repeat and record:</div>
+          <div id="targetPrompt">Enter the Zhuyin for:</div>
           <div class="target-word" id="displayWord">Select Task</div>
-          <div class="fc-zhuyin" id="p1ZhuyinDisplay" style="font-size:22px; margin-bottom:4px;"></div>
-          <button class="sound-btn" onclick="playWordTTS()">🔊 Computer Voice</button>
+          <button class="sound-btn" onclick="playWordTTS()">🔊 Read Word</button>
           <div class="meaning-box" id="meaningDisplay"></div>
         </div>
 
-        <div class="record-widget">
-          <div class="record-status-text" id="recordStatusText">Not recorded yet</div>
-          <div class="record-btn-row">
-            <button class="record-btn btn-start-record" id="btnStartRecord" onclick="startRecording()">🎤 Start Recording</button>
-            <button class="record-btn btn-stop-record" id="btnStopRecord" onclick="stopRecording()" style="display:none;">⏹ Stop Recording</button>
-            <button class="record-btn btn-play-record" id="btnPlayRecord" onclick="playMyRecording()" style="display:none;">▶️ Play My Recording</button>
-            <button class="record-btn btn-re-record" id="btnReRecord" onclick="startRecording()" style="display:none;">🔁 Re-record</button>
-          </div>
-          <div class="review-status-box" id="reviewStatusBox"></div>
+        <div class="custom-input-container">
+          <div class="custom-input-box focused" id="customInputBox" onclick="focusCustomInput(event)"></div>
+          <button class="btn-submit-answer" onclick="checkAnswer()">送出 ✔</button>
         </div>
 
+        <div class="keyboard-container" id="virtualKeyboard">
+          <div class="keyboard-row">
+            <button class="key-btn" onclick="virtualKeyPress('ㄅ')">ㄅ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄉ')">ㄉ</button>
+            <button class="key-btn tone" onclick="virtualKeyPress('ˇ')">ˇ</button>
+            <button class="key-btn tone" onclick="virtualKeyPress('ˋ')">ˋ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄓ')">ㄓ</button>
+            <button class="key-btn tone" onclick="virtualKeyPress('ˊ')">ˊ</button>
+            <button class="key-btn tone" onclick="virtualKeyPress('˙')">˙</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄚ')">ㄚ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄞ')">ㄞ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄢ')">ㄢ</button>
+          </div>
+          <div class="keyboard-row">
+            <button class="key-btn" onclick="virtualKeyPress('ㄆ')">ㄆ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄊ')">ㄊ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄍ')">ㄍ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄐ')">ㄐ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄔ')">ㄔ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄗ')">ㄗ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄧ')">ㄧ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄛ')">ㄛ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄟ')">ㄟ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄣ')">ㄣ</button>
+          </div>
+          <div class="keyboard-row">
+            <button class="key-btn" onclick="virtualKeyPress('ㄇ')">ㄇ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄋ')">ㄋ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄎ')">ㄎ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄑ')">ㄑ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄕ')">ㄕ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄘ')">ㄘ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄨ')">ㄨ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄜ')">ㄜ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄠ')">ㄠ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄤ')">ㄤ</button>
+          </div>
+          <div class="keyboard-row">
+            <button class="key-btn" onclick="virtualKeyPress('ㄈ')">ㄈ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄌ')">ㄌ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄏ')">ㄏ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄒ')">ㄒ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄖ')">ㄖ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄙ')">ㄙ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄩ')">ㄩ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄝ')">ㄝ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄡ')">ㄡ</button>
+            <button class="key-btn" onclick="virtualKeyPress('ㄥ')">ㄥ</button>
+          </div>
+          <div class="keyboard-row">
+            <button class="key-btn" onclick="virtualKeyPress('ㄦ')">ㄦ</button>
+            <button class="key-btn tone" onclick="virtualKeyPress(' ')">␣ 空格</button>
+            <button class="key-btn action" onclick="virtualKeyBackspace()">⌫ 刪除</button>
+          </div>
+        </div>
+        
         <div class="message" id="resultMessage"></div>
       </div>
 
       <div id="practiceMode2" style="display:none;">
         <h2 style="text-align:center; font-size:15px; color:#475569;">🧩 Match each word with its meaning!</h2>
+        <div style="text-align:center; margin-bottom:10px;">
+          <button class="sound-btn" style="background:#f59e0b;" onclick="resetMatchGame()">🔄 重新開始配對</button>
+        </div>
         <div class="message" id="matchResultMessage"></div>
         <div class="match-game-container">
           <div class="match-column" id="wordsColumn"></div>
           <div class="match-column" id="meaningsColumn"></div>
         </div>
       </div>
+
+      <div id="practiceMode3" style="display:none;">
+        <h2 style="font-size:15px; margin-top:0; color:#475569;">🎙️ Record your voice for each word:</h2>
+        <div class="task-selector" id="taskSelectorPart3"></div>
+
+        <div class="target-card">
+          <div style="font-size:14px; color:#64748b;">Read out loud:</div>
+          <div class="target-word" id="displayWordPart3">Select Task</div>
+          <button class="sound-btn" onclick="playWordTTSPart3()">🔊 Listen Sample</button>
+        </div>
+
+        <div class="audio-rec-box">
+          <button class="btn-record" id="recBtn" onclick="toggleRecording()">
+            <span id="recIcon">🎙️</span> <span id="recText">Start Recording</span>
+          </button>
+          <div id="recStatus" style="font-size:13px; color:#64748b;">Press red button to start</div>
+
+          <div id="audioPlaybackBox" style="display:none; margin-top:10px; width:100%; text-align:center;">
+            <button class="btn-play-audio" onclick="playMyRecording()" style="margin:0 auto;">
+              ▶️ Play My Recording
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="adminView" class="view-section">
-      <h2 style="font-size:18px;">👑 Admin: Daily Tasks & Student Stats</h2>
+      <h2 style="font-size:18px;">👑 後台管理：日期任務與學生數據統計</h2>
       
       <div style="margin-bottom:15px;">
-        <label style="font-weight:bold; font-size:15px; color:#0369a1;">Publish/View Date:</label>
+        <label style="font-weight:bold; font-size:15px; color:#0369a1;">發佈/檢視日期：</label>
         <input type="date" id="adminDatePicker" onchange="loadAdminTasks()">
       </div>
 
       <div style="margin-bottom:15px; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #cbd5e1;">
         <div class="admin-tab-group">
-          <button class="tab-btn active" onclick="switchAddTab('single')">✏️ Add Single</button>
-          <button class="tab-btn" onclick="switchAddTab('batch')">📋 Excel Batch Paste</button>
+          <button class="tab-btn active" onclick="switchAddTab('single')">✏️ 單筆新增</button>
+          <button class="tab-btn" onclick="switchAddTab('batch')">📋 Excel 批次貼上</button>
         </div>
 
         <div id="tabSingle" class="tab-content active">
           <div style="display:flex; flex-direction:column; gap:8px;">
             <div style="display:flex; gap:8px;">
-              <input type="text" id="newTaskInput" placeholder="Word (e.g. Apple)" oninput="autoFillZhuyin()" style="flex:1;">
-              <input type="text" id="newTaskZhuyin" placeholder="Zhuyin (e.g. ㄆㄧㄥˊㄍㄨㄛˇ)" style="flex:1;">
+              <input type="text" id="newTaskInput" placeholder="中文/英文（例如：蘋果 / Apple）" oninput="autoFillZhuyin()" style="flex:1;">
+              <input type="text" id="newTaskZhuyin" placeholder="注音（例如：ㄆㄧㄥˊㄍㄨㄛˇ）" style="flex:1;">
             </div>
             <div style="display:flex; gap:8px;">
-              <input type="text" id="newTaskMeaning" placeholder="Meaning (e.g. a sweet fruit)" style="flex:2;">
-              <button class="btn-primary" onclick="addTask()">Add Task</button>
+              <input type="text" id="newTaskMeaning" placeholder="詞語意思/英文解釋（例如：甜甜的水果）" style="flex:2;">
+              <button class="btn-primary" onclick="addTask()">新增任務</button>
             </div>
           </div>
         </div>
 
         <div id="tabBatch" class="tab-content">
-          <textarea id="batchInput" style="width:100%; height:80px; box-sizing:border-box; margin-bottom:8px;" placeholder="Apple  ㄆㄧㄥˊㄍㄨㄛˇ  a sweet fruit"></textarea>
-          <button class="btn-primary" onclick="addBatchTasks()" style="width:100%; background:#059669;">🚀 Batch Import</button>
+          <textarea id="batchInput" style="width:100%; height:80px; box-sizing:border-box; margin-bottom:8px;" placeholder="蘋果  ㄆㄧㄥˊㄍㄨㄛˇ  甜甜的水果"></textarea>
+          <button class="btn-primary" onclick="addBatchTasks()" style="width:100%; background:#059669;">🚀 批次匯入</button>
         </div>
       </div>
 
       <div style="margin-bottom:12px; display:flex; align-items:center; gap:10px; background:#e0e7ff; padding:8px 12px; border-radius:8px;">
-        <label style="font-weight:bold; color:#1e1b4b; font-size:14px;">📊 View Student Data:</label>
+        <label style="font-weight:bold; color:#1e1b4b; font-size:14px;">📊 檢視學生數據：</label>
         <select id="adminStudentFilter" onchange="loadAdminTasks()" style="padding:4px 8px; border-radius:6px; font-weight:bold;"></select>
       </div>
 
       <div class="batch-action-bar">
         <label style="font-weight:bold; cursor:pointer; font-size:14px;">
-          <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll(this)" style="cursor:pointer; transform:scale(1.2);"> Select All
+          <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll(this)" style="cursor:pointer; transform:scale(1.2);"> 全選
         </label>
-        <button class="btn-del" onclick="deleteSelectedTasks()" style="padding:6px 12px; font-size:13px; font-weight:bold;">🗑️ Delete Selected</button>
+        <button class="btn-del" onclick="deleteSelectedTasks()" style="padding:6px 12px; font-size:13px; font-weight:bold;">🗑️ 刪除勾選題目</button>
       </div>
 
       <ul class="task-list" id="adminTaskList"></ul>
@@ -384,883 +260,33 @@
 
   <div class="modal-overlay" id="editModal">
     <div class="modal-card" style="text-align:left;">
-      <div style="font-size:18px; font-weight:bold; text-align:center; margin-bottom:12px;">✏️ Edit Task</div>
+      <div style="font-size:18px; font-weight:bold; text-align:center; margin-bottom:12px;">✏️ 編輯任務</div>
       <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:15px;">
-        <input type="text" id="editTaskText" placeholder="Word">
-        <input type="text" id="editTaskZhuyin" placeholder="Zhuyin">
-        <input type="text" id="editTaskMeaning" placeholder="Meaning">
+        <input type="text" id="editTaskText" placeholder="詞語/Word">
+        <input type="text" id="editTaskZhuyin" placeholder="注音/Zhuyin">
+        <input type="text" id="editTaskMeaning" placeholder="意思/Meaning">
       </div>
       <div style="display:flex; gap:8px;">
-        <button class="modal-btn" onclick="saveTaskEdit()" style="background:#16a34a;">Save</button>
-        <button class="modal-btn" onclick="closeModal('editModal')" style="background:#64748b;">Cancel</button>
+        <button class="modal-btn" onclick="saveTaskEdit()" style="background:#16a34a;">儲存更新</button>
+        <button class="modal-btn" onclick="closeModal('editModal')" style="background:#64748b;">取消</button>
       </div>
     </div>
   </div>
 
-  <script>
-    const FIREBASE_ROOT = "https://zuyin-f8797-default-rtdb.firebaseio.com";
-    const AUDIO_BASE = "https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/audio/";
-
-    const ZHUYIN_AUDIO_MAP = {
-      'ㄅ':'F1','ㄆ':'F2','ㄇ':'F3','ㄈ':'F4','ㄉ':'F5','ㄊ':'F6','ㄋ':'F7','ㄌ':'F8','ㄍ':'F9','ㄎ':'F10',
-      'ㄏ':'F11','ㄐ':'F12','ㄑ':'F13','ㄒ':'F14','ㄓ':'F15','ㄔ':'F16','ㄕ':'F17','ㄖ':'F18','ㄗ':'F19','ㄘ':'F20',
-      'ㄙ':'F21','ㄚ':'F22','ㄛ':'F23','ㄜ':'F24','ㄝ':'F25','ㄞ':'F26','ㄟ':'F27','ㄠ':'F28','ㄡ':'F29','ㄢ':'F30',
-      'ㄣ':'F31','ㄤ':'F32','ㄥ':'F33','ㄦ':'F34','ㄧ':'F35','ㄨ':'F36','ㄩ':'F37','ˊ':'F38','ˇ':'F39','ˋ':'F40','˙':'F41'
-    };
-
-    const audioCache = {};
-    let audioCtx = null;
-    let isAdmin = false;
-    let currentStudent = "Evan"; 
-    let studentsList = ["Evan"];
-    let currentTasks = {};
-    let taskKeysArr = [];
-    let currentPracticeMode = 0; 
-
-    let currentTaskId = null;
-    let currentTaskText = "";
-    let flashcardIndex = 0;
-    let isPart1Completed = false;
-    let isPart2Completed = false;
-
-    let matchMatchedIds = new Set();
-    let selectedWordCard = null;
-    let selectedMeaningCard = null;
-
-    let selectedDateObj = new Date(); 
-    let currentWeekStartDate = new Date();
-
-    // Part 1 錄音狀態
-    let recordingsMap = {}; // taskId -> { audio, recordedAt, reviewStatus, reviewedAt }
-    let mediaRecorder = null;
-    let recordedChunks = [];
-    let recordingTaskId = null;
-    let micStream = null;
-    let recordTimeoutId = null;
-    const MAX_RECORD_MS = 10000; // 單次錄音最長 10 秒，避免免費方案資料庫空間被異常長錄音吃掉
-
-    function cleanFormat(str) { return str ? str.replace(/\s+/g, '').normalize('NFC') : ''; }
-    function formatDateStr(d) {
-      const year = d.getFullYear();
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
-    }
-
-    function getLocalStorageKey() {
-      const date = formatDateStr(selectedDateObj);
-      return `zuyin_practice_${currentStudent}_${date}`;
-    }
-
-    function saveLocalProgress() {
-      if (!currentTaskId) return;
-      const key = getLocalStorageKey();
-      const progressData = {
-        currentTaskId,
-        matchMatchedIds: Array.from(matchMatchedIds)
-      };
-      localStorage.setItem(key, JSON.stringify(progressData));
-    }
-
-    function loadLocalProgress() {
-      const key = getLocalStorageKey();
-      const saved = localStorage.getItem(key);
-      if (!saved) return null;
-      try {
-        const data = JSON.parse(saved);
-        if (data.matchMatchedIds) matchMatchedIds = new Set(data.matchMatchedIds);
-        return data;
-      } catch(e) { return null; }
-    }
-
-    function selectDeviceMode(mode) {
-      document.body.className = `device-${mode}`;
-      localStorage.setItem('preferredDeviceMode', mode);
-      const icons = { mobile: '📱', tablet: '📱', desktop: '💻' };
-      const labels = { mobile: 'Phone', tablet: 'Tablet', desktop: 'Desktop' };
-      document.getElementById('currentDeviceIcon').textContent = icons[mode];
-      document.getElementById('currentDeviceLabel').textContent = labels[mode];
-      document.getElementById('deviceModal').classList.add('hidden');
-    }
-
-    function showDeviceSelectModal() { document.getElementById('deviceModal').classList.remove('hidden'); }
-
-    function autoDetectDevice() {
-      const saved = localStorage.getItem('preferredDeviceMode');
-      if (saved) return selectDeviceMode(saved);
-      const w = window.innerWidth;
-      if (w >= 1024) selectDeviceMode('desktop');
-      else if (w >= 600) selectDeviceMode('tablet');
-      else selectDeviceMode('mobile');
-      showDeviceSelectModal();
-    }
-
-    function playSfx(type) {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain); gain.connect(audioCtx.destination);
-
-      if (type === 'correct') {
-        const now = audioCtx.currentTime;
-        osc.type = 'sine'; osc.frequency.setValueAtTime(659.25, now); osc.frequency.setValueAtTime(880, now + 0.12);
-        gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
-        osc.start(now); osc.stop(now + 0.4);
-      } else if (type === 'wrong') {
-        const now = audioCtx.currentTime;
-        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(180, now); osc.frequency.setValueAtTime(140, now + 0.15);
-        gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
-        osc.start(now); osc.stop(now + 0.35);
-      }
-    }
-
-    async function init() {
-      autoDetectDevice();
-      Object.keys(ZHUYIN_AUDIO_MAP).forEach(sym => {
-        try { audioCache[sym] = new Audio(AUDIO_BASE + ZHUYIN_AUDIO_MAP[sym] + ".WAV"); } catch(e){}
-      });
-      if (window.speechSynthesis) {
-        window.speechSynthesis.getVoices();
-        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-      }
-      
-      const today = new Date();
-      selectedDateObj = today;
-      setWeekStartFromDate(today);
-
-      document.getElementById('studentDatePicker').value = formatDateStr(today);
-      document.getElementById('adminDatePicker').value = formatDateStr(today);
-
-      await fetchStudentsList();
-      await loadStudentTasks();
-    }
-
-    function setWeekStartFromDate(d) {
-      const dayOfWeek = d.getDay(); 
-      currentWeekStartDate = new Date(d);
-      currentWeekStartDate.setDate(d.getDate() - dayOfWeek);
-    }
-
-    function changeWeek(offset) {
-      currentWeekStartDate.setDate(currentWeekStartDate.getDate() + (offset * 7));
-      renderWeekCalendar();
-    }
-
-    async function renderWeekCalendar() {
-      const grid = document.getElementById('weekDaysGrid');
-      grid.innerHTML = '';
-      const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-      document.getElementById('weekTitle').textContent = `${currentWeekStartDate.getFullYear()}/${String(currentWeekStartDate.getMonth() + 1).padStart(2,'0')}`;
-
-      for (let i = 0; i < 7; i++) {
-        const d = new Date(currentWeekStartDate);
-        d.setDate(d.getDate() + i);
-        const dateStr = formatDateStr(d);
-
-        const card = document.createElement('div');
-        const isSelected = dateStr === formatDateStr(selectedDateObj);
-        card.className = `day-card ${isSelected ? 'active' : ''}`;
-        card.onclick = () => selectCalendarDate(dateStr);
-
-        let statusText = '';
-        let statusClass = '';
-
-        try {
-          const compRes = await fetch(`${FIREBASE_ROOT}/studentCompletions/${currentStudent}/${dateStr}.json`);
-          const compData = await compRes.json();
-          if (compData) {
-            if (compData.p1 && compData.p2) { statusText = '🏆 All Clear'; statusClass = 'status-badge-complete'; }
-            else if (compData.p1) { statusText = '✅ Part 1'; statusClass = 'status-badge-part'; }
-            else if (compData.p2) { statusText = '✅ Part 2'; statusClass = 'status-badge-part'; }
-          }
-        } catch(e){}
-
-        card.innerHTML = `
-          <div class="day-name">${dayNames[i]}</div>
-          <div class="day-date">${d.getDate()}</div>
-          <div class="day-status ${statusClass}">${statusText}</div>
-        `;
-        grid.appendChild(card);
-      }
-    }
-
-    function selectCalendarDate(dateStr) {
-      selectedDateObj = new Date(dateStr);
-      document.getElementById('studentDatePicker').value = dateStr;
-      loadStudentTasks();
-    }
-
-    function syncDateFromPicker() {
-      const val = document.getElementById('studentDatePicker').value;
-      if (val) {
-        selectedDateObj = new Date(val);
-        setWeekStartFromDate(selectedDateObj);
-        loadStudentTasks();
-      }
-    }
-
-    async function fetchStudentsList() {
-      try {
-        const res = await fetch(`${FIREBASE_ROOT}/students.json`);
-        const data = await res.json();
-        studentsList = (data && Array.isArray(data)) ? data : ["Evan"];
-      } catch(e) { studentsList = ["Evan"]; }
-      renderStudentDropdowns();
-    }
-
-    function renderStudentDropdowns() {
-      const select = document.getElementById('studentSelect');
-      const filter = document.getElementById('adminStudentFilter');
-      select.innerHTML = "";
-      filter.innerHTML = '<option value="ALL">All Students</option>';
-
-      studentsList.forEach(name => {
-        const opt = document.createElement('option'); opt.value = name; opt.textContent = name; select.appendChild(opt);
-        const opt2 = document.createElement('option'); opt2.value = name; opt2.textContent = `👦 ${name}`; filter.appendChild(opt2);
-      });
-      select.value = currentStudent;
-      document.getElementById('targetPrompt').textContent = `👦 ${currentStudent}, enter Zhuyin for:`;
-    }
-
-    async function addNewStudent() {
-      const name = prompt("Enter new student's name:");
-      if (!name || !name.trim()) return;
-      const cleanName = name.trim();
-      if (!studentsList.includes(cleanName)) {
-        studentsList.push(cleanName);
-        await fetch(`${FIREBASE_ROOT}/students.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(studentsList) });
-        currentStudent = cleanName; renderStudentDropdowns(); loadStudentTasks();
-      }
-    }
-
-    function changeCurrentStudent() {
-      currentStudent = document.getElementById('studentSelect').value;
-      document.getElementById('targetPrompt').textContent = `👦 ${currentStudent}, enter Zhuyin for:`;
-      loadStudentTasks();
-    }
-
-    function handleAdminAccess() {
-      if (isAdmin) {
-        isAdmin = false;
-        document.getElementById('adminView').classList.remove('active');
-        document.getElementById('studentView').classList.add('active');
-        document.getElementById('userSelectBar').style.display = 'flex';
-        document.getElementById('toggleAdminBtn').textContent = "👑 Admin";
-        document.getElementById('appTitle').textContent = "🎮 Learning Center";
-        loadStudentTasks();
-      } else {
-        const pwd = prompt("Enter admin password:");
-        if (pwd === "1214") {
-          isAdmin = true;
-          document.getElementById('studentView').classList.remove('active');
-          document.getElementById('adminView').classList.add('active');
-          document.getElementById('userSelectBar').style.display = 'none';
-          document.getElementById('toggleAdminBtn').textContent = "🎮 Switch to Student";
-          document.getElementById('appTitle').textContent = "👑 Admin Panel";
-          loadAdminTasks();
-        } else if (pwd !== null) alert("❌ Wrong password!");
-      }
-    }
-
-    function switchPracticeMode(mode) {
-      currentPracticeMode = mode;
-      document.getElementById('btnMode0').classList.toggle('active', mode === 0);
-      document.getElementById('btnMode1').classList.toggle('active', mode === 1);
-      document.getElementById('btnMode2').classList.toggle('active', mode === 2);
-
-      document.getElementById('practiceMode0').style.display = mode === 0 ? 'block' : 'none';
-      document.getElementById('practiceMode1').style.display = mode === 1 ? 'block' : 'none';
-      document.getElementById('practiceMode2').style.display = mode === 2 ? 'block' : 'none';
-
-      if (mode === 0) updateFlashcardUI();
-      if (mode === 2) initMatchGame();
-    }
-
-    function updateFlashcardUI() {
-      if (taskKeysArr.length === 0) {
-        document.getElementById('fcWord').textContent = "No Words";
-        document.getElementById('fcZhuyin').textContent = "";
-        document.getElementById('fcMeaning').textContent = "No Tasks";
-        document.getElementById('cardProgress').textContent = "0 / 0";
-        return;
-      }
-      document.getElementById('flashcard').classList.remove('flipped');
-      const task = currentTasks[taskKeysArr[flashcardIndex]];
-      document.getElementById('fcWord').textContent = task.text || "";
-      document.getElementById('fcZhuyin').textContent = task.zhuyin || "";
-      document.getElementById('fcMeaning').textContent = task.meaning || "No definition available";
-      document.getElementById('cardProgress').textContent = `${flashcardIndex + 1} / ${taskKeysArr.length}`;
-    }
-
-    function toggleCardFlip() { document.getElementById('flashcard').classList.toggle('flipped'); }
-    function prevFlashcard() { if (taskKeysArr.length > 0) { flashcardIndex = (flashcardIndex - 1 + taskKeysArr.length) % taskKeysArr.length; updateFlashcardUI(); } }
-    function nextFlashcard() { if (taskKeysArr.length > 0) { flashcardIndex = (flashcardIndex + 1) % taskKeysArr.length; updateFlashcardUI(); } }
-
-    function playCurrentCardTTS(side) {
-      if (taskKeysArr.length === 0) return;
-      const task = currentTasks[taskKeysArr[flashcardIndex]];
-      speakTTS(side === 'front' ? task.text : (task.meaning || 'No definition available'));
-    }
-
-    function initMatchGame() {
-      const wordsCol = document.getElementById('wordsColumn');
-      const meaningsCol = document.getElementById('meaningsColumn');
-      const msgEl = document.getElementById('matchResultMessage');
-
-      wordsCol.innerHTML = ''; meaningsCol.innerHTML = ''; msgEl.textContent = '';
-      selectedWordCard = null; selectedMeaningCard = null;
-
-      const validTasks = taskKeysArr.map(k => ({ id: k, ...currentTasks[k] })).filter(t => t.text && t.meaning);
-      if (validTasks.length === 0) {
-        wordsCol.innerHTML = '<div style="color:#64748b; padding:20px;">No matching tasks found!</div>';
-        return;
-      }
-
-      const shuffledWords = [...validTasks].sort(() => Math.random() - 0.5);
-      const shuffledMeanings = [...validTasks].sort(() => Math.random() - 0.5);
-
-      shuffledWords.forEach(item => {
-        const card = document.createElement('div');
-        card.className = `match-card ${matchMatchedIds.has(item.id) ? 'matched' : ''}`;
-        card.dataset.id = item.id;
-        card.innerHTML = `<div>${item.text}</div><div style="font-size:12px; color:#64748b;">(${item.zhuyin||''})</div>`;
-        card.onclick = () => selectWordCard(card);
-        wordsCol.appendChild(card);
-      });
-
-      shuffledMeanings.forEach(item => {
-        const card = document.createElement('div');
-        card.className = `match-card ${matchMatchedIds.has(item.id) ? 'matched' : ''}`;
-        card.dataset.id = item.id;
-        card.innerHTML = `<div>📖 ${item.meaning}</div>`;
-        card.onclick = () => selectMeaningCard(card);
-        meaningsCol.appendChild(card);
-      });
-    }
-
-    function selectWordCard(card) {
-      if (card.classList.contains('matched')) return;
-      if (selectedWordCard) selectedWordCard.classList.remove('selected');
-      selectedWordCard = card; selectedWordCard.classList.add('selected');
-      checkMatchPair();
-    }
-
-    function selectMeaningCard(card) {
-      if (card.classList.contains('matched')) return;
-      if (selectedMeaningCard) selectedMeaningCard.classList.remove('selected');
-      selectedMeaningCard = card; selectedMeaningCard.classList.add('selected');
-      checkMatchPair();
-    }
-
-    async function checkMatchPair() {
-      if (!selectedWordCard || !selectedMeaningCard) return;
-
-      const wordId = selectedWordCard.dataset.id;
-      const meaningId = selectedMeaningCard.dataset.id;
-      const card1 = selectedWordCard; const card2 = selectedMeaningCard;
-      selectedWordCard = null; selectedMeaningCard = null;
-
-      const selectedDate = formatDateStr(selectedDateObj);
-
-      if (wordId === meaningId) {
-        playSfx('correct');
-        card1.classList.remove('selected'); card2.classList.remove('selected');
-        card1.classList.add('matched'); card2.classList.add('matched');
-        
-        matchMatchedIds.add(wordId);
-        saveLocalProgress();
-        recordFirebaseStat(selectedDate, wordId, 'part2', 'correct');
-
-        const validTasksCount = taskKeysArr.filter(k => currentTasks[k].text && currentTasks[k].meaning).length;
-        if (matchMatchedIds.size === validTasksCount) {
-          isPart2Completed = true;
-          await saveCompletionToFirebase('p2', true);
-          document.getElementById('badgePart2').style.display = 'inline-block';
-          renderWeekCalendar();
-          document.getElementById('modalTitle').textContent = `🎉 Great job, ${currentStudent}!`;
-          document.getElementById('completionSummary').textContent = `You cleared all word matches!`;
-          speakTTS(`Great job ${currentStudent}! You completed the matching game!`);
-          setTimeout(() => document.getElementById('completionModal').classList.add('active'), 600);
-        }
-      } else {
-        playSfx('wrong');
-        card1.classList.remove('selected'); card2.classList.remove('selected');
-        card1.classList.add('error-shake'); card2.classList.add('error-shake');
-        recordFirebaseStat(selectedDate, wordId, 'part2', 'wrong');
-        setTimeout(() => { card1.classList.remove('error-shake'); card2.classList.remove('error-shake'); }, 400);
-      }
-    }
-
-    async function saveCompletionToFirebase(partKey, isDone) {
-      const selectedDate = formatDateStr(selectedDateObj);
-      try {
-        await fetch(`${FIREBASE_ROOT}/studentCompletions/${currentStudent}/${selectedDate}/${partKey}.json`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(isDone)
-        });
-      } catch(e){}
-    }
-
-    async function recordFirebaseStat(date, taskId, partKey, field) {
-      try {
-        const statRes = await fetch(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}/studentStats/${currentStudent}/${partKey}_${field}.json`);
-        const currentCount = (await statRes.json()) || 0;
-        await fetch(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}/studentStats/${currentStudent}/${partKey}_${field}.json`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(currentCount + 1)
-        });
-      } catch(e){}
-    }
-
-    async function loadStudentTasks() {
-      const selectedDate = formatDateStr(selectedDateObj);
-      const selectorEl = document.getElementById('taskSelector');
-
-      try {
-        const res = await fetch(`${FIREBASE_ROOT}/dailyTasks/${selectedDate}.json`);
-        const data = await res.json() || {};
-        currentTasks = data; taskKeysArr = Object.keys(data);
-        matchMatchedIds.clear();
-
-        // 從 dailyTasks 內嵌的 recordings 節點還原目前學生的錄音狀態（切換Part或刷新頁面都不會遺失）
-        recordingsMap = {};
-        taskKeysArr.forEach(id => {
-          const rec = data[id] && data[id].recordings && data[id].recordings[currentStudent];
-          if (rec && rec.audio) recordingsMap[id] = rec;
-        });
-
-        try {
-          const compRes = await fetch(`${FIREBASE_ROOT}/studentCompletions/${currentStudent}/${selectedDate}.json`);
-          const compData = await compRes.json() || {};
-          isPart1Completed = !!compData.p1;
-          isPart2Completed = !!compData.p2;
-        } catch(e){ isPart1Completed = false; isPart2Completed = false; }
-
-        const savedProgress = loadLocalProgress();
-
-        document.getElementById('badgePart1').style.display = isPart1Completed ? 'inline-block' : 'none';
-        document.getElementById('badgePart2').style.display = isPart2Completed ? 'inline-block' : 'none';
-
-        renderWeekCalendar();
-
-        selectorEl.innerHTML = "";
-        if (taskKeysArr.length === 0) {
-          selectorEl.innerHTML = "<span style='color:#64748b; font-size:13px;'>No tasks for today!</span>";
-          document.getElementById('displayWord').textContent = "No Tasks";
-          currentTaskId = null; 
-          renderRecordWidget();
-          updateFlashcardUI();
-          if (currentPracticeMode === 2) initMatchGame();
-          return;
-        }
-
-        taskKeysArr.forEach((id, idx) => renderTaskChip(id, idx, data[id]));
-        
-        let targetTaskId = taskKeysArr[0];
-        if (savedProgress && savedProgress.currentTaskId && currentTasks[savedProgress.currentTaskId]) {
-          targetTaskId = savedProgress.currentTaskId;
-        }
-
-        selectTask(targetTaskId);
-
-        flashcardIndex = 0; 
-        switchPracticeMode(currentPracticeMode);
-
-      } catch(e){}
-    }
-
-    function renderTaskChip(id, idx, taskData) {
-      const selectorEl = document.getElementById('taskSelector');
-      let chip = document.getElementById(`chip-${id}`) || document.createElement('div');
-      chip.id = `chip-${id}`; if (!chip.parentNode) selectorEl.appendChild(chip);
-
-      const rec = recordingsMap[id];
-      let statusHtml = '';
-      if (rec && rec.audio) {
-        if (rec.reviewStatus === 'correct') statusHtml = '<span class="rec-icon" style="color:#16a34a;">✅</span>';
-        else if (rec.reviewStatus === 'wrong') statusHtml = '<span class="rec-icon" style="color:#dc2626;">❌</span>';
-        else statusHtml = '<span class="rec-icon" style="color:#0284c7;">🎤</span>';
-      }
-      chip.className = `task-chip ${id === currentTaskId ? 'active' : ''}`;
-      chip.innerHTML = `<span>${idx + 1}. ${taskData.text}</span> ${statusHtml}`;
-      chip.onclick = () => selectTask(id);
-    }
-
-    function selectTask(id) {
-      currentTaskId = id;
-      taskKeysArr.forEach((k, idx) => renderTaskChip(k, idx, currentTasks[k]));
-
-      currentTaskText = currentTasks[id].text;
-      document.getElementById('displayWord').textContent = currentTaskText;
-      document.getElementById('p1ZhuyinDisplay').textContent = currentTasks[id].zhuyin || "";
-
-      const meaningEl = document.getElementById('meaningDisplay');
-      const rec = recordingsMap[id];
-      if (rec && rec.reviewStatus === 'correct' && currentTasks[id].meaning) {
-        meaningEl.innerHTML = `📖 <b>Meaning:</b> ${currentTasks[id].meaning}`;
-        meaningEl.classList.add('active');
-      } else meaningEl.classList.remove('active');
-
-      renderRecordWidget();
-      document.getElementById('resultMessage').textContent = "";
-      saveLocalProgress();
-    }
-
-    function renderRecordWidget() {
-      const statusText = document.getElementById('recordStatusText');
-      const btnStart = document.getElementById('btnStartRecord');
-      const btnStop = document.getElementById('btnStopRecord');
-      const btnPlay = document.getElementById('btnPlayRecord');
-      const btnReRecord = document.getElementById('btnReRecord');
-      const reviewBox = document.getElementById('reviewStatusBox');
-
-      btnStop.style.display = 'none';
-      reviewBox.className = 'review-status-box';
-      reviewBox.textContent = '';
-
-      if (!currentTaskId) {
-        statusText.textContent = 'Please select a word first';
-        statusText.className = 'record-status-text';
-        btnStart.style.display = 'none'; btnPlay.style.display = 'none'; btnReRecord.style.display = 'none';
-        return;
-      }
-
-      const rec = recordingsMap[currentTaskId];
-      if (rec && rec.audio) {
-        statusText.textContent = '✅ Recording complete';
-        statusText.className = 'record-status-text recorded';
-        btnStart.style.display = 'none';
-        btnPlay.style.display = 'inline-flex';
-        btnReRecord.style.display = 'inline-flex';
-
-        if (rec.reviewStatus === 'correct') { reviewBox.className = 'review-status-box correct'; reviewBox.textContent = '✅ Correct!'; }
-        else if (rec.reviewStatus === 'wrong') { reviewBox.className = 'review-status-box wrong'; reviewBox.textContent = '❌ Not quite right, try again!'; }
-        else { reviewBox.className = 'review-status-box pending'; reviewBox.textContent = '⏳ Not reviewed yet'; }
-      } else {
-        statusText.textContent = 'Not recorded yet';
-        statusText.className = 'record-status-text';
-        btnStart.style.display = 'inline-flex';
-        btnPlay.style.display = 'none';
-        btnReRecord.style.display = 'none';
-      }
-    }
-
-    async function startRecording() {
-      if (!currentTaskId) return;
-      const statusText = document.getElementById('recordStatusText');
-      try {
-        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      } catch(e) {
-        alert('⚠️ Could not access microphone. Please allow microphone access in your browser.');
-        return;
-      }
-
-      const mimeType = (window.MediaRecorder && MediaRecorder.isTypeSupported('audio/webm')) ? 'audio/webm' : '';
-      recordedChunks = [];
-      recordingTaskId = currentTaskId;
-      try {
-        mediaRecorder = mimeType ? new MediaRecorder(micStream, { mimeType }) : new MediaRecorder(micStream);
-      } catch(e) {
-        mediaRecorder = new MediaRecorder(micStream);
-      }
-
-      mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
-      mediaRecorder.onstop = onRecordingStop;
-      mediaRecorder.start();
-
-      document.getElementById('btnStartRecord').style.display = 'none';
-      document.getElementById('btnPlayRecord').style.display = 'none';
-      document.getElementById('btnReRecord').style.display = 'none';
-      document.getElementById('btnStopRecord').style.display = 'inline-flex';
-      statusText.textContent = '🔴 Recording (max 10s), say the word into the mic...';
-      statusText.className = 'record-status-text recording';
-
-      recordTimeoutId = setTimeout(() => {
-        if (mediaRecorder && mediaRecorder.state === 'recording') stopRecording();
-      }, MAX_RECORD_MS);
-    }
-
-    function stopRecording() {
-      if (recordTimeoutId) { clearTimeout(recordTimeoutId); recordTimeoutId = null; }
-      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-      if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
-    }
-
-    async function onRecordingStop() {
-      const taskIdForThisRecording = recordingTaskId;
-      const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
-      recordedChunks = [];
-
-      const statusText = document.getElementById('recordStatusText');
-      statusText.textContent = '⏳ Saving recording...';
-      statusText.className = 'record-status-text';
-
-      const base64Audio = await blobToBase64(blob);
-      const selectedDate = formatDateStr(selectedDateObj);
-
-      const recordData = { audio: base64Audio, recordedAt: Date.now(), reviewStatus: null };
-      recordingsMap[taskIdForThisRecording] = recordData;
-
-      try {
-        await fetch(`${FIREBASE_ROOT}/dailyTasks/${selectedDate}/${taskIdForThisRecording}/recordings/${currentStudent}.json`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(recordData)
-        });
-      } catch(e){}
-
-      if (!currentTasks[taskIdForThisRecording]) currentTasks[taskIdForThisRecording] = {};
-      if (!currentTasks[taskIdForThisRecording].recordings) currentTasks[taskIdForThisRecording].recordings = {};
-      currentTasks[taskIdForThisRecording].recordings[currentStudent] = recordData;
-
-      renderTaskChip(taskIdForThisRecording, taskKeysArr.indexOf(taskIdForThisRecording), currentTasks[taskIdForThisRecording]);
-      if (taskIdForThisRecording === currentTaskId) renderRecordWidget();
-
-      const selectedDateStr = formatDateStr(selectedDateObj);
-      if (taskKeysArr.length > 0 && taskKeysArr.every(id => recordingsMap[id] && recordingsMap[id].audio)) {
-        if (!isPart1Completed) {
-          isPart1Completed = true;
-          await saveCompletionToFirebase('p1', true);
-          document.getElementById('badgePart1').style.display = 'inline-block';
-          renderWeekCalendar();
-          document.getElementById('modalTitle').textContent = `🎉 Awesome, ${currentStudent}!`;
-          document.getElementById('completionSummary').textContent = `You recorded all the words!`;
-          speakTTS(`Awesome ${currentStudent}! You recorded all the words!`);
-          setTimeout(() => document.getElementById('completionModal').classList.add('active'), 600);
-        }
-      } else {
-        setTimeout(() => autoNextUnrecordedTask(taskIdForThisRecording), 800);
-      }
-    }
-
-    function blobToBase64(blob) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onloadend = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(blob);
-      });
-    }
-
-    function playMyRecording() {
-      const rec = recordingsMap[currentTaskId];
-      if (!rec || !rec.audio) return;
-      const player = new Audio(rec.audio);
-      player.play().catch(() => {});
-    }
-
-    function autoNextUnrecordedTask(fromId) {
-      const currIdx = taskKeysArr.indexOf(fromId);
-      for (let i = currIdx + 1; i < taskKeysArr.length; i++) if (!recordingsMap[taskKeysArr[i]] || !recordingsMap[taskKeysArr[i]].audio) return selectTask(taskKeysArr[i]);
-      for (let i = 0; i < currIdx; i++) if (!recordingsMap[taskKeysArr[i]] || !recordingsMap[taskKeysArr[i]].audio) return selectTask(taskKeysArr[i]);
-    }
-
-    function playZhuyinAudio(sym) { if (audioCache[sym]) { audioCache[sym].currentTime = 0; audioCache[sym].play().catch(() => speakTTS(sym)); } else speakTTS(sym); }
-    
-    function speakTTS(text) {
-      if (!text) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      const isEnglish = /[a-zA-Z]/.test(text);
-
-      if (isEnglish) {
-        u.lang = 'en-US'; u.rate = 0.95; 
-        const voices = window.speechSynthesis.getVoices();
-        const preferredUsVoice = voices.find(v => v.lang.includes('en') && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural') || v.name.includes('US')));
-        if (preferredUsVoice) u.voice = preferredUsVoice;
-      } else {
-        u.lang = 'zh-TW'; u.rate = 0.45; 
-      }
-      window.speechSynthesis.speak(u);
-    }
-
-    function playWordTTS() { if (currentTaskText) speakTTS(currentTaskText); }
-    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-
-    /* 後台管理數據載入 */
-    async function loadAdminTasks() {
-      const date = document.getElementById('adminDatePicker').value;
-      const selectedFilter = document.getElementById('adminStudentFilter').value;
-      if (!date) return;
-
-      const listEl = document.getElementById('adminTaskList');
-      listEl.innerHTML = "<li>Loading...</li>";
-
-      try {
-        const res = await fetch(`${FIREBASE_ROOT}/dailyTasks/${date}.json`);
-        const data = await res.json() || {};
-        currentTasks = data; listEl.innerHTML = "";
-        const keys = Object.keys(data);
-
-        if (keys.length === 0) return listEl.innerHTML = "<li style='color:#64748b;'>No tasks!</li>";
-
-        keys.forEach((id, index) => {
-          const item = data[id];
-          let p1_c = 0, p1_w = 0, p2_c = 0, p2_w = 0;
-
-          if (item.studentStats) {
-            if (selectedFilter === "ALL") {
-              Object.keys(item.studentStats).forEach(st => {
-                p1_c += item.studentStats[st].part1_correct || 0;
-                p1_w += item.studentStats[st].part1_wrong || 0;
-                p2_c += item.studentStats[st].part2_correct || 0;
-                p2_w += item.studentStats[st].part2_wrong || 0;
-              });
-            } else if (item.studentStats[selectedFilter]) {
-              p1_c = item.studentStats[selectedFilter].part1_correct || 0;
-              p1_w = item.studentStats[selectedFilter].part1_wrong || 0;
-              p2_c = item.studentStats[selectedFilter].part2_correct || 0;
-              p2_w = item.studentStats[selectedFilter].part2_wrong || 0;
-            }
-          }
-
-          const li = document.createElement('li');
-          li.className = 'task-item';
-
-          let recordingSectionHtml = '';
-          if (selectedFilter === "ALL") {
-            recordingSectionHtml = `<div style="font-size:12px; color:#94a3b8; margin-top:2px;">💡 Select a specific student above to listen and grade recordings</div>`;
-          } else {
-            const rec = item.recordings && item.recordings[selectedFilter];
-            if (rec && rec.audio) {
-              const status = rec.reviewStatus;
-              const statusText = status === 'correct' ? '✅' : status === 'wrong' ? '❌' : '⏳';
-              recordingSectionHtml = `
-                <div class="admin-record-box">
-                  <audio controls src="${rec.audio}"></audio>
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:12px; font-weight:bold;">${statusText}</span>
-                    <div class="grade-btn-row">
-                      <button class="btn-grade-correct ${status==='correct'?'active-grade':''}" onclick="gradeRecording('${id}','${selectedFilter}','correct')">✅</button>
-                      <button class="btn-grade-wrong ${status==='wrong'?'active-grade':''}" onclick="gradeRecording('${id}','${selectedFilter}','wrong')">❌</button>
-                    </div>
-                  </div>
-                </div>`;
-            } else {
-              recordingSectionHtml = `<div style="font-size:12px; color:#94a3b8; margin-top:2px;">🎤 ${selectedFilter} Not recorded yet</div>`;
-            }
-          }
-
-          li.innerHTML = `
-            <div class="task-item-top">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <input type="checkbox" class="task-checkbox" data-id="${id}">
-                <div>
-                  <b>${index + 1}. ${item.text}</b> <span style="font-size:12px; color:#64748b;">(${item.zhuyin || 'not set'})</span>
-                  <br><span style="font-size:12px; color:#475569;">📖 ${item.meaning || 'no meaning'}</span>
-                  <div style="margin-top:4px;">
-                    <span style="font-size:11px; font-weight:bold; color:#475569;">Part 1 (Recording):</span>
-                    <span class="stat-badge badge-correct">Correct:${p1_c}</span><span class="stat-badge badge-wrong">Wrong:${p1_w}</span> | 
-                    <span style="font-size:11px; font-weight:bold; color:#475569;">Part 2 (Matching):</span>
-                    <span class="stat-badge badge-correct">Match:${p2_c}</span><span class="stat-badge badge-wrong">Wrong:${p2_w}</span>
-                  </div>
-                </div>
-              </div>
-              <div>
-                <button class="btn-edit" onclick="openTaskEdit('${id}')">✏️ Edit</button>
-                <button class="btn-del" onclick="deleteTask('${id}')">Delete</button>
-              </div>
-            </div>
-            ${recordingSectionHtml}
-          `;
-          listEl.appendChild(li);
-        });
-      } catch(e){}
-    }
-
-    async function gradeRecording(taskId, student, verdict) {
-      const date = document.getElementById('adminDatePicker').value;
-      try {
-        await fetch(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}/recordings/${student}/reviewStatus.json`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(verdict)
-        });
-        await fetch(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}/recordings/${student}/reviewedAt.json`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Date.now())
-        });
-        await recordFirebaseStat(date, taskId, 'part1', verdict);
-        loadAdminTasks();
-      } catch(e){}
-    }
-
-    function toggleSelectAll(masterCb) { document.querySelectorAll('.task-checkbox').forEach(cb => cb.checked = masterCb.checked); }
-
-    async function deleteSelectedTasks() {
-      const cbs = document.querySelectorAll('.task-checkbox:checked');
-      if (cbs.length === 0) return alert("Please select tasks to delete!");
-      if (!confirm(`Delete the selected ${cbs.length} task(s)?`)) return;
-
-      const date = document.getElementById('adminDatePicker').value;
-      const promises = Array.from(cbs).map(cb => fetch(`${FIREBASE_ROOT}/dailyTasks/${date}/${cb.dataset.id}.json`, { method: 'DELETE' }));
-      await Promise.all(promises); loadAdminTasks();
-    }
-
-    function openTaskEdit(taskId) {
-      editingTaskId = taskId; const task = currentTasks[taskId]; if (!task) return;
-      document.getElementById('editTaskText').value = task.text || "";
-      document.getElementById('editTaskZhuyin').value = task.zhuyin || "";
-      document.getElementById('editTaskMeaning').value = task.meaning || "";
-      document.getElementById('editModal').classList.add('active');
-    }
-
-    async function saveTaskEdit() {
-      if (!editingTaskId) return;
-      const date = document.getElementById('adminDatePicker').value;
-      await fetch(`${FIREBASE_ROOT}/dailyTasks/${date}/${editingTaskId}.json`, {
-        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          text: document.getElementById('editTaskText').value.trim(),
-          zhuyin: cleanFormat(document.getElementById('editTaskZhuyin').value.trim()),
-          meaning: document.getElementById('editTaskMeaning').value.trim()
-        })
-      });
-      closeModal('editModal'); loadAdminTasks();
-    }
-
-    async function addTask() {
-      const date = document.getElementById('adminDatePicker').value;
-      const text = document.getElementById('newTaskInput').value.trim();
-      const zhuyin = cleanFormat(document.getElementById('newTaskZhuyin').value.trim());
-      const meaning = document.getElementById('newTaskMeaning').value.trim();
-      if (!text || !zhuyin) return alert("Please fill in the word and Zhuyin!");
-
-      await fetch(`${FIREBASE_ROOT}/dailyTasks/${date}.json`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, zhuyin, meaning, timestamp: Date.now() })
-      });
-      document.getElementById('newTaskInput').value = ""; document.getElementById('newTaskZhuyin').value = ""; document.getElementById('newTaskMeaning').value = "";
-      loadAdminTasks();
-    }
-
-    async function addBatchTasks() {
-      const date = document.getElementById('adminDatePicker').value;
-      const lines = document.getElementById('batchInput').value.trim().split('\n');
-      for (let line of lines) {
-        const cols = line.trim().split(/\t|,/); if (!cols[0]) continue;
-        let zhuyin = cols[1] ? cleanFormat(cols[1].trim()) : '';
-        if (!zhuyin && window.pinyinpro) zhuyin = cleanFormat(window.pinyinpro.pinyin(cols[0].trim(), { type: 'zhuyin' }));
-        await fetch(`${FIREBASE_ROOT}/dailyTasks/${date}.json`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: cols[0].trim(), zhuyin, meaning: cols[2] ? cols[2].trim() : "", timestamp: Date.now() })
-        });
-      }
-      document.getElementById('batchInput').value = ""; loadAdminTasks();
-    }
-
-    async function deleteTask(taskId) {
-      if (!confirm("Confirm delete?")) return;
-      const date = document.getElementById('adminDatePicker').value;
-      await fetch(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}.json`, { method: 'DELETE' }); loadAdminTasks();
-    }
-
-    function switchAddTab(type) {
-      document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', (i===0&&type==='single')||(i===1&&type==='batch')));
-      document.getElementById('tabSingle').classList.toggle('active', type==='single');
-      document.getElementById('tabBatch').classList.toggle('active', type==='batch');
-    }
-
-    function autoFillZhuyin() {
-      const text = document.getElementById('newTaskInput').value.trim();
-      if (text && window.pinyinpro) document.getElementById('newTaskZhuyin').value = cleanFormat(window.pinyinpro.pinyin(text, { type: 'zhuyin' }));
-    }
-
-    window.onload = init;
-  </script>
+  <div class="modal-overlay" id="adminLoginModal">
+    <div class="modal-card" style="text-align:left;">
+      <div style="font-size:18px; font-weight:bold; text-align:center; margin-bottom:12px;">🔒 後台登入</div>
+      <input type="password" id="adminPwdInput" placeholder="請輸入後台密碼" style="width:100%; box-sizing:border-box; margin-bottom:8px;" onkeydown="if(event.key==='Enter') confirmAdminLogin()">
+      <div id="adminPwdError" style="display:none; color:#dc2626; font-size:13px; margin-bottom:10px;">❌ 密碼錯誤，請再試一次</div>
+      <div style="display:flex; gap:8px;">
+        <button class="modal-btn" onclick="confirmAdminLogin()" style="background:#16a34a;">登入</button>
+        <button class="modal-btn" onclick="closeModal('adminLoginModal')" style="background:#64748b;">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
