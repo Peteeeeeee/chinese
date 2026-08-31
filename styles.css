@@ -110,6 +110,7 @@
 
     .target-card { background: #fffbebf5; border: 2px solid #fde68a; border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 15px; }
     .target-word { font-size: 48px; font-weight: bold; color: #1e1b4b; margin: 8px 0; letter-spacing: 4px; }
+    .target-zhuyin { font-size: 20px; color: #64748b; margin: -4px 0 8px; }
     .sound-btn { background-color: var(--accent); color: white; font-size: 14px; font-weight: bold; padding: 8px 16px; border: none; border-radius: 8px; cursor: pointer; }
     .meaning-box { display: none; margin-top: 10px; padding: 10px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; color: #166534; font-size: 15px; text-align: center; font-weight: 500; }
     .meaning-box.active { display: block; }

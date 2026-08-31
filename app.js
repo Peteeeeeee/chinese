@@ -541,15 +541,27 @@
     function updatePart3UI() {
       if (!currentTaskId || !currentTasks[currentTaskId]) {
         document.getElementById('displayWordPart3').textContent = "🎉 今天沒有任務";
+        document.getElementById('displayZhuyinPart3').textContent = '';
         return;
       }
       document.getElementById('displayWordPart3').textContent = currentTasks[currentTaskId].text;
-      
+      document.getElementById('displayZhuyinPart3').textContent = currentTasks[currentTaskId].zhuyin || '';
+
       const audioPlaybackBox = document.getElementById('audioPlaybackBox');
-      if (recordedAudioMap[currentTaskId]) {
+      const hasRecording = !!recordedAudioMap[currentTaskId];
+      if (hasRecording) {
         audioPlaybackBox.style.display = 'block';
       } else {
         audioPlaybackBox.style.display = 'none';
+      }
+
+      // 每次切換到新的字，錄音按鈕狀態要跟著這個字有沒有錄過音重設，
+      // 不然會沿用上一個字錄完之後留下的「Re-record」字樣
+      if (!isRecording) {
+        document.getElementById('recBtn').classList.remove('recording');
+        document.getElementById('recIcon').textContent = '🎙️';
+        document.getElementById('recText').textContent = hasRecording ? 'Re-record' : 'Start Recording';
+        document.getElementById('recStatus').textContent = hasRecording ? '✅ Recording saved. Tap to re-record.' : 'Press red button to start';
       }
     }
 
@@ -575,7 +587,10 @@
               const base64Audio = reader.result;
               await uploadAudioToFirebase(currentTaskId, base64Audio);
               updatePart3UI();
-              checkPart3Completion();
+              await checkPart3Completion();
+              if (!isPart3Completed) {
+                setTimeout(autoNextPart3Task, 900);
+              }
             };
           };
 
@@ -859,6 +874,13 @@
       const currIdx = taskKeysArr.indexOf(currentTaskId);
       for (let i = currIdx + 1; i < taskKeysArr.length; i++) if (taskStatusMap[taskKeysArr[i]] !== 'correct') return selectTask(taskKeysArr[i]);
       for (let i = 0; i < currIdx; i++) if (taskStatusMap[taskKeysArr[i]] !== 'correct') return selectTask(taskKeysArr[i]);
+    }
+
+    function autoNextPart3Task() {
+      if (currentPracticeMode !== 3) return;
+      const currIdx = taskKeysArr.indexOf(currentTaskId);
+      for (let i = currIdx + 1; i < taskKeysArr.length; i++) if (!recordedAudioMap[taskKeysArr[i]]) return selectTask(taskKeysArr[i]);
+      for (let i = 0; i < currIdx; i++) if (!recordedAudioMap[taskKeysArr[i]]) return selectTask(taskKeysArr[i]);
     }
 
     function revealAnswer() { document.getElementById('resultMessage').innerHTML = `💡 Answer: <b>${correctZhuyinAnswer}</b>`; }
