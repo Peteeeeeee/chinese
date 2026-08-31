@@ -1,3 +1,4 @@
+
 <title>找字對決</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
@@ -608,20 +609,25 @@
   /* ================= online dictionary (CC-CEDICT) =================
      This part is what actually lets the page look up ANY word, not just
      the ones hand-typed into WORD_INFO_BY_TEXT above. It fetches the
-     public CC-CEDICT file at runtime, decompresses it in the browser, and
-     parses it into a Traditional-Chinese -> {pinyin, definitions} table.
+     public CC-CEDICT file at runtime (plain UTF-8 text, mirrored on GitHub
+     where raw.githubusercontent.com/cdn.jsdelivr.net send permissive CORS
+     headers to any origin) and parses it into a
+     Traditional-Chinese -> {pinyin, definitions} table.
 
      IMPORTANT — this only works when the page is served over http(s) from
-     a real origin (e.g. GitHub Pages), not opened as a local file:// page,
-     and only if CEDICT_URL actually allows cross-origin fetches from your
-     domain (CORS). When published as a Claude Artifact, the sandbox blocks
-     this fetch entirely by design — the page still works, it just falls
-     back to the small built-in dictionary above. If CEDICT_URL ever stops
-     working, swap in a different mirror of the same file — the parser
-     just needs the standard CC-CEDICT text format:
+     a real origin (e.g. GitHub Pages), not opened as a local file:// page.
+     When published as a Claude Artifact, the sandbox blocks this fetch
+     entirely by design — the page still works, it just falls back to the
+     small built-in dictionary above. Two mirrors are tried in order in
+     case one is ever down or rate-limited; if both ever stop working, swap
+     in a different mirror of the same file — the parser just needs the
+     standard CC-CEDICT text format:
        Traditional Simplified [pin1 yin1] /definition 1/definition 2/.../
   */
-  var CEDICT_URL = "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz";
+  var CEDICT_URLS = [
+    "https://cdn.jsdelivr.net/gh/regisb/CC-CEDICT@master/cedict_ts.u8",
+    "https://raw.githubusercontent.com/regisb/CC-CEDICT/master/cedict_ts.u8"
+  ];
   var onlineDict = null;            // Map<traditional string, {pinyin, defs[]}>
   var onlineDictStatus = "idle";    // idle | loading | ready | error
   var currentAnswerRenderId = null; // which symbol id answer-info is currently showing
@@ -707,20 +713,28 @@
     return map;
   }
 
+  function fetchTextTryingMirrors(urls, i){
+    if (i >= urls.length) return Promise.reject(new Error("all mirrors failed"));
+    return fetch(urls[i])
+      .then(function(res){
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.text();
+      })
+      .catch(function(err){
+        if (i + 1 < urls.length) return fetchTextTryingMirrors(urls, i + 1);
+        throw err;
+      });
+  }
+
   function loadOnlineDict(){
-    if (typeof DecompressionStream === "undefined" || typeof fetch === "undefined"){
+    if (typeof fetch === "undefined"){
       onlineDictStatus = "error";
       updateDictStatusUI();
       return;
     }
     onlineDictStatus = "loading";
     updateDictStatusUI();
-    fetch(CEDICT_URL)
-      .then(function(res){
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        var stream = res.body.pipeThrough(new DecompressionStream("gzip"));
-        return new Response(stream).text();
-      })
+    fetchTextTryingMirrors(CEDICT_URLS, 0)
       .then(function(text){
         onlineDict = parseCedictText(text);
         onlineDictStatus = "ready";
