@@ -19,6 +19,23 @@
       return url + (url.includes('?') ? '&' : '?') + 'auth=' + currentIdToken;
     }
 
+    // 統一包一層 fetch：如果拿到 401(代表當下帶的登入權杖已經失效/還沒抓到)，
+    // 就強制跟 Firebase 要一個全新的權杖再重打一次，避免偶發性的權杖過期/時機不對
+    // 讓讀寫(尤其是完成狀態跟錄音)默默失敗。
+    async function fetchWithAuthRetry(rawUrl, opts) {
+      let resp = await fetch(withAuth(rawUrl), opts);
+      if (resp.status === 401 && fbAuth.currentUser) {
+        try {
+          currentIdToken = await fbAuth.currentUser.getIdToken(true);
+        } catch(e) {
+          console.error('強制刷新登入權杖失敗:', e);
+          return resp;
+        }
+        resp = await fetch(withAuth(rawUrl), opts);
+      }
+      return resp;
+    }
+
     let authReadyResolve;
     const authReady = new Promise(resolve => { authReadyResolve = resolve; });
     let authReadyFired = false;
@@ -160,16 +177,21 @@
     function saveLocalProgress() {
       if (!currentTaskId) return;
       const key = getLocalStorageKey();
+      // 注意：錄音檔(base64)不放進 localStorage —— 瀏覽器本機儲存空間有限(通常 5~10MB)，
+      // 錄音檔案案很容易就把配額塞爆，一旦寫入失敗會連 taskStatusMap 這些小資料也一起存不進去。
+      // 錄音檔真正的保存靠 Firebase(uploadAudioToFirebase)，這裡只需要記住目前有錄過哪些字即可。
       const progressData = {
         currentTaskId,
         inputVal: virtualInputText,
         taskStatusMap,
         matchMatchedIds: Array.from(matchMatchedIds),
-        recordedAudioMap
+        recordedTaskIds: Object.keys(recordedAudioMap)
       };
       try {
         localStorage.setItem(key, JSON.stringify(progressData));
-      } catch(e){}
+      } catch(e){
+        console.error('saveLocalProgress 寫入 localStorage 失敗(可能容量已滿):', e);
+      }
     }
 
     function loadLocalProgress() {
@@ -180,6 +202,7 @@
         const data = JSON.parse(saved);
         if (data.taskStatusMap) taskStatusMap = data.taskStatusMap;
         if (data.matchMatchedIds) matchMatchedIds = new Set(data.matchMatchedIds);
+        // 相容舊版本(曾把整份錄音存在 localStorage)留下的資料
         if (data.recordedAudioMap) recordedAudioMap = { ...recordedAudioMap, ...data.recordedAudioMap };
         return data;
       } catch(e) { return null; }
@@ -280,7 +303,7 @@
         let statusClass = '';
 
         try {
-          const compRes = await fetch(withAuth(`${FIREBASE_ROOT}/studentCompletions/${currentStudent}/${dateStr}.json`));
+          const compRes = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${currentStudent}/${dateStr}.json`);
           const compData = await compRes.json();
           if (compData) {
             if (compData.p1 && compData.p2 && compData.p3) { statusText = '🏆 All Clear'; statusClass = 'status-badge-complete'; }
@@ -341,7 +364,7 @@
       const cleanName = name.trim();
       if (!studentsList.includes(cleanName)) {
         studentsList.push(cleanName);
-        await fetch(withAuth(`${FIREBASE_ROOT}/students.json`), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(studentsList) });
+        await fetchWithAuthRetry(`${FIREBASE_ROOT}/students.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(studentsList) });
         currentStudent = cleanName; renderStudentDropdowns(); loadStudentTasks();
       }
     }
@@ -548,11 +571,21 @@
       document.getElementById('displayZhuyinPart3').textContent = currentTasks[currentTaskId].zhuyin || '';
 
       const audioPlaybackBox = document.getElementById('audioPlaybackBox');
+      const recordingPlayer = document.getElementById('myRecordingPlayer');
       const hasRecording = !!recordedAudioMap[currentTaskId];
       if (hasRecording) {
         audioPlaybackBox.style.display = 'block';
+        if (recordingPlayer) {
+          recordingPlayer.pause();
+          recordingPlayer.src = recordedAudioMap[currentTaskId];
+        }
       } else {
         audioPlaybackBox.style.display = 'none';
+        if (recordingPlayer) {
+          recordingPlayer.pause();
+          recordingPlayer.removeAttribute('src');
+          recordingPlayer.load();
+        }
       }
 
       // 每次切換到新的字，錄音按鈕狀態要跟著這個字有沒有錄過音重設，
@@ -620,7 +653,7 @@
       saveLocalProgress();
 
       try {
-        const resp = await fetch(withAuth(`${FIREBASE_ROOT}/studentAudio/${currentStudent}/${selectedDate}/${taskId}.json`), {
+        const resp = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentAudio/${currentStudent}/${selectedDate}/${taskId}.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(base64Audio)
@@ -639,7 +672,7 @@
       loadLocalProgress();
 
       try {
-        const res = await fetch(withAuth(`${FIREBASE_ROOT}/studentAudio/${currentStudent}/${selectedDate}.json`));
+        const res = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentAudio/${currentStudent}/${selectedDate}.json`);
         const firebaseAudios = await res.json();
         if (firebaseAudios && typeof firebaseAudios === 'object') {
           recordedAudioMap = { ...recordedAudioMap, ...firebaseAudios };
@@ -671,7 +704,7 @@
     async function saveCompletionToFirebase(partKey, isDone) {
       const selectedDate = formatDateStr(selectedDateObj);
       try {
-        const resp = await fetch(withAuth(`${FIREBASE_ROOT}/studentCompletions/${currentStudent}/${selectedDate}/${partKey}.json`), {
+        const resp = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${currentStudent}/${selectedDate}/${partKey}.json`, {
           method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(isDone)
         });
         if (!resp.ok) {
@@ -685,7 +718,7 @@
       try {
         const statRes = await fetch(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}/studentStats/${currentStudent}/${partKey}_${field}.json`);
         const currentCount = (await statRes.json()) || 0;
-        const resp = await fetch(withAuth(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}/studentStats/${currentStudent}/${partKey}_${field}.json`), {
+        const resp = await fetchWithAuthRetry(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}/studentStats/${currentStudent}/${partKey}_${field}.json`, {
           method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(currentCount + 1)
         });
         if (!resp.ok) {
@@ -717,7 +750,7 @@
         taskStatusMap = {}; taskWrongCountMap = {}; matchMatchedIds.clear(); recordedAudioMap = {};
 
         try {
-          const compRes = await fetch(withAuth(`${FIREBASE_ROOT}/studentCompletions/${currentStudent}/${selectedDate}.json`));
+          const compRes = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${currentStudent}/${selectedDate}.json`);
           const compData = await compRes.json() || {};
           isPart1Completed = !!compData.p1;
           isPart2Completed = !!compData.p2;
@@ -977,7 +1010,7 @@
       if (!confirm(`確定要刪除選取的 ${cbs.length} 筆題目嗎？`)) return;
 
       const date = document.getElementById('adminDatePicker').value;
-      const promises = Array.from(cbs).map(cb => fetch(withAuth(`${FIREBASE_ROOT}/dailyTasks/${date}/${cb.dataset.id}.json`), { method: 'DELETE' }));
+      const promises = Array.from(cbs).map(cb => fetchWithAuthRetry(`${FIREBASE_ROOT}/dailyTasks/${date}/${cb.dataset.id}.json`, { method: 'DELETE' }));
       await Promise.all(promises); loadAdminTasks();
     }
 
@@ -992,7 +1025,7 @@
     async function saveTaskEdit() {
       if (!editingTaskId) return;
       const date = document.getElementById('adminDatePicker').value;
-      await fetch(withAuth(`${FIREBASE_ROOT}/dailyTasks/${date}/${editingTaskId}.json`), {
+      await fetchWithAuthRetry(`${FIREBASE_ROOT}/dailyTasks/${date}/${editingTaskId}.json`, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           text: document.getElementById('editTaskText').value.trim(),
@@ -1010,7 +1043,7 @@
       const meaning = document.getElementById('newTaskMeaning').value.trim();
       if (!text || !zhuyin) return alert("請填寫詞語與注音！");
 
-      await fetch(withAuth(`${FIREBASE_ROOT}/dailyTasks/${date}.json`), {
+      await fetchWithAuthRetry(`${FIREBASE_ROOT}/dailyTasks/${date}.json`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text, zhuyin, meaning, timestamp: Date.now() })
       });
@@ -1025,7 +1058,7 @@
         const cols = line.trim().split(/\t|,/); if (!cols[0]) continue;
         let zhuyin = cols[1] ? cleanFormat(cols[1].trim()) : '';
         if (!zhuyin && window.pinyinpro) zhuyin = cleanFormat(window.pinyinpro.pinyin(cols[0].trim(), { type: 'zhuyin' }));
-        await fetch(withAuth(`${FIREBASE_ROOT}/dailyTasks/${date}.json`), {
+        await fetchWithAuthRetry(`${FIREBASE_ROOT}/dailyTasks/${date}.json`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text: cols[0].trim(), zhuyin, meaning: cols[2] ? cols[2].trim() : "", timestamp: Date.now() })
         });
@@ -1036,7 +1069,7 @@
     async function deleteTask(taskId) {
       if (!confirm("確定刪除？")) return;
       const date = document.getElementById('adminDatePicker').value;
-      await fetch(withAuth(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}.json`), { method: 'DELETE' }); loadAdminTasks();
+      await fetchWithAuthRetry(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}.json`, { method: 'DELETE' }); loadAdminTasks();
     }
 
     function switchAddTab(type) {
