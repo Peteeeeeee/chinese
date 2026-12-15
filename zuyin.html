@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bopomofo & Vocabulary Practice System</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261215b">
 
   <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.19.6/dist/index.js"></script>
 </head>
@@ -49,6 +49,8 @@
         <div class="week-days-grid" id="weekDaysGrid"></div>
       </div>
 
+      <div id="courseBanner" style="display:none; background:#f5f3ff; border:2px solid #c4b5fd; border-radius:12px; padding:10px 12px; margin-bottom:12px;"></div>
+
       <div class="mode-switch-bar">
         <div class="mode-btn active" id="btnMode0" onclick="switchPracticeMode(0)"><span>🎴 Flashcards</span></div>
         <div class="mode-btn" id="btnMode1" onclick="switchPracticeMode(1)">
@@ -62,6 +64,10 @@
         <div class="mode-btn" id="btnMode3" onclick="switchPracticeMode(3)">
           <span>🎙️ Part 3: Record</span>
           <span class="badge-done" id="badgePart3" style="display:none;">✅ Done</span>
+        </div>
+        <div class="mode-btn" id="btnMode4" onclick="switchPracticeMode(4)">
+          <span>🔁 Review</span>
+          <span class="badge-done" id="badgeReview" style="display:none; background:#f59e0b;">0</span>
         </div>
       </div>
 
@@ -99,9 +105,9 @@
           <div class="meaning-box" id="meaningDisplay"></div>
         </div>
 
-        <div class="custom-input-container">
+        <div class="custom-input-container" id="sharedAnswerArea">
           <div class="custom-input-box focused" id="customInputBox" onclick="focusCustomInput(event)"></div>
-          <button class="btn-submit-answer" onclick="checkAnswer()">送出 ✔</button>
+          <button class="btn-submit-answer" onclick="submitAnswer()">送出 ✔</button>
         </div>
 
         <div class="keyboard-container" id="virtualKeyboard">
@@ -161,6 +167,19 @@
         </div>
         
         <div class="message" id="resultMessage"></div>
+      </div>
+
+      <div id="practiceMode4" style="display:none;">
+        <h2 style="font-size:15px; margin-top:0; color:#475569;">🔁 Review: words you learned before</h2>
+        <div id="reviewInfo" style="font-size:13px; color:#64748b; margin-bottom:8px;"></div>
+        <div class="target-card">
+          <div id="reviewPrompt">Enter the Zhuyin for:</div>
+          <div class="target-word" id="reviewWord">—</div>
+          <button class="sound-btn" id="reviewTtsBtn" onclick="playReviewTTS()">🔊 Read Word</button>
+          <div class="meaning-box" id="reviewMeaning"></div>
+        </div>
+        <div id="reviewAnswerSlot"></div>
+        <div class="message" id="reviewMessage"></div>
       </div>
 
       <div id="practiceMode2" style="display:none;">
@@ -288,6 +307,6 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261215c"></script>
 </body>
 </html>

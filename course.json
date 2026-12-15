@@ -1,0 +1,4112 @@
+{
+ "title": "來學華語 第一～三冊",
+ "source": "來學華語課本（僑務委員會）生詞索引",
+ "startLesson": 18,
+ "lessons": [
+  {
+   "id": "B1L01",
+   "title": "第一冊 第一課 您好",
+   "words": [
+    {
+     "text": "您",
+     "zhuyin": "ㄋㄧㄣˊ",
+     "meaning": "you (polite and respectful to elders)"
+    },
+    {
+     "text": "好",
+     "zhuyin": "ㄏㄠˇ",
+     "meaning": "good, fine"
+    },
+    {
+     "text": "我",
+     "zhuyin": "ㄨㄛˇ",
+     "meaning": "I, me"
+    },
+    {
+     "text": "姓",
+     "zhuyin": "ㄒㄧㄥˋ",
+     "meaning": "to be surnamed"
+    },
+    {
+     "text": "王",
+     "zhuyin": "ㄨㄤˊ",
+     "meaning": "an example of a surname"
+    },
+    {
+     "text": "叫",
+     "zhuyin": "ㄐㄧㄠˋ",
+     "meaning": "to be called"
+    },
+    {
+     "text": "什麼",
+     "zhuyin": "ㄕㄣˊ˙ㄇㄜ",
+     "meaning": "what"
+    },
+    {
+     "text": "名字",
+     "zhuyin": "ㄇㄧㄥˊ˙ㄗ",
+     "meaning": "name"
+    },
+    {
+     "text": "是",
+     "zhuyin": "ㄕˋ",
+     "meaning": "to be (am, is, are)"
+    },
+    {
+     "text": "人",
+     "zhuyin": "ㄖㄣˊ",
+     "meaning": "people, person"
+    },
+    {
+     "text": "請問",
+     "zhuyin": "ㄑㄧㄥˇㄨㄣˋ",
+     "meaning": "May I ask you…, Excuse me, …"
+    },
+    {
+     "text": "貴姓",
+     "zhuyin": "ㄍㄨㄟˋㄒㄧㄥˋ",
+     "meaning": "Polite way to ask someone's surname"
+    },
+    {
+     "text": "哪國人",
+     "zhuyin": "ㄋㄚˇㄍㄨㄛˊㄖㄣˊ",
+     "meaning": "an interrogative phrase used to ask what someone’s nationality"
+    },
+    {
+     "text": "美國人",
+     "zhuyin": "ㄇㄟˇㄍㄨㄛˊㄖㄣˊ",
+     "meaning": "American"
+    },
+    {
+     "text": "您呢",
+     "zhuyin": "ㄋㄧㄣˊ˙ㄋㄜ",
+     "meaning": "How about you? And you?"
+    },
+    {
+     "text": "臺灣人",
+     "zhuyin": "ㄊㄞˊㄨㄢㄖㄣˊ",
+     "meaning": "Taiwanese"
+    },
+    {
+     "text": "美國",
+     "zhuyin": "ㄇㄟˇㄍㄨㄛˊ",
+     "meaning": "America, the United States"
+    },
+    {
+     "text": "臺灣",
+     "zhuyin": "ㄊㄞˊㄨㄢ",
+     "meaning": "Taiwan"
+    },
+    {
+     "text": "他",
+     "zhuyin": "ㄊㄚ",
+     "meaning": "he, him"
+    },
+    {
+     "text": "張",
+     "zhuyin": "ㄓㄤ",
+     "meaning": "an example of a surname"
+    }
+   ]
+  },
+  {
+   "id": "B1L02",
+   "title": "第一冊 第二課 我有兩個弟弟",
+   "words": [
+    {
+     "text": "有",
+     "zhuyin": "ㄧㄡˇ",
+     "meaning": "to have, there is / are"
+    },
+    {
+     "text": "兩",
+     "zhuyin": "ㄌㄧㄤˇ",
+     "meaning": "two (to express for quantity)"
+    },
+    {
+     "text": "個",
+     "zhuyin": "˙ㄍㄜ",
+     "meaning": "generic measure word"
+    },
+    {
+     "text": "弟弟",
+     "zhuyin": "ㄉㄧˋ˙ㄉㄧ",
+     "meaning": "younger brother"
+    },
+    {
+     "text": "你",
+     "zhuyin": "ㄋㄧˇ",
+     "meaning": "you (male or generic) / you (female only)"
+    },
+    {
+     "text": "嗎",
+     "zhuyin": "˙ㄇㄚ",
+     "meaning": "question particle"
+    },
+    {
+     "text": "一",
+     "zhuyin": "ㄧ",
+     "meaning": "one"
+    },
+    {
+     "text": "姊姊",
+     "zhuyin": "ㄐㄧㄝˇ˙ㄐㄧㄝ",
+     "meaning": "older sister"
+    },
+    {
+     "text": "也",
+     "zhuyin": "ㄧㄝˇ",
+     "meaning": "also"
+    },
+    {
+     "text": "哥哥",
+     "zhuyin": "ㄍㄜ˙ㄍㄜ",
+     "meaning": "older brother"
+    },
+    {
+     "text": "沒",
+     "zhuyin": "ㄇㄟˊ",
+     "meaning": "not"
+    },
+    {
+     "text": "只",
+     "zhuyin": "ㄓˇ",
+     "meaning": "only"
+    },
+    {
+     "text": "兄弟姊妹",
+     "zhuyin": "ㄒㄩㄥㄉㄧˋㄐㄧㄝˇㄇㄜˋ˙ㄧ",
+     "meaning": "siblings"
+    },
+    {
+     "text": "妹妹",
+     "zhuyin": "ㄇㄟˋ˙ㄇㄟ",
+     "meaning": "younger sister"
+    }
+   ]
+  },
+  {
+   "id": "B1L03",
+   "title": "第一冊 第三課 她不是學生",
+   "words": [
+    {
+     "text": "她",
+     "zhuyin": "ㄊㄚ",
+     "meaning": "she, her / he, him"
+    },
+    {
+     "text": "不",
+     "zhuyin": "ㄅㄨˋ",
+     "meaning": "no, not"
+    },
+    {
+     "text": "學生",
+     "zhuyin": "ㄒㄩㄝˊㄕㄥ",
+     "meaning": "student"
+    },
+    {
+     "text": "大學",
+     "zhuyin": "ㄉㄚˋㄒㄩㄝˊ",
+     "meaning": "university, college"
+    },
+    {
+     "text": "在",
+     "zhuyin": "ㄗㄞˋ",
+     "meaning": "in, on, at"
+    },
+    {
+     "text": "哪裡",
+     "zhuyin": "ㄋㄚˇㄌㄧˇ",
+     "meaning": "where"
+    },
+    {
+     "text": "工作",
+     "zhuyin": "ㄍㄨㄥㄗㄨㄛˋ",
+     "meaning": "to work, work"
+    },
+    {
+     "text": "銀行",
+     "zhuyin": "ㄧㄣˊㄏㄤˊ",
+     "meaning": "bank"
+    },
+    {
+     "text": "先生",
+     "zhuyin": "ㄒㄧㄢㄕㄥ",
+     "meaning": "husband, Mr."
+    },
+    {
+     "text": "電腦",
+     "zhuyin": "ㄉㄧㄢˋㄋㄠˇ",
+     "meaning": "computer"
+    },
+    {
+     "text": "公司",
+     "zhuyin": "ㄍㄨㄥㄙ",
+     "meaning": "company"
+    },
+    {
+     "text": "孩子",
+     "zhuyin": "ㄏㄞˊ˙ㄗ",
+     "meaning": "child"
+    },
+    {
+     "text": "兒子",
+     "zhuyin": "ㄦˊ˙ㄗ",
+     "meaning": "son"
+    },
+    {
+     "text": "女兒",
+     "zhuyin": "ㄋㄜˊ",
+     "meaning": "daughter"
+    },
+    {
+     "text": "小孩",
+     "zhuyin": "ㄒㄧㄠˇㄏㄞˊ",
+     "meaning": "child"
+    },
+    {
+     "text": "都",
+     "zhuyin": "ㄉㄡ",
+     "meaning": "both, all"
+    },
+    {
+     "text": "小學",
+     "zhuyin": "ㄒㄧㄠˇㄒㄩㄝˊ",
+     "meaning": "elementary school"
+    },
+    {
+     "text": "畢業了",
+     "zhuyin": "ㄅㄧˋㄧㄝˋ˙ㄌㄜ",
+     "meaning": "graduated"
+    },
+    {
+     "text": "結婚了",
+     "zhuyin": "ㄐㄧㄝˊㄏㄨㄣ˙ㄌㄜ",
+     "meaning": "married"
+    },
+    {
+     "text": "他們",
+     "zhuyin": "ㄊㄚ˙ㄇㄣ",
+     "meaning": "they (plural of he / she)"
+    },
+    {
+     "text": "念書",
+     "zhuyin": "ㄋㄧㄢˋㄕㄨ",
+     "meaning": "to study"
+    },
+    {
+     "text": "法國",
+     "zhuyin": "ㄈㄚˇㄍㄨㄛˊ",
+     "meaning": "France"
+    }
+   ]
+  },
+  {
+   "id": "B1L04",
+   "title": "第一冊 第四課 我爸爸在電腦公司工作",
+   "words": [
+    {
+     "text": "爸爸",
+     "zhuyin": "ㄅㄚˋ˙ㄅㄚ",
+     "meaning": "father, dad"
+    },
+    {
+     "text": "媽媽",
+     "zhuyin": "ㄇㄚ˙ㄇㄚ",
+     "meaning": "mother, mom"
+    },
+    {
+     "text": "老師",
+     "zhuyin": "ㄌㄠˇㄕ",
+     "meaning": "teacher"
+    },
+    {
+     "text": "忙",
+     "zhuyin": "ㄇㄤˊ",
+     "meaning": "busy"
+    },
+    {
+     "text": "很",
+     "zhuyin": "ㄏㄣˇ",
+     "meaning": "very"
+    },
+    {
+     "text": "每天",
+     "zhuyin": "ㄇㄟˇㄊㄧㄢ",
+     "meaning": "every day"
+    },
+    {
+     "text": "累",
+     "zhuyin": "ㄌㄟˋ",
+     "meaning": "tired, tiring"
+    },
+    {
+     "text": "喜歡",
+     "zhuyin": "ㄒㄧˇㄏㄨㄢ",
+     "meaning": "to like"
+    },
+    {
+     "text": "小孩子",
+     "zhuyin": "ㄒㄧㄠˇㄏㄞˊ˙ㄗ",
+     "meaning": "children, kids"
+    },
+    {
+     "text": "說",
+     "zhuyin": "ㄕㄨㄛ",
+     "meaning": "to say"
+    },
+    {
+     "text": "教",
+     "zhuyin": "ㄐㄧㄠ",
+     "meaning": "to teach"
+    },
+    {
+     "text": "法文",
+     "zhuyin": "ㄈㄚˇㄨㄣˊ",
+     "meaning": "French language"
+    },
+    {
+     "text": "教書",
+     "zhuyin": "ㄐㄧㄠㄕㄨ",
+     "meaning": "the job of teaching"
+    },
+    {
+     "text": "李",
+     "zhuyin": "ㄌㄧˇ",
+     "meaning": "an example of a surname"
+    }
+   ]
+  },
+  {
+   "id": "B1L05",
+   "title": "第一冊 第五課 歡迎你來",
+   "words": [
+    {
+     "text": "這",
+     "zhuyin": "ㄓㄜˋ",
+     "meaning": "this"
+    },
+    {
+     "text": "朋友",
+     "zhuyin": "ㄆㄥˊㄧㄡˇ",
+     "meaning": "friend"
+    },
+    {
+     "text": "認識",
+     "zhuyin": "ㄖㄣˋㄕˋ",
+     "meaning": "to know, meet, recognize"
+    },
+    {
+     "text": "高興",
+     "zhuyin": "ㄍㄠㄒㄧㄥˋ",
+     "meaning": "happy, glad"
+    },
+    {
+     "text": "平常",
+     "zhuyin": "ㄆㄧㄥˊㄔㄤˊ",
+     "meaning": "usually, normally"
+    },
+    {
+     "text": "住在",
+     "zhuyin": "ㄓㄨˋㄗㄞˋ",
+     "meaning": "to live in / at"
+    },
+    {
+     "text": "現在",
+     "zhuyin": "ㄒㄧㄢˋㄗㄞˋ",
+     "meaning": "now"
+    },
+    {
+     "text": "學校",
+     "zhuyin": "ㄒㄩㄝˊㄒㄧㄠˋ",
+     "meaning": "school"
+    },
+    {
+     "text": "放假",
+     "zhuyin": "ㄈㄤˋㄐㄧㄚˋ",
+     "meaning": "to be on school break, to be on vacation"
+    },
+    {
+     "text": "來",
+     "zhuyin": "ㄌㄞˊ",
+     "meaning": "to come"
+    },
+    {
+     "text": "玩",
+     "zhuyin": "ㄨㄢˊ",
+     "meaning": "to have fun, to play"
+    },
+    {
+     "text": "歡迎",
+     "zhuyin": "ㄏㄨㄢㄧㄥˊ",
+     "meaning": "to welcome"
+    },
+    {
+     "text": "想",
+     "zhuyin": "ㄒㄧㄤˇ",
+     "meaning": "would like, to want, to have a desire to"
+    },
+    {
+     "text": "去",
+     "zhuyin": "ㄑㄩˋ",
+     "meaning": "to go"
+    },
+    {
+     "text": "國家",
+     "zhuyin": "ㄍㄨㄛˊㄐㄧㄚ",
+     "meaning": "nation, country"
+    },
+    {
+     "text": "公園",
+     "zhuyin": "ㄍㄨㄥㄩㄢˊ",
+     "meaning": "park"
+    },
+    {
+     "text": "好久不見",
+     "zhuyin": "ㄏㄠˇㄐㄧㄡˇㄅㄨˋㄐㄧㄢˋ",
+     "meaning": "long time no see"
+    },
+    {
+     "text": "迪士尼樂園",
+     "zhuyin": "ㄉㄧˊㄕˋㄋㄧˊㄌㄜˋㄩㄢˊ",
+     "meaning": "Disneyland"
+    },
+    {
+     "text": "臺北",
+     "zhuyin": "ㄊㄞˊㄅㄟˇ",
+     "meaning": "Taipei"
+    },
+    {
+     "text": "加州",
+     "zhuyin": "ㄐㄧㄚㄓㄡ",
+     "meaning": "California"
+    },
+    {
+     "text": "誰",
+     "zhuyin": "ㄕㄟˊ",
+     "meaning": "who, whom"
+    },
+    {
+     "text": "父母",
+     "zhuyin": "ㄈㄨˋㄇㄨˇ",
+     "meaning": "parents in a formal way"
+    }
+   ]
+  },
+  {
+   "id": "B1L06",
+   "title": "第一冊 第六課 你平常喜歡做什麼？",
+   "words": [
+    {
+     "text": "運動",
+     "zhuyin": "ㄩㄣˋㄉㄨㄥˋ",
+     "meaning": "to exercise"
+    },
+    {
+     "text": "做",
+     "zhuyin": "ㄗㄨㄛˋ",
+     "meaning": "to do"
+    },
+    {
+     "text": "週末",
+     "zhuyin": "ㄓㄡㄇㄛˋ",
+     "meaning": "weekend"
+    },
+    {
+     "text": "打",
+     "zhuyin": "ㄉㄚˇ",
+     "meaning": "to play (ball)"
+    },
+    {
+     "text": "網球",
+     "zhuyin": "ㄨㄤˇㄑㄧㄡˋ",
+     "meaning": "tennis"
+    },
+    {
+     "text": "聽",
+     "zhuyin": "ㄊㄧㄥ",
+     "meaning": "to listen"
+    },
+    {
+     "text": "音樂",
+     "zhuyin": "ㄧㄣㄩㄝˋ",
+     "meaning": "music"
+    },
+    {
+     "text": "可是",
+     "zhuyin": "ㄎㄜˇㄕˋ",
+     "meaning": "but, however"
+    },
+    {
+     "text": "還",
+     "zhuyin": "ㄏㄞˊ",
+     "meaning": "also, in addition, as well"
+    },
+    {
+     "text": "看",
+     "zhuyin": "ㄎㄢˋ",
+     "meaning": "to see, look, watch, read"
+    },
+    {
+     "text": "電視",
+     "zhuyin": "ㄉㄧㄢˋㄕˋ",
+     "meaning": "television"
+    },
+    {
+     "text": "晚上",
+     "zhuyin": "ㄨㄢˇㄕㄤˋ",
+     "meaning": "night, at night"
+    },
+    {
+     "text": "常常",
+     "zhuyin": "ㄔㄤˊㄔㄤˊ",
+     "meaning": "often"
+    },
+    {
+     "text": "家",
+     "zhuyin": "ㄐㄧㄚ",
+     "meaning": "house, home, family"
+    },
+    {
+     "text": "跑步",
+     "zhuyin": "ㄆㄠˇㄅㄨˋ",
+     "meaning": "to run, to jog"
+    },
+    {
+     "text": "唱歌",
+     "zhuyin": "ㄔㄤˋㄍㄜ",
+     "meaning": "to sing"
+    },
+    {
+     "text": "跳舞",
+     "zhuyin": "ㄊㄧㄠˋㄨˇ",
+     "meaning": "to dance"
+    },
+    {
+     "text": "上午",
+     "zhuyin": "ㄕㄤˋㄨˇ",
+     "meaning": "later morning"
+    },
+    {
+     "text": "太太",
+     "zhuyin": "ㄊㄞˋ˙ㄊㄞ",
+     "meaning": "wife, Mrs."
+    }
+   ]
+  },
+  {
+   "id": "B1L07",
+   "title": "第一冊 第七課 請問您是哪位？",
+   "words": [
+    {
+     "text": "哪",
+     "zhuyin": "ㄋㄚˇ",
+     "meaning": "which, who"
+    },
+    {
+     "text": "位",
+     "zhuyin": "ㄨㄟˋ",
+     "meaning": "polite measure word for people"
+    },
+    {
+     "text": "喂",
+     "zhuyin": "ㄨㄟˊ",
+     "meaning": "Hello! (on the phone)"
+    },
+    {
+     "text": "林",
+     "zhuyin": "ㄌㄧㄣˊ",
+     "meaning": "Lin (a surname)"
+    },
+    {
+     "text": "小姐",
+     "zhuyin": "ㄒㄧㄠˇㄐㄧㄝˇ",
+     "meaning": "Ms., Miss"
+    },
+    {
+     "text": "辦公室",
+     "zhuyin": "ㄅㄢˋㄍㄨㄥㄕˋ",
+     "meaning": "office"
+    },
+    {
+     "text": "回來",
+     "zhuyin": "ㄏㄨㄟˊㄌㄞˊ",
+     "meaning": "to return, get back"
+    },
+    {
+     "text": "下午",
+     "zhuyin": "ㄒㄧㄚˋㄨˇ",
+     "meaning": "afternoon"
+    },
+    {
+     "text": "麻煩",
+     "zhuyin": "ㄇㄚˊㄈㄢˊ",
+     "meaning": "please; \"Can I trouble you to…\""
+    },
+    {
+     "text": "以後",
+     "zhuyin": "ㄧˇㄏㄡˋ",
+     "meaning": "after"
+    },
+    {
+     "text": "給",
+     "zhuyin": "ㄍㄟˇ",
+     "meaning": "to"
+    },
+    {
+     "text": "電話",
+     "zhuyin": "ㄉㄧㄢˋㄏㄨㄚˋ",
+     "meaning": "telephone"
+    },
+    {
+     "text": "手機",
+     "zhuyin": "ㄕㄡˇㄐㄧ",
+     "meaning": "cell phone"
+    },
+    {
+     "text": "號碼",
+     "zhuyin": "ㄏㄠˋㄇㄚˇ",
+     "meaning": "number"
+    },
+    {
+     "text": "謝謝",
+     "zhuyin": "ㄒㄧㄝˋ˙ㄒㄧㄝ",
+     "meaning": "to thank, thanks"
+    },
+    {
+     "text": "再見",
+     "zhuyin": "ㄗㄞˋㄐㄧㄢˋ",
+     "meaning": "goodbye, see you again"
+    },
+    {
+     "text": "零",
+     "zhuyin": "ㄌㄧㄥˊ",
+     "meaning": "0, zero"
+    },
+    {
+     "text": "二",
+     "zhuyin": "ㄦˋ",
+     "meaning": "2, two"
+    },
+    {
+     "text": "三",
+     "zhuyin": "ㄙㄢ",
+     "meaning": "3, three"
+    },
+    {
+     "text": "四",
+     "zhuyin": "ㄙˋ",
+     "meaning": "4, four"
+    },
+    {
+     "text": "五",
+     "zhuyin": "ㄨˇ",
+     "meaning": "5, five"
+    },
+    {
+     "text": "六",
+     "zhuyin": "ㄌㄧㄡˋ",
+     "meaning": "6, six"
+    },
+    {
+     "text": "七",
+     "zhuyin": "ㄑㄧ",
+     "meaning": "7, seven"
+    },
+    {
+     "text": "八",
+     "zhuyin": "ㄅㄚ",
+     "meaning": "8, eight"
+    },
+    {
+     "text": "九",
+     "zhuyin": "ㄐㄧㄡˇ",
+     "meaning": "9, nine"
+    },
+    {
+     "text": "什麼時候",
+     "zhuyin": "ㄕㄣˊ˙ㄇㄜㄕˊㄏㄡˋ",
+     "meaning": "when"
+    },
+    {
+     "text": "打電話",
+     "zhuyin": "ㄉㄚˇㄉㄧㄢˋㄏㄨㄚˋ",
+     "meaning": "to make a phone call"
+    },
+    {
+     "text": "幾號",
+     "zhuyin": "ㄐㄧˇㄏㄠˋ",
+     "meaning": "What is the phone number?"
+    },
+    {
+     "text": "好的",
+     "zhuyin": "ㄏㄠˇ˙ㄉㄜ",
+     "meaning": "yes, okay"
+    },
+    {
+     "text": "不客氣",
+     "zhuyin": "ㄅㄨˋㄎㄜˋㄑㄧˋ",
+     "meaning": "You are welcome."
+    },
+    {
+     "text": "台一銀行",
+     "zhuyin": "ㄊㄞˊㄧㄧㄣˊㄏㄤˊ",
+     "meaning": "Taiyi Bank"
+    },
+    {
+     "text": "林美美",
+     "zhuyin": "ㄌㄧㄣˊㄇㄟˇㄇㄟˇ",
+     "meaning": "an example of a name"
+    },
+    {
+     "text": "十",
+     "zhuyin": "ㄕˊ",
+     "meaning": "10, ten"
+    },
+    {
+     "text": "百",
+     "zhuyin": "ㄅㄞˇ",
+     "meaning": "100, hundred"
+    }
+   ]
+  },
+  {
+   "id": "B1L08",
+   "title": "第一冊 第八課 祝你生日快樂",
+   "words": [
+    {
+     "text": "祝",
+     "zhuyin": "ㄓㄨˋ",
+     "meaning": "to wish"
+    },
+    {
+     "text": "生日",
+     "zhuyin": "ㄕㄥㄖˋ",
+     "meaning": "birthday"
+    },
+    {
+     "text": "快樂",
+     "zhuyin": "ㄎㄨㄞˋㄌㄜˋ",
+     "meaning": "happy"
+    },
+    {
+     "text": "大哥",
+     "zhuyin": "ㄉㄚˋㄍㄜ",
+     "meaning": "oldest brother"
+    },
+    {
+     "text": "明天",
+     "zhuyin": "ㄇㄧㄥˊㄊㄧㄢ",
+     "meaning": "tomorrow"
+    },
+    {
+     "text": "月",
+     "zhuyin": "ㄩㄝˋ",
+     "meaning": "month"
+    },
+    {
+     "text": "號",
+     "zhuyin": "ㄏㄠˋ",
+     "meaning": "days of the month"
+    },
+    {
+     "text": "噢",
+     "zhuyin": "ㄡˋ",
+     "meaning": "lh"
+    },
+    {
+     "text": "歲",
+     "zhuyin": "ㄙㄨㄟˋ",
+     "meaning": "year of age"
+    },
+    {
+     "text": "要",
+     "zhuyin": "ㄧㄠˋ",
+     "meaning": "to want, to need"
+    },
+    {
+     "text": "禮物",
+     "zhuyin": "ㄌㄧˇㄨˋ",
+     "meaning": "gift, present"
+    },
+    {
+     "text": "雙",
+     "zhuyin": "ㄕㄨㄤ",
+     "meaning": "measure word for a pair"
+    },
+    {
+     "text": "運動鞋",
+     "zhuyin": "ㄩㄣˋㄉㄨㄥˋㄒㄧㄝˊ",
+     "meaning": "sports shoes, sneakers"
+    },
+    {
+     "text": "買",
+     "zhuyin": "ㄇㄞˇ",
+     "meaning": "to buy"
+    },
+    {
+     "text": "請",
+     "zhuyin": "ㄑㄧㄥˇ",
+     "meaning": "to treat, please (polite form of request)"
+    },
+    {
+     "text": "吃",
+     "zhuyin": "ㄔ",
+     "meaning": "to eat"
+    },
+    {
+     "text": "大餐",
+     "zhuyin": "ㄉㄚˋㄘㄢ",
+     "meaning": "a fancy meal"
+    },
+    {
+     "text": "是啊",
+     "zhuyin": "ㄕˋ˙ㄚ",
+     "meaning": "That’s right."
+    },
+    {
+     "text": "可以嗎",
+     "zhuyin": "ㄎㄜˇㄧˇ˙ㄇㄚ",
+     "meaning": "Could I? Is it okay?"
+    },
+    {
+     "text": "好不好",
+     "zhuyin": "ㄏㄠˇㄅㄨˋㄏㄠˇ",
+     "meaning": "Is it okay? How does that sound?"
+    },
+    {
+     "text": "沒問題",
+     "zhuyin": "ㄇㄟˊㄨㄣˋㄊㄧˊ",
+     "meaning": "No problem."
+    },
+    {
+     "text": "今年",
+     "zhuyin": "ㄐㄧㄣㄋㄧㄢˊ",
+     "meaning": "this year"
+    },
+    {
+     "text": "送",
+     "zhuyin": "ㄙㄨㄥˋ",
+     "meaning": "to give a gift to someone"
+    },
+    {
+     "text": "日",
+     "zhuyin": "ㄖˋ",
+     "meaning": "days of the month (in written)"
+    }
+   ]
+  },
+  {
+   "id": "B1L09",
+   "title": "第一冊 第九課 妳星期五有時間嗎？",
+   "words": [
+    {
+     "text": "星期五",
+     "zhuyin": "ㄒㄧㄥㄑㄧˊㄨˇ",
+     "meaning": "Friday"
+    },
+    {
+     "text": "時間",
+     "zhuyin": "ㄕˊㄐㄧㄢ",
+     "meaning": "time"
+    },
+    {
+     "text": "同事",
+     "zhuyin": "ㄊㄨㄥˊㄕˋ",
+     "meaning": "coworker, colleague"
+    },
+    {
+     "text": "要",
+     "zhuyin": "ㄧㄠˋ",
+     "meaning": "to want to"
+    },
+    {
+     "text": "餐廳",
+     "zhuyin": "ㄘㄢㄊㄧㄥ",
+     "meaning": "restaurant"
+    },
+    {
+     "text": "跟",
+     "zhuyin": "ㄍㄣ",
+     "meaning": "with"
+    },
+    {
+     "text": "一起",
+     "zhuyin": "ㄧˋㄑㄧˇ",
+     "meaning": "together"
+    },
+    {
+     "text": "星期六",
+     "zhuyin": "ㄒㄧㄥㄑㄧˊㄌㄧㄡˋ",
+     "meaning": "Saturday"
+    },
+    {
+     "text": "行",
+     "zhuyin": "ㄒㄧㄥˊ",
+     "meaning": "okay, all right"
+    },
+    {
+     "text": "下課",
+     "zhuyin": "ㄒㄧㄚˋㄎㄜˋ",
+     "meaning": "to finish class"
+    },
+    {
+     "text": "點",
+     "zhuyin": "ㄉㄧㄢˇ",
+     "meaning": "o’clock"
+    },
+    {
+     "text": "半",
+     "zhuyin": "ㄅㄢˋ",
+     "meaning": "half"
+    },
+    {
+     "text": "見",
+     "zhuyin": "ㄐㄧㄢˋ",
+     "meaning": "to see, to meet"
+    },
+    {
+     "text": "那",
+     "zhuyin": "ㄋㄚˋ",
+     "meaning": "that"
+    },
+    {
+     "text": "家",
+     "zhuyin": "ㄐㄧㄚ",
+     "meaning": "measure word for restaurant, shop"
+    },
+    {
+     "text": "牛肉麵",
+     "zhuyin": "ㄋㄧㄡˋㄖㄡˋㄇㄧㄢˋ",
+     "meaning": "beef noodle soup"
+    },
+    {
+     "text": "最",
+     "zhuyin": "ㄗㄨㄟˋ",
+     "meaning": "most (for a superlative degree)"
+    },
+    {
+     "text": "好吃",
+     "zhuyin": "ㄏㄠˇㄔ",
+     "meaning": "delicious"
+    },
+    {
+     "text": "吃飯",
+     "zhuyin": "ㄔㄈㄢˋ",
+     "meaning": "to eat, to have a meal"
+    },
+    {
+     "text": "不行",
+     "zhuyin": "ㄅㄨˋㄒㄧㄥˊ",
+     "meaning": "not good, It is not okay."
+    },
+    {
+     "text": "怎麼樣",
+     "zhuyin": "ㄗㄣˇ˙ㄇㄜㄧㄤˋ",
+     "meaning": "How about it? What do you think?"
+    },
+    {
+     "text": "太好了",
+     "zhuyin": "ㄊㄞˋㄏㄠˇ˙ㄌㄜ",
+     "meaning": "Excellent! Great!"
+    },
+    {
+     "text": "年",
+     "zhuyin": "ㄋㄧㄢˊ",
+     "meaning": "year"
+    },
+    {
+     "text": "晚飯",
+     "zhuyin": "ㄨㄢˇㄈㄢˋ",
+     "meaning": "dinner"
+    }
+   ]
+  },
+  {
+   "id": "B1L10",
+   "title": "第一冊 第十課 學華語難不難？",
+   "words": [
+    {
+     "text": "學",
+     "zhuyin": "ㄒㄩㄝˊ",
+     "meaning": "to learn, to study"
+    },
+    {
+     "text": "華語",
+     "zhuyin": "ㄏㄨㄚˊㄩˇ",
+     "meaning": "Chinese"
+    },
+    {
+     "text": "難",
+     "zhuyin": "ㄋㄢˊ",
+     "meaning": "hard, difficult"
+    },
+    {
+     "text": "休息",
+     "zhuyin": "ㄒㄧㄡㄒㄧˊ",
+     "meaning": "to take a break"
+    },
+    {
+     "text": "一下",
+     "zhuyin": "ㄧˊㄒㄧㄚˋ",
+     "meaning": "used after a verb to indicate a quick action, for a short period of time"
+    },
+    {
+     "text": "喝",
+     "zhuyin": "ㄏㄜ",
+     "meaning": "to drink"
+    },
+    {
+     "text": "杯",
+     "zhuyin": "ㄅㄟ",
+     "meaning": "measure word for drinks (cup / glass)"
+    },
+    {
+     "text": "咖啡",
+     "zhuyin": "ㄎㄚㄈㄟ",
+     "meaning": "coffee"
+    },
+    {
+     "text": "吧",
+     "zhuyin": "˙ㄅㄚ",
+     "meaning": "sentence-final particle for suggestion"
+    },
+    {
+     "text": "得",
+     "zhuyin": "˙ㄉㄜ",
+     "meaning": "complement marker"
+    },
+    {
+     "text": "覺得",
+     "zhuyin": "ㄐㄩㄝˊ˙ㄉㄜ",
+     "meaning": "to think, to feel"
+    },
+    {
+     "text": "自己",
+     "zhuyin": "ㄗˋㄐㄧˇ",
+     "meaning": "self"
+    },
+    {
+     "text": "不錯",
+     "zhuyin": "ㄅㄨˋㄘㄨㄛˋ",
+     "meaning": "not bad, pretty good"
+    },
+    {
+     "text": "會",
+     "zhuyin": "ㄏㄨㄟˋ",
+     "meaning": "can, know how to"
+    },
+    {
+     "text": "多少",
+     "zhuyin": "ㄉㄨㄛㄕㄠˇ",
+     "meaning": "how much, how many"
+    },
+    {
+     "text": "差不多",
+     "zhuyin": "ㄔㄚㄅㄨˋㄉㄨㄛ",
+     "meaning": "approximately"
+    },
+    {
+     "text": "字",
+     "zhuyin": "ㄗˋ",
+     "meaning": "Chinese character"
+    },
+    {
+     "text": "練習",
+     "zhuyin": "ㄌㄧㄢˋㄒㄧˊ",
+     "meaning": "to practice"
+    },
+    {
+     "text": "說話",
+     "zhuyin": "ㄕㄨㄛㄏㄨㄚˋ",
+     "meaning": "to talk"
+    },
+    {
+     "text": "寫字",
+     "zhuyin": "ㄒㄧㄝˇㄗˋ",
+     "meaning": "to write characters"
+    },
+    {
+     "text": "有一點",
+     "zhuyin": "ㄧㄡˇㄧˋㄉㄧㄢˇ",
+     "meaning": "a little, somewhat"
+    },
+    {
+     "text": "聊天",
+     "zhuyin": "ㄌㄧㄠˊㄊㄧㄢ",
+     "meaning": "to chat"
+    },
+    {
+     "text": "做飯",
+     "zhuyin": "ㄗㄨㄛˋㄈㄢˋ",
+     "meaning": "to cook"
+    },
+    {
+     "text": "快",
+     "zhuyin": "ㄎㄨㄞˋ",
+     "meaning": "fast, quick"
+    },
+    {
+     "text": "貴",
+     "zhuyin": "ㄍㄨㄟˋ",
+     "meaning": "expensive"
+    }
+   ]
+  },
+  {
+   "id": "B2L01",
+   "title": "第二冊 第一課 今天天氣很好",
+   "words": [
+    {
+     "text": "天氣",
+     "zhuyin": "ㄊㄧㄢㄑㄧˋ",
+     "meaning": "weather"
+    },
+    {
+     "text": "這裡",
+     "zhuyin": "ㄓㄜˋㄌㄧˇ",
+     "meaning": "here"
+    },
+    {
+     "text": "真",
+     "zhuyin": "ㄓㄣ",
+     "meaning": "really"
+    },
+    {
+     "text": "舒服",
+     "zhuyin": "ㄕㄨㄈㄨˊ",
+     "meaning": "comfortable"
+    },
+    {
+     "text": "夏天",
+     "zhuyin": "ㄒㄧㄚˋㄊㄧㄢ",
+     "meaning": "summer"
+    },
+    {
+     "text": "比",
+     "zhuyin": "ㄅㄧˇ",
+     "meaning": "comparison marker, (more) than"
+    },
+    {
+     "text": "春天",
+     "zhuyin": "ㄔㄨㄣㄊㄧㄢ",
+     "meaning": "spring"
+    },
+    {
+     "text": "秋天",
+     "zhuyin": "ㄑㄧㄡㄊㄧㄢ",
+     "meaning": "fall, autumn"
+    },
+    {
+     "text": "冷",
+     "zhuyin": "ㄌㄥˇ",
+     "meaning": "cold"
+    },
+    {
+     "text": "熱",
+     "zhuyin": "ㄖㄜˋ",
+     "meaning": "hot"
+    },
+    {
+     "text": "冬天",
+     "zhuyin": "ㄉㄨㄥㄊㄧㄢ",
+     "meaning": "winter"
+    },
+    {
+     "text": "太",
+     "zhuyin": "ㄊㄞˋ",
+     "meaning": "too"
+    },
+    {
+     "text": "時候",
+     "zhuyin": "ㄕˊㄏㄡˋ",
+     "meaning": "(a point of ) time, (a duration of ) time"
+    },
+    {
+     "text": "麻煩",
+     "zhuyin": "ㄇㄚˊㄈㄢˊ",
+     "meaning": "please; \"Can I trouble you to…\""
+    },
+    {
+     "text": "對",
+     "zhuyin": "ㄉㄨㄟˋ",
+     "meaning": "right, correct"
+    },
+    {
+     "text": "能",
+     "zhuyin": "ㄋㄥˊ",
+     "meaning": "can"
+    },
+    {
+     "text": "出來",
+     "zhuyin": "ㄔㄨㄌㄞˊ",
+     "meaning": "go out, come out"
+    },
+    {
+     "text": "可能",
+     "zhuyin": "ㄎㄜˇㄋㄥˊ",
+     "meaning": "probably"
+    },
+    {
+     "text": "會",
+     "zhuyin": "ㄏㄨㄟˋ",
+     "meaning": "will"
+    },
+    {
+     "text": "希望",
+     "zhuyin": "ㄒㄧㄨㄤˋ",
+     "meaning": "to hope"
+    },
+    {
+     "text": "晴天",
+     "zhuyin": "ㄑㄧㄥˊㄊㄧㄢ",
+     "meaning": "sunny day"
+    },
+    {
+     "text": "雞肉三明治",
+     "zhuyin": "ㄐㄧㄖㄡˋㄙㄢㄇㄧㄥˊㄓˋ",
+     "meaning": "too, so"
+    },
+    {
+     "text": "下雪",
+     "zhuyin": "ㄒㄧㄚˋㄒㄩㄝˇ",
+     "meaning": "to snow"
+    },
+    {
+     "text": "下雨",
+     "zhuyin": "ㄒㄧㄚˋㄩˇ",
+     "meaning": "to rain"
+    },
+    {
+     "text": "天氣預報",
+     "zhuyin": "ㄊㄧㄢㄑㄧˋㄩˋㄅㄠˋ",
+     "meaning": "weather forecast"
+    },
+    {
+     "text": "昨天",
+     "zhuyin": "ㄗㄨㄛˊㄊㄧㄢ",
+     "meaning": "yesterday"
+    },
+    {
+     "text": "大",
+     "zhuyin": "ㄉㄚˋ",
+     "meaning": "old, big, large"
+    },
+    {
+     "text": "給",
+     "zhuyin": "ㄍㄟˇ",
+     "meaning": "to give"
+    },
+    {
+     "text": "一定",
+     "zhuyin": "ㄧˊㄉㄧㄥˋ",
+     "meaning": "definitely"
+    }
+   ]
+  },
+  {
+   "id": "B2L02",
+   "title": "第二冊 第二課 我想給爸爸媽媽買禮物",
+   "words": [
+    {
+     "text": "家人",
+     "zhuyin": "ㄐㄧㄚㄖㄣˊ",
+     "meaning": "family (members)"
+    },
+    {
+     "text": "回",
+     "zhuyin": "ㄏㄨㄟˊ",
+     "meaning": "to return, (to go back, to come back)"
+    },
+    {
+     "text": "帽子",
+     "zhuyin": "ㄇㄠˋ˙ㄗ",
+     "meaning": "hat"
+    },
+    {
+     "text": "件",
+     "zhuyin": "ㄐㄧㄢˋ",
+     "meaning": "measure word for clothes"
+    },
+    {
+     "text": "衣服",
+     "zhuyin": "ㄧㄈㄨˊ",
+     "meaning": "clothes, clothing"
+    },
+    {
+     "text": "盒",
+     "zhuyin": "ㄏㄜˊ",
+     "meaning": "measure word, a box of"
+    },
+    {
+     "text": "巧克力",
+     "zhuyin": "ㄑㄧㄠˇㄎㄜˋㄌㄧˋ",
+     "meaning": "chocolate"
+    },
+    {
+     "text": "網路",
+     "zhuyin": "ㄨㄤˇㄌㄨˋ",
+     "meaning": "internet"
+    },
+    {
+     "text": "商店",
+     "zhuyin": "ㄕㄤㄉㄧㄢˋ",
+     "meaning": "store, shop"
+    },
+    {
+     "text": "東西",
+     "zhuyin": "ㄉㄨㄥ˙ㄒㄧ",
+     "meaning": "goods, things, stuff"
+    },
+    {
+     "text": "比較",
+     "zhuyin": "ㄅㄧˇㄐㄧㄠˋ",
+     "meaning": "more, comparatively"
+    },
+    {
+     "text": "方便",
+     "zhuyin": "ㄈㄤㄅㄧㄢˋ",
+     "meaning": "convenient"
+    },
+    {
+     "text": "又",
+     "zhuyin": "ㄧㄡˋ",
+     "meaning": "both…and (see grammar 2)"
+    },
+    {
+     "text": "便宜",
+     "zhuyin": "ㄆㄧㄢˊㄧˊ",
+     "meaning": "inexpensive"
+    },
+    {
+     "text": "因為",
+     "zhuyin": "ㄧㄣㄨㄟˋ",
+     "meaning": "because"
+    },
+    {
+     "text": "所以",
+     "zhuyin": "ㄙㄨㄛˇㄧˇ",
+     "meaning": "therefore, so"
+    },
+    {
+     "text": "百貨公司",
+     "zhuyin": "ㄅㄞˇㄏㄨㄛˋㄍㄨㄥㄙ",
+     "meaning": "department store"
+    },
+    {
+     "text": "背包",
+     "zhuyin": "ㄅㄟㄅㄠ",
+     "meaning": "backpack"
+    },
+    {
+     "text": "旅行",
+     "zhuyin": "ㄌㄩˇㄒㄧㄥˊ",
+     "meaning": "to travel"
+    },
+    {
+     "text": "有用",
+     "zhuyin": "ㄧㄡˇㄩㄥˋ",
+     "meaning": "useful"
+    },
+    {
+     "text": "太陽眼鏡",
+     "zhuyin": "ㄊㄞˋㄧㄤˊㄧㄢˇㄐㄧㄥˋ",
+     "meaning": "sunglasses"
+    },
+    {
+     "text": "上網",
+     "zhuyin": "ㄕㄤˋㄨㄤˇ",
+     "meaning": "to go online"
+    },
+    {
+     "text": "逛街",
+     "zhuyin": "ㄍㄨㄤˋㄐㄧㄝ",
+     "meaning": "to go shopping"
+    },
+    {
+     "text": "有空",
+     "zhuyin": "ㄧㄡˇㄎㄨㄥˋ",
+     "meaning": "to have time, to be free"
+    },
+    {
+     "text": "出門",
+     "zhuyin": "ㄔㄨㄇㄣˊ",
+     "meaning": "to go out, to leave the house"
+    },
+    {
+     "text": "下個星期",
+     "zhuyin": "ㄒㄧㄚˋ˙ㄍㄜㄒㄧㄥㄑㄧˊ",
+     "meaning": "next week"
+    },
+    {
+     "text": "去年",
+     "zhuyin": "ㄑㄩˋㄋㄧㄢˊ",
+     "meaning": "last year"
+    },
+    {
+     "text": "明年",
+     "zhuyin": "ㄇㄧㄥˊㄋㄧㄢˊ",
+     "meaning": "next year"
+    },
+    {
+     "text": "為什麼",
+     "zhuyin": "ㄨㄟˋㄕㄜˊ˙ㄇㄜ",
+     "meaning": "why"
+    }
+   ]
+  },
+  {
+   "id": "B2L03",
+   "title": "第二冊 第三課 紅燒魚非常好吃",
+   "words": [
+    {
+     "text": "紅燒",
+     "zhuyin": "ㄏㄨㄥˊㄕㄠ",
+     "meaning": "to braise in soy-sauce"
+    },
+    {
+     "text": "魚",
+     "zhuyin": "ㄩˊ",
+     "meaning": "fish"
+    },
+    {
+     "text": "非常",
+     "zhuyin": "ㄈㄟㄔㄤˊ",
+     "meaning": "very, extremely, exceedingly"
+    },
+    {
+     "text": "愛",
+     "zhuyin": "ㄞˋ",
+     "meaning": "to love"
+    },
+    {
+     "text": "豆腐",
+     "zhuyin": "ㄉㄡˋㄈㄨˇ",
+     "meaning": "tofu"
+    },
+    {
+     "text": "還是",
+     "zhuyin": "ㄏㄞˊㄕˋ",
+     "meaning": "or (used in a question)"
+    },
+    {
+     "text": "青菜",
+     "zhuyin": "ㄑㄧㄥㄘㄞˋ",
+     "meaning": "green vegetables"
+    },
+    {
+     "text": "點",
+     "zhuyin": "ㄉㄧㄢˇ",
+     "meaning": "o’clock"
+    },
+    {
+     "text": "炸",
+     "zhuyin": "ㄓㄚˊ",
+     "meaning": "to fry"
+    },
+    {
+     "text": "盤",
+     "zhuyin": "ㄆㄢˊ",
+     "meaning": "a plate of"
+    },
+    {
+     "text": "炒",
+     "zhuyin": "ㄔㄠˇ",
+     "meaning": "to stir-fry"
+    },
+    {
+     "text": "碗",
+     "zhuyin": "ㄨㄢˇ",
+     "meaning": "a bowl of"
+    },
+    {
+     "text": "白飯",
+     "zhuyin": "ㄅㄞˊㄈㄢˋ",
+     "meaning": "steamed rice"
+    },
+    {
+     "text": "酸",
+     "zhuyin": "ㄙㄨㄢ",
+     "meaning": "sour"
+    },
+    {
+     "text": "辣",
+     "zhuyin": "ㄌㄚˋ",
+     "meaning": "spicy, hot"
+    },
+    {
+     "text": "湯",
+     "zhuyin": "ㄊㄤ",
+     "meaning": "soup"
+    },
+    {
+     "text": "好喝",
+     "zhuyin": "ㄏㄠˇㄏㄜ",
+     "meaning": "tasty (for soup or drinks)"
+    },
+    {
+     "text": "瓶",
+     "zhuyin": "ㄆㄧㄥˊ",
+     "meaning": "a bottle of"
+    },
+    {
+     "text": "啤酒",
+     "zhuyin": "ㄆㄧˊㄐㄧㄡˇ",
+     "meaning": "beer"
+    },
+    {
+     "text": "包子",
+     "zhuyin": "ㄅㄠ˙ㄗ",
+     "meaning": "steamed stuffed bun"
+    },
+    {
+     "text": "那麼",
+     "zhuyin": "ㄋㄚˋ˙ㄇㄜ",
+     "meaning": "then"
+    },
+    {
+     "text": "豆沙包",
+     "zhuyin": "ㄉㄡˋㄕㄚㄅㄠ",
+     "meaning": "steamed bun with sweet red bean filling"
+    },
+    {
+     "text": "服務員",
+     "zhuyin": "ㄈㄨˊㄨˋㄩㄢˊ",
+     "meaning": "waiter, waitress"
+    },
+    {
+     "text": "紅燒魚",
+     "zhuyin": "ㄏㄨㄥˊㄕㄠㄩˊ",
+     "meaning": "braised fish"
+    },
+    {
+     "text": "酸辣湯",
+     "zhuyin": "ㄙㄨㄢㄌㄚˋㄊㄤ",
+     "meaning": "hot and sour soup"
+    },
+    {
+     "text": "炸豆腐",
+     "zhuyin": "ㄓㄚˊㄉㄡˋㄈㄨˇ",
+     "meaning": "fried tofu"
+    },
+    {
+     "text": "炒青菜",
+     "zhuyin": "ㄔㄠˇㄑㄧㄥㄘㄞˋ",
+     "meaning": "stir-fried green vegetables"
+    },
+    {
+     "text": "聽說",
+     "zhuyin": "ㄊㄧㄥㄕㄨㄛ",
+     "meaning": "I hear that"
+    },
+    {
+     "text": "點菜",
+     "zhuyin": "ㄉㄧㄢˇㄘㄞˋ",
+     "meaning": "to order dishes in a restaurant"
+    }
+   ]
+  },
+  {
+   "id": "B2L04",
+   "title": "第二冊 第四課 我要一杯熱咖啡",
+   "words": [
+    {
+     "text": "加",
+     "zhuyin": "ㄐㄧㄚ",
+     "meaning": "to add"
+    },
+    {
+     "text": "牛奶",
+     "zhuyin": "ㄋㄧㄡˊㄋㄞˇ",
+     "meaning": "milk"
+    },
+    {
+     "text": "糖",
+     "zhuyin": "ㄊㄤˊ",
+     "meaning": "sugar"
+    },
+    {
+     "text": "冰",
+     "zhuyin": "ㄅㄧㄥ",
+     "meaning": "iced"
+    },
+    {
+     "text": "中",
+     "zhuyin": "ㄓㄨㄥ",
+     "meaning": "middle, medium"
+    },
+    {
+     "text": "小",
+     "zhuyin": "ㄒㄧㄠˇ",
+     "meaning": "small"
+    },
+    {
+     "text": "紅茶",
+     "zhuyin": "ㄏㄨㄥˊㄔㄚˊ",
+     "meaning": "black tea"
+    },
+    {
+     "text": "別的",
+     "zhuyin": "ㄅㄧㄝˊ˙ㄉㄜ",
+     "meaning": "other"
+    },
+    {
+     "text": "塊",
+     "zhuyin": "ㄎㄨㄞˋ",
+     "meaning": "measure word for slice of cake"
+    },
+    {
+     "text": "蛋糕",
+     "zhuyin": "ㄉㄢˋㄍㄠ",
+     "meaning": "cake"
+    },
+    {
+     "text": "甜",
+     "zhuyin": "ㄊㄧㄢˊ",
+     "meaning": "sweet"
+    },
+    {
+     "text": "鹹",
+     "zhuyin": "ㄒㄧㄢˊ",
+     "meaning": "salty"
+    },
+    {
+     "text": "雞",
+     "zhuyin": "ㄐㄧ",
+     "meaning": "chicken"
+    },
+    {
+     "text": "肉",
+     "zhuyin": "ㄖㄡˋ",
+     "meaning": "meat"
+    },
+    {
+     "text": "三明治",
+     "zhuyin": "ㄙㄢㄇㄧㄥˊㄓˋ",
+     "meaning": "sandwich"
+    },
+    {
+     "text": "如果",
+     "zhuyin": "ㄖㄨˊㄍㄨㄛˇ",
+     "meaning": "if"
+    },
+    {
+     "text": "就",
+     "zhuyin": "ㄐㄧㄡˋ",
+     "meaning": "then"
+    },
+    {
+     "text": "飲料",
+     "zhuyin": "ㄧㄣˇㄌㄧㄠˋ",
+     "meaning": "beverage"
+    },
+    {
+     "text": "一樣",
+     "zhuyin": "ㄧˊㄧㄤˋ",
+     "meaning": "same, similar"
+    },
+    {
+     "text": "水",
+     "zhuyin": "ㄕㄨㄟˇ",
+     "meaning": "water"
+    },
+    {
+     "text": "等",
+     "zhuyin": "ㄉㄥˇ",
+     "meaning": "to wait"
+    },
+    {
+     "text": "馬上",
+     "zhuyin": "ㄇㄚˇㄕㄤˋ",
+     "meaning": "right away, immediately"
+    },
+    {
+     "text": "咖啡店",
+     "zhuyin": "ㄎㄚㄈㄟㄉㄧㄢˋ",
+     "meaning": "coffee shop"
+    },
+    {
+     "text": "雞肉三明治",
+     "zhuyin": "ㄐㄧㄖㄡˋㄙㄢㄇㄧㄥˊㄓˋ",
+     "meaning": "sandwich"
+    },
+    {
+     "text": "冰水",
+     "zhuyin": "ㄅㄧㄥㄕㄨㄟˇ",
+     "meaning": "iced water"
+    }
+   ]
+  },
+  {
+   "id": "B2L05",
+   "title": "第二冊 第五課 這件外套怎麼樣？",
+   "words": [
+    {
+     "text": "外套",
+     "zhuyin": "ㄨㄞˋㄊㄠˋ",
+     "meaning": "coat, jacket"
+    },
+    {
+     "text": "看",
+     "zhuyin": "ㄎㄢˋ",
+     "meaning": "to see, to look"
+    },
+    {
+     "text": "樣子",
+     "zhuyin": "ㄧㄤˋ˙ㄗ",
+     "meaning": "style"
+    },
+    {
+     "text": "顏色",
+     "zhuyin": "ㄧㄢˊㄙㄜˋ",
+     "meaning": "color"
+    },
+    {
+     "text": "好看",
+     "zhuyin": "ㄏㄠˇㄎㄢˋ",
+     "meaning": "nice, pretty"
+    },
+    {
+     "text": "藍色",
+     "zhuyin": "ㄌㄢˊㄙㄜˋ",
+     "meaning": "blue"
+    },
+    {
+     "text": "黑色",
+     "zhuyin": "ㄏㄟㄙㄜˋ",
+     "meaning": "black"
+    },
+    {
+     "text": "穿",
+     "zhuyin": "ㄔㄨㄢ",
+     "meaning": "to wear"
+    },
+    {
+     "text": "最近",
+     "zhuyin": "ㄗㄨㄟˋㄐㄧㄣˋ",
+     "meaning": "recently"
+    },
+    {
+     "text": "胖",
+     "zhuyin": "ㄆㄤˋ",
+     "meaning": "fat"
+    },
+    {
+     "text": "了",
+     "zhuyin": "˙ㄌㄜ",
+     "meaning": "sentence-final particle showing a change of status"
+    },
+    {
+     "text": "得",
+     "zhuyin": "ㄉㄟˇ",
+     "meaning": "to have to, must"
+    },
+    {
+     "text": "條",
+     "zhuyin": "ㄊㄧㄠˊ",
+     "meaning": "measure word for skirts and pants"
+    },
+    {
+     "text": "裙子",
+     "zhuyin": "ㄑㄩㄣˊ˙ㄗ",
+     "meaning": "skirt"
+    },
+    {
+     "text": "白色",
+     "zhuyin": "ㄅㄞˊㄙㄜˋ",
+     "meaning": "white"
+    },
+    {
+     "text": "試",
+     "zhuyin": "ㄕˋ",
+     "meaning": "to try"
+    },
+    {
+     "text": "雖然",
+     "zhuyin": "ㄙㄨㄟㄖㄢˊ",
+     "meaning": "although"
+    },
+    {
+     "text": "塊",
+     "zhuyin": "ㄎㄨㄞˋ",
+     "meaning": "measure word for monetary unit/ dollar"
+    },
+    {
+     "text": "錢",
+     "zhuyin": "ㄑㄧㄢˊ",
+     "meaning": "money"
+    },
+    {
+     "text": "長褲",
+     "zhuyin": "ㄔㄤˊㄎㄨˋ",
+     "meaning": "pants (long)"
+    },
+    {
+     "text": "一共",
+     "zhuyin": "ㄧˊㄍㄨㄥˋ",
+     "meaning": "altogether"
+    },
+    {
+     "text": "運動衫",
+     "zhuyin": "ㄩㄣˋㄉㄨㄥˋㄕㄢ",
+     "meaning": "T-shirt"
+    },
+    {
+     "text": "毛",
+     "zhuyin": "ㄇㄠˊ",
+     "meaning": "measure word for monetary unit/ten cents"
+    },
+    {
+     "text": "付",
+     "zhuyin": "ㄈㄨˋ",
+     "meaning": "to pay"
+    },
+    {
+     "text": "現金",
+     "zhuyin": "ㄒㄧㄢˋㄐㄧㄣ",
+     "meaning": "cash"
+    },
+    {
+     "text": "信用卡",
+     "zhuyin": "ㄒㄧㄣˋㄩㄥˋㄎㄚˇ",
+     "meaning": "credit card"
+    },
+    {
+     "text": "再",
+     "zhuyin": "ㄗㄞˋ",
+     "meaning": "again"
+    },
+    {
+     "text": "付錢",
+     "zhuyin": "ㄈㄨˋㄑㄧㄢˊ",
+     "meaning": "to pay bills"
+    },
+    {
+     "text": "中號",
+     "zhuyin": "ㄓㄨㄥㄏㄠˋ",
+     "meaning": "medium size"
+    },
+    {
+     "text": "大號",
+     "zhuyin": "ㄉㄚˋㄏㄠˋ",
+     "meaning": "large size"
+    },
+    {
+     "text": "刷卡",
+     "zhuyin": "ㄕㄨㄚㄎㄚˇ",
+     "meaning": "to swipe card, to pay with a credit card"
+    },
+    {
+     "text": "分",
+     "zhuyin": "ㄈㄣ",
+     "meaning": "measure word for monetary unit/cent"
+    }
+   ]
+  },
+  {
+   "id": "B2L06",
+   "title": "第二冊 第六課 我們下個月搬家",
+   "words": [
+    {
+     "text": "南區",
+     "zhuyin": "ㄋㄢˊㄑㄩ",
+     "meaning": "southern district"
+    },
+    {
+     "text": "離",
+     "zhuyin": "ㄌㄧˊ",
+     "meaning": "(away) from"
+    },
+    {
+     "text": "遠",
+     "zhuyin": "ㄩㄢˇ",
+     "meaning": "far"
+    },
+    {
+     "text": "從",
+     "zhuyin": "ㄘㄨㄥˊ",
+     "meaning": "from"
+    },
+    {
+     "text": "東區",
+     "zhuyin": "ㄉㄨㄥㄑㄩ",
+     "meaning": "eastern district"
+    },
+    {
+     "text": "城市",
+     "zhuyin": "ㄔㄥˊㄕˋ",
+     "meaning": "city"
+    },
+    {
+     "text": "附近",
+     "zhuyin": "ㄈㄨˋㄐㄧㄣˋ",
+     "meaning": "vicinity"
+    },
+    {
+     "text": "那裡",
+     "zhuyin": "ㄋㄚˋㄌㄧˇ",
+     "meaning": "that place, there"
+    },
+    {
+     "text": "近",
+     "zhuyin": "ㄐㄧㄣˋ",
+     "meaning": "near"
+    },
+    {
+     "text": "到",
+     "zhuyin": "ㄉㄠˋ",
+     "meaning": "(from)…to"
+    },
+    {
+     "text": "分鐘",
+     "zhuyin": "ㄈㄣㄓㄨㄥ",
+     "meaning": "minute"
+    },
+    {
+     "text": "超級市場",
+     "zhuyin": "ㄔㄠㄐㄧˊㄕˋㄔㄤˇ",
+     "meaning": "supermarket"
+    },
+    {
+     "text": "社區",
+     "zhuyin": "ㄕㄜˋㄑㄩ",
+     "meaning": "community, neighborhood"
+    },
+    {
+     "text": "游泳池",
+     "zhuyin": "ㄧㄡˊㄩㄥˇㄔˊ",
+     "meaning": "swimming pool"
+    },
+    {
+     "text": "天天",
+     "zhuyin": "ㄊㄧㄢㄊㄧㄢ",
+     "meaning": "every day"
+    },
+    {
+     "text": "地方",
+     "zhuyin": "ㄉㄧˋㄈㄤ",
+     "meaning": "place"
+    },
+    {
+     "text": "搬家",
+     "zhuyin": "ㄅㄢㄐㄧㄚ",
+     "meaning": "to move (home)"
+    },
+    {
+     "text": "搬到",
+     "zhuyin": "ㄅㄢㄉㄠˋ",
+     "meaning": "to move to (a new place)"
+    },
+    {
+     "text": "開車",
+     "zhuyin": "ㄎㄞㄔㄜ",
+     "meaning": "to drive"
+    },
+    {
+     "text": "多久",
+     "zhuyin": "ㄉㄨㄛㄐㄧㄡˇ",
+     "meaning": "how long"
+    },
+    {
+     "text": "買菜",
+     "zhuyin": "ㄇㄞˇㄘㄞˋ",
+     "meaning": "to go grocery shopping"
+    },
+    {
+     "text": "游泳",
+     "zhuyin": "ㄧㄡˊㄩㄥˇ",
+     "meaning": "to swim"
+    },
+    {
+     "text": "走路",
+     "zhuyin": "ㄗㄡˇㄌㄨˋ",
+     "meaning": "to walk"
+    },
+    {
+     "text": "鐘頭",
+     "zhuyin": "ㄓㄨㄥㄊㄡˊ",
+     "meaning": "hour"
+    },
+    {
+     "text": "日本",
+     "zhuyin": "ㄖˋㄅㄣˇ",
+     "meaning": "Japan"
+    },
+    {
+     "text": "蘋果",
+     "zhuyin": "ㄆㄧㄥˊㄍㄨㄛˇ",
+     "meaning": "apple"
+    }
+   ]
+  },
+  {
+   "id": "B2L07",
+   "title": "第二冊 第七課 超級市場在游泳池旁邊",
+   "words": [
+    {
+     "text": "旁邊",
+     "zhuyin": "ㄆㄤˊㄅㄧㄢ",
+     "meaning": "(by the) side, next to"
+    },
+    {
+     "text": "恭喜",
+     "zhuyin": "ㄍㄨㄥㄒㄧˇ",
+     "meaning": "to congratulate"
+    },
+    {
+     "text": "新",
+     "zhuyin": "ㄒㄧㄣ",
+     "meaning": "new"
+    },
+    {
+     "text": "客氣",
+     "zhuyin": "ㄎㄜˋㄑㄧˋ",
+     "meaning": "polite"
+    },
+    {
+     "text": "客廳",
+     "zhuyin": "ㄎㄜˋㄊㄧㄥ",
+     "meaning": "living room"
+    },
+    {
+     "text": "水果",
+     "zhuyin": "ㄕㄨㄟˇㄍㄨㄛˇ",
+     "meaning": "fruit"
+    },
+    {
+     "text": "點心",
+     "zhuyin": "ㄉㄧㄢˇㄒㄧㄣ",
+     "meaning": "dessert, snack"
+    },
+    {
+     "text": "漂亮",
+     "zhuyin": "ㄆㄧㄠˋㄌㄧㄤˋ",
+     "meaning": "pretty"
+    },
+    {
+     "text": "介紹",
+     "zhuyin": "ㄐㄧㄝˋㄕㄠˋ",
+     "meaning": "to introduce"
+    },
+    {
+     "text": "房子",
+     "zhuyin": "ㄈㄤˊ˙ㄗ",
+     "meaning": "house"
+    },
+    {
+     "text": "樓下",
+     "zhuyin": "ㄌㄡˊㄒㄧㄚˋ",
+     "meaning": "downstairs"
+    },
+    {
+     "text": "廚房",
+     "zhuyin": "ㄔㄨˊㄈㄤˊ",
+     "meaning": "kitchen"
+    },
+    {
+     "text": "樓上",
+     "zhuyin": "ㄌㄡˊㄕㄤˋ",
+     "meaning": "upstairs"
+    },
+    {
+     "text": "房間",
+     "zhuyin": "ㄈㄤˊㄐㄧㄢ",
+     "meaning": "room"
+    },
+    {
+     "text": "間",
+     "zhuyin": "ㄐㄧㄢ",
+     "meaning": "measure word for houses, rooms, etc"
+    },
+    {
+     "text": "浴室",
+     "zhuyin": "ㄩˋㄕˋ",
+     "meaning": "bathroom"
+    },
+    {
+     "text": "後面",
+     "zhuyin": "ㄏㄡˋㄇㄧㄢˋ",
+     "meaning": "back"
+    },
+    {
+     "text": "對面",
+     "zhuyin": "ㄉㄨㄟˋㄇㄧㄢˋ",
+     "meaning": "opposite, across"
+    },
+    {
+     "text": "外面",
+     "zhuyin": "ㄨㄞˋㄇㄧㄢˋ",
+     "meaning": "outside"
+    },
+    {
+     "text": "請進",
+     "zhuyin": "ㄑㄧㄥˇㄐㄧㄣˋ",
+     "meaning": "Please come in."
+    },
+    {
+     "text": "散步",
+     "zhuyin": "ㄙㄢˋㄅㄨˋ",
+     "meaning": "to take a walk, to stroll"
+    },
+    {
+     "text": "前面",
+     "zhuyin": "ㄑㄧㄢˊㄇㄧㄢˋ",
+     "meaning": "front"
+    },
+    {
+     "text": "裡面",
+     "zhuyin": "ㄌㄧˇㄇㄧㄢˋ",
+     "meaning": "inside"
+    },
+    {
+     "text": "左邊",
+     "zhuyin": "ㄗㄨㄛˇㄅㄧㄢ",
+     "meaning": "left (side)"
+    },
+    {
+     "text": "右邊",
+     "zhuyin": "ㄧㄡˋㄅㄧㄢ",
+     "meaning": "right (side)"
+    },
+    {
+     "text": "上面",
+     "zhuyin": "ㄕㄤˋㄇㄧㄢˋ",
+     "meaning": "above"
+    },
+    {
+     "text": "下面",
+     "zhuyin": "ㄒㄧㄚˋㄇㄧㄢˋ",
+     "meaning": "below, under"
+    }
+   ]
+  },
+  {
+   "id": "B2L08",
+   "title": "第二冊 第八課 高莉亞的一天",
+   "words": [
+    {
+     "text": "賣",
+     "zhuyin": "ㄇㄞˋ",
+     "meaning": "to sell"
+    },
+    {
+     "text": "早上",
+     "zhuyin": "ㄗㄠˇㄕㄤˋ",
+     "meaning": "morning"
+    },
+    {
+     "text": "起床",
+     "zhuyin": "ㄑㄧˇㄔㄨㄤˊ",
+     "meaning": "to get up (from bed)"
+    },
+    {
+     "text": "先",
+     "zhuyin": "ㄒㄧㄢ",
+     "meaning": "first"
+    },
+    {
+     "text": "洗",
+     "zhuyin": "ㄒㄧˇ",
+     "meaning": "to wash"
+    },
+    {
+     "text": "頭髮",
+     "zhuyin": "ㄊㄡˊㄈㄚˇ",
+     "meaning": "hair (head)"
+    },
+    {
+     "text": "然後",
+     "zhuyin": "ㄖㄢˊㄏㄡˋ",
+     "meaning": "and then"
+    },
+    {
+     "text": "早飯",
+     "zhuyin": "ㄗㄠˇㄈㄢˋ",
+     "meaning": "breakfast"
+    },
+    {
+     "text": "蛋",
+     "zhuyin": "ㄉㄢˋ",
+     "meaning": "egg"
+    },
+    {
+     "text": "果汁",
+     "zhuyin": "ㄍㄨㄛˇㄓ",
+     "meaning": "juice"
+    },
+    {
+     "text": "上班",
+     "zhuyin": "ㄕㄤˋㄅㄢ",
+     "meaning": "to go to work"
+    },
+    {
+     "text": "樓",
+     "zhuyin": "ㄌㄡˊ",
+     "meaning": "floor (of a building)"
+    },
+    {
+     "text": "漢堡",
+     "zhuyin": "ㄏㄢˋㄅㄠˇ",
+     "meaning": "hamburger"
+    },
+    {
+     "text": "可樂",
+     "zhuyin": "ㄎㄜˇㄌㄜˋ",
+     "meaning": "cola"
+    },
+    {
+     "text": "冰淇淋",
+     "zhuyin": "ㄅㄧㄥㄑㄧˊㄌㄧㄣˊ",
+     "meaning": "ice cream"
+    },
+    {
+     "text": "下班",
+     "zhuyin": "ㄒㄧㄚˋㄅㄢ",
+     "meaning": "to get off work"
+    },
+    {
+     "text": "離開",
+     "zhuyin": "ㄌㄧˊㄎㄞ",
+     "meaning": "to leave"
+    },
+    {
+     "text": "帶",
+     "zhuyin": "ㄉㄞˋ",
+     "meaning": "to take, to lead"
+    },
+    {
+     "text": "狗",
+     "zhuyin": "ㄍㄡˇ",
+     "meaning": "dog"
+    },
+    {
+     "text": "電影",
+     "zhuyin": "ㄉㄧㄢˋㄧㄥˇ",
+     "meaning": "movie"
+    },
+    {
+     "text": "遊戲",
+     "zhuyin": "ㄧㄡˊㄒㄧˋ",
+     "meaning": "game"
+    },
+    {
+     "text": "準備",
+     "zhuyin": "ㄓㄨㄣˇㄅㄟˋ",
+     "meaning": "to prepare"
+    },
+    {
+     "text": "一天",
+     "zhuyin": "ㄧˋㄊㄧㄢ",
+     "meaning": "a typical day, one day"
+    },
+    {
+     "text": "洗澡",
+     "zhuyin": "ㄒㄧˇㄗㄠˇ",
+     "meaning": "to take a bath/shower"
+    },
+    {
+     "text": "洗頭髮",
+     "zhuyin": "ㄒㄧˇㄊㄡˊㄈㄚˇ",
+     "meaning": "to wash hair"
+    },
+    {
+     "text": "一樓",
+     "zhuyin": "ㄧㄌㄡˊ",
+     "meaning": "first floor"
+    },
+    {
+     "text": "有時候",
+     "zhuyin": "ㄧㄡˇㄕˊㄏㄡˋ",
+     "meaning": "sometimes"
+    },
+    {
+     "text": "看書",
+     "zhuyin": "ㄎㄢˋㄕㄨ",
+     "meaning": "to read books"
+    }
+   ]
+  },
+  {
+   "id": "B2L09",
+   "title": "第二冊 第九課 我感冒了",
+   "words": [
+    {
+     "text": "感冒",
+     "zhuyin": "ㄍㄢˇㄇㄠˋ",
+     "meaning": "to catch/have a cold"
+    },
+    {
+     "text": "醫院",
+     "zhuyin": "ㄧㄩㄢˋ",
+     "meaning": "hospital"
+    },
+    {
+     "text": "醫生",
+     "zhuyin": "ㄧㄕㄥ",
+     "meaning": "doctor"
+    },
+    {
+     "text": "頭",
+     "zhuyin": "ㄊㄡˊ",
+     "meaning": "head"
+    },
+    {
+     "text": "痛",
+     "zhuyin": "ㄊㄨㄥˋ",
+     "meaning": "painful"
+    },
+    {
+     "text": "肚子",
+     "zhuyin": "ㄉㄨˋ˙ㄗ",
+     "meaning": "stomach, abdomen"
+    },
+    {
+     "text": "流",
+     "zhuyin": "ㄌㄧㄡˊ",
+     "meaning": "to flow"
+    },
+    {
+     "text": "鼻水",
+     "zhuyin": "ㄅㄧˊㄕㄨㄟˇ",
+     "meaning": "snot, nasal mucus, a runny nose"
+    },
+    {
+     "text": "咳嗽",
+     "zhuyin": "ㄎㄜˊㄙㄡˋ",
+     "meaning": "cough"
+    },
+    {
+     "text": "但是",
+     "zhuyin": "ㄉㄢˋㄕˋ",
+     "meaning": "but, however"
+    },
+    {
+     "text": "發燒",
+     "zhuyin": "ㄈㄚㄕㄠ",
+     "meaning": "to have a fever"
+    },
+    {
+     "text": "多",
+     "zhuyin": "ㄉㄨㄛ",
+     "meaning": "more"
+    },
+    {
+     "text": "需要",
+     "zhuyin": "ㄒㄩㄧㄠˋ",
+     "meaning": "to need"
+    },
+    {
+     "text": "藥",
+     "zhuyin": "ㄧㄠˋ",
+     "meaning": "medication, medicine"
+    },
+    {
+     "text": "怎麼",
+     "zhuyin": "ㄗㄣˇ˙ㄇㄜ",
+     "meaning": "How come?"
+    },
+    {
+     "text": "又",
+     "zhuyin": "ㄧㄡˋ",
+     "meaning": "again"
+    },
+    {
+     "text": "生病",
+     "zhuyin": "ㄕㄥㄅㄧㄥˋ",
+     "meaning": "to get sick"
+    },
+    {
+     "text": "已經",
+     "zhuyin": "ㄧˇㄐㄧㄥ",
+     "meaning": "already"
+    },
+    {
+     "text": "健康",
+     "zhuyin": "ㄐㄧㄢˋㄎㄤ",
+     "meaning": "health, well-being"
+    },
+    {
+     "text": "重要",
+     "zhuyin": "ㄓㄨㄥˋㄧㄠˋ",
+     "meaning": "important"
+    },
+    {
+     "text": "以後",
+     "zhuyin": "ㄧˇㄏㄡˋ",
+     "meaning": "later on, in the future"
+    },
+    {
+     "text": "注意",
+     "zhuyin": "ㄓㄨˋㄧˋ",
+     "meaning": "to pay attention to"
+    },
+    {
+     "text": "身體",
+     "zhuyin": "ㄕㄣㄊㄧˇ",
+     "meaning": "body, health"
+    },
+    {
+     "text": "應該",
+     "zhuyin": "ㄧㄥㄍㄞ",
+     "meaning": "should"
+    },
+    {
+     "text": "打算",
+     "zhuyin": "ㄉㄚˇㄙㄨㄢˋ",
+     "meaning": "to plan to"
+    },
+    {
+     "text": "開始",
+     "zhuyin": "ㄎㄞㄕˇ",
+     "meaning": "to start, to begin"
+    },
+    {
+     "text": "怎麼了",
+     "zhuyin": "ㄗㄣˇ˙ㄇㄜ˙ㄌㄜ",
+     "meaning": "What's wrong? What's the matter?"
+    },
+    {
+     "text": "流鼻水",
+     "zhuyin": "ㄌㄧㄡˊㄅㄧˊㄕㄨㄟˇ",
+     "meaning": "to have a runny nose"
+    },
+    {
+     "text": "好多了",
+     "zhuyin": "ㄏㄠˇㄉㄨㄛ˙ㄌㄜ",
+     "meaning": "to feel much better"
+    }
+   ]
+  },
+  {
+   "id": "B2L10",
+   "title": "第二冊 第十課 高莉亞想去臺灣",
+   "words": [
+    {
+     "text": "在",
+     "zhuyin": "ㄗㄞˋ",
+     "meaning": "progressive aspect verb, in the process of doing something"
+    },
+    {
+     "text": "快",
+     "zhuyin": "ㄎㄨㄞˋ",
+     "meaning": "soon, fast"
+    },
+    {
+     "text": "論文",
+     "zhuyin": "ㄌㄨㄣˋㄨㄣˊ",
+     "meaning": "thesis, dissertation"
+    },
+    {
+     "text": "計畫",
+     "zhuyin": "ㄐㄧˋㄏㄨㄚˋ",
+     "meaning": "plan, to plan to"
+    },
+    {
+     "text": "找",
+     "zhuyin": "ㄓㄠˇ",
+     "meaning": "to look for"
+    },
+    {
+     "text": "休假",
+     "zhuyin": "ㄒㄧㄡㄐㄧㄚˋ",
+     "meaning": "to take a vacation, to go on leave"
+    },
+    {
+     "text": "出國",
+     "zhuyin": "ㄔㄨㄍㄨㄛˊ",
+     "meaning": "to go abroad"
+    },
+    {
+     "text": "過",
+     "zhuyin": "ㄍㄨㄛˋ",
+     "meaning": "a particle indicating experience"
+    },
+    {
+     "text": "亞洲",
+     "zhuyin": "ㄧㄚˋㄓㄡ",
+     "meaning": "Asia"
+    },
+    {
+     "text": "有意思",
+     "zhuyin": "ㄧㄡˇㄧˋ˙ㄙ",
+     "meaning": "interesting"
+    },
+    {
+     "text": "機會",
+     "zhuyin": "ㄐㄧㄏㄨㄟˋ",
+     "meaning": "chance, opportunity"
+    },
+    {
+     "text": "假期",
+     "zhuyin": "ㄐㄧㄚˋㄑㄧˊ",
+     "meaning": "period of leave"
+    },
+    {
+     "text": "長",
+     "zhuyin": "ㄔㄤˊ",
+     "meaning": "long"
+    },
+    {
+     "text": "短",
+     "zhuyin": "ㄉㄨㄢˇ",
+     "meaning": "short"
+    },
+    {
+     "text": "找到",
+     "zhuyin": "ㄓㄠˇㄉㄠˋ",
+     "meaning": "to find (successfully)"
+    },
+    {
+     "text": "一些",
+     "zhuyin": "ㄧˋㄒㄧㄝ",
+     "meaning": "some, a little bit of"
+    },
+    {
+     "text": "上課",
+     "zhuyin": "ㄕㄤˋㄎㄜˋ",
+     "meaning": "to take classes"
+    },
+    {
+     "text": "英文",
+     "zhuyin": "ㄧㄥㄨㄣˊ",
+     "meaning": "English"
+    }
+   ]
+  },
+  {
+   "id": "B3L01",
+   "title": "第三冊 第一課 歡迎新同學",
+   "words": [
+    {
+     "text": "同學",
+     "zhuyin": "ㄊㄨㄥˊㄒㄩㄝˊ",
+     "meaning": "classmate"
+    },
+    {
+     "text": "大家",
+     "zhuyin": "ㄉㄚˋㄐㄧㄚ",
+     "meaning": "everyone"
+    },
+    {
+     "text": "學期",
+     "zhuyin": "ㄒㄩㄝˊㄑㄧˊ",
+     "meaning": "academic term"
+    },
+    {
+     "text": "第",
+     "zhuyin": "ㄉㄧˋ",
+     "meaning": "[Ordinal prefix]"
+    },
+    {
+     "text": "度假",
+     "zhuyin": "ㄉㄨˋㄐㄧㄚˋ",
+     "meaning": "vacation"
+    },
+    {
+     "text": "加班",
+     "zhuyin": "ㄐㄧㄚㄅㄢ",
+     "meaning": "work overtime"
+    },
+    {
+     "text": "好",
+     "zhuyin": "ㄏㄠˇ",
+     "meaning": "really, quite"
+    },
+    {
+     "text": "辛苦",
+     "zhuyin": "ㄒㄧㄣㄎㄨˇ",
+     "meaning": "do something arduous"
+    },
+    {
+     "text": "啊",
+     "zhuyin": "˙ㄚ",
+     "meaning": "[exclamatory particle]"
+    },
+    {
+     "text": "教室",
+     "zhuyin": "ㄐㄧㄠˋㄕˋ",
+     "meaning": "classroom"
+    },
+    {
+     "text": "事",
+     "zhuyin": "ㄕˋ",
+     "meaning": "something (meaning an event or matter)"
+    },
+    {
+     "text": "就",
+     "zhuyin": "ㄐㄧㄡˋ",
+     "meaning": "indeed, in fact"
+    },
+    {
+     "text": "以前",
+     "zhuyin": "ㄧˇㄑㄧㄢˊ",
+     "meaning": "before, previously"
+    },
+    {
+     "text": "換",
+     "zhuyin": "ㄏㄨㄢˋ",
+     "meaning": "change, switch"
+    },
+    {
+     "text": "東部",
+     "zhuyin": "ㄉㄨㄥㄅㄨˋ",
+     "meaning": "east (part of a territory)"
+    },
+    {
+     "text": "繼續",
+     "zhuyin": "ㄐㄧˋㄒㄩˋ",
+     "meaning": "continue"
+    },
+    {
+     "text": "平安",
+     "zhuyin": "ㄆㄧㄥˊㄢ",
+     "meaning": "safe, at peace"
+    },
+    {
+     "text": "貿易",
+     "zhuyin": "ㄇㄠˋㄧˋ",
+     "meaning": "trade (nation to nation)"
+    },
+    {
+     "text": "興趣",
+     "zhuyin": "ㄒㄧㄥˋㄑㄩˋ",
+     "meaning": "interest (hobby)"
+    },
+    {
+     "text": "收集",
+     "zhuyin": "ㄕㄡㄐㄧˊ",
+     "meaning": "collect"
+    },
+    {
+     "text": "鳥",
+     "zhuyin": "ㄋㄧㄠˇ",
+     "meaning": "bird"
+    },
+    {
+     "text": "貓",
+     "zhuyin": "ㄇㄠ",
+     "meaning": "cat"
+    },
+    {
+     "text": "照片",
+     "zhuyin": "ㄓㄠˋㄆㄧㄢˋ",
+     "meaning": "photograph"
+    },
+    {
+     "text": "敲門",
+     "zhuyin": "ㄑㄧㄠㄇㄣˊ",
+     "meaning": "knock on a door"
+    },
+    {
+     "text": "照相",
+     "zhuyin": "ㄓㄠˋㄒㄧㄤˋ",
+     "meaning": "photography"
+    },
+    {
+     "text": "林",
+     "zhuyin": "ㄌㄧㄣˊ",
+     "meaning": "Lin (a surname)"
+    },
+    {
+     "text": "墨西哥",
+     "zhuyin": "ㄇㄛˋㄒㄧㄍㄜ",
+     "meaning": "Mexico"
+    },
+    {
+     "text": "張家安",
+     "zhuyin": "ㄓㄤㄐㄧㄚㄢ",
+     "meaning": "Joann Zhang"
+    }
+   ]
+  },
+  {
+   "id": "B3L02",
+   "title": "第三冊 第二課 海邊的風景很漂亮",
+   "words": [
+    {
+     "text": "海邊",
+     "zhuyin": "ㄏㄞˇㄅㄧㄢ",
+     "meaning": "seashore, beach"
+    },
+    {
+     "text": "風景",
+     "zhuyin": "ㄈㄥㄐㄧㄥˇ",
+     "meaning": "scenery"
+    },
+    {
+     "text": "次",
+     "zhuyin": "ㄘˋ",
+     "meaning": "time(s)"
+    },
+    {
+     "text": "輕鬆",
+     "zhuyin": "ㄑㄧㄥㄙㄨㄥ",
+     "meaning": "relaxing"
+    },
+    {
+     "text": "坐",
+     "zhuyin": "ㄗㄨㄛˋ",
+     "meaning": "take; ride"
+    },
+    {
+     "text": "船",
+     "zhuyin": "ㄔㄨㄢˊ",
+     "meaning": "boat"
+    },
+    {
+     "text": "潛水",
+     "zhuyin": "ㄑㄧㄢˊㄕㄨㄟˇ",
+     "meaning": "to dive"
+    },
+    {
+     "text": "各",
+     "zhuyin": "ㄍㄜˋ",
+     "meaning": "each; every"
+    },
+    {
+     "text": "種",
+     "zhuyin": "ㄓㄨㄥˇ",
+     "meaning": "kind"
+    },
+    {
+     "text": "容易",
+     "zhuyin": "ㄖㄨㄥˊㄧˋ",
+     "meaning": "easy"
+    },
+    {
+     "text": "教練",
+     "zhuyin": "ㄐㄧㄠˋㄌㄧㄢˋ",
+     "meaning": "coach; instructor"
+    },
+    {
+     "text": "到處",
+     "zhuyin": "ㄉㄠˋㄔㄨˋ",
+     "meaning": "everywhere"
+    },
+    {
+     "text": "晒",
+     "zhuyin": "ㄕㄞˋ",
+     "meaning": "sunbathe"
+    },
+    {
+     "text": "旅館",
+     "zhuyin": "ㄌㄩˇㄍㄨㄢˇ",
+     "meaning": "hotel"
+    },
+    {
+     "text": "美",
+     "zhuyin": "ㄇㄟˇ",
+     "meaning": "beautiful"
+    },
+    {
+     "text": "一邊",
+     "zhuyin": "ㄧˋㄅㄧㄢ",
+     "meaning": "while (doing two things at the same time)"
+    },
+    {
+     "text": "天上",
+     "zhuyin": "ㄊㄧㄢㄕㄤˋ",
+     "meaning": "in the sky"
+    },
+    {
+     "text": "星星",
+     "zhuyin": "ㄒㄧㄥ˙ㄒㄧㄥ",
+     "meaning": "stars"
+    },
+    {
+     "text": "心情",
+     "zhuyin": "ㄒㄧㄣㄑㄧㄥˊ",
+     "meaning": "mood, frame of mind"
+    },
+    {
+     "text": "怎麼",
+     "zhuyin": "ㄗㄣˇ˙ㄇㄜ",
+     "meaning": "how"
+    },
+    {
+     "text": "搭",
+     "zhuyin": "ㄉㄚ",
+     "meaning": "take; ride"
+    },
+    {
+     "text": "飛機",
+     "zhuyin": "ㄈㄟㄐㄧ",
+     "meaning": "airplane"
+    },
+    {
+     "text": "租",
+     "zhuyin": "ㄗㄨ",
+     "meaning": "rent"
+    },
+    {
+     "text": "決定",
+     "zhuyin": "ㄐㄩㄝˊㄉㄧㄥˋ",
+     "meaning": "decide"
+    },
+    {
+     "text": "有一天",
+     "zhuyin": "ㄧㄡˇㄧˋㄊㄧㄢ",
+     "meaning": "one day"
+    },
+    {
+     "text": "海裡",
+     "zhuyin": "ㄏㄞˇㄌㄧˇ",
+     "meaning": "in the sea"
+    },
+    {
+     "text": "聽起來",
+     "zhuyin": "ㄊㄧㄥㄑㄧˇㄌㄞˊ",
+     "meaning": "sounds"
+    },
+    {
+     "text": "看到",
+     "zhuyin": "ㄎㄢˋㄉㄠˋ",
+     "meaning": "see, gaze at"
+    }
+   ]
+  },
+  {
+   "id": "B3L03",
+   "title": "第三冊 第三課 感恩節",
+   "words": [
+    {
+     "text": "感恩節",
+     "zhuyin": "ㄍㄢˇㄣㄐㄧㄝˊ",
+     "meaning": "Thanksgiving (U.S. holiday)"
+    },
+    {
+     "text": "嗨",
+     "zhuyin": "ㄏㄞˋ",
+     "meaning": "Hi!"
+    },
+    {
+     "text": "過",
+     "zhuyin": "ㄍㄨㄛˋ",
+     "meaning": "spend, celebrate [a holiday]"
+    },
+    {
+     "text": "趕快",
+     "zhuyin": "ㄍㄢˇㄎㄨㄞˋ",
+     "meaning": "hurry up and [V], [V] immediately"
+    },
+    {
+     "text": "外國",
+     "zhuyin": "ㄨㄞˋㄍㄨㄛˊ",
+     "meaning": "foreign country"
+    },
+    {
+     "text": "熱鬧",
+     "zhuyin": "ㄖㄜˋㄋㄠˋ",
+     "meaning": "(of a place or event) lively, bustling"
+    },
+    {
+     "text": "可以",
+     "zhuyin": "ㄎㄜˇㄧˇ",
+     "meaning": "may, might"
+    },
+    {
+     "text": "參加",
+     "zhuyin": "ㄘㄢㄐㄧㄚ",
+     "meaning": "participate, take part in"
+    },
+    {
+     "text": "菜",
+     "zhuyin": "ㄘㄞˋ",
+     "meaning": "food, dish (prepared item of food)"
+    },
+    {
+     "text": "怕",
+     "zhuyin": "ㄆㄚˋ",
+     "meaning": "be afraid that…, fear that…"
+    },
+    {
+     "text": "來不及",
+     "zhuyin": "ㄌㄞˊㄅㄨˋㄐㄧˊ",
+     "meaning": "cannot do [something] in time"
+    },
+    {
+     "text": "早",
+     "zhuyin": "ㄗㄠˇ",
+     "meaning": "early"
+    },
+    {
+     "text": "一點",
+     "zhuyin": "ㄧˋㄉㄧㄢˇ",
+     "meaning": "a bit, a small amount"
+    },
+    {
+     "text": "幫忙",
+     "zhuyin": "ㄅㄤㄇㄤˊ",
+     "meaning": "help, assist"
+    },
+    {
+     "text": "這樣",
+     "zhuyin": "ㄓㄜˋㄧㄤˋ",
+     "meaning": "In this way"
+    },
+    {
+     "text": "建議",
+     "zhuyin": "ㄐㄧㄢˋㄧˋ",
+     "meaning": "suggestion"
+    },
+    {
+     "text": "烤",
+     "zhuyin": "ㄎㄠˇ",
+     "meaning": "bake, roast"
+    },
+    {
+     "text": "火雞",
+     "zhuyin": "ㄏㄨㄛˇㄐㄧ",
+     "meaning": "turkey"
+    },
+    {
+     "text": "馬鈴薯泥",
+     "zhuyin": "ㄇㄚˇㄌㄧㄥˊㄕㄨˇㄋㄧˊ",
+     "meaning": "mashed potatoes"
+    },
+    {
+     "text": "沙拉",
+     "zhuyin": "ㄕㄚㄌㄚ",
+     "meaning": "salad"
+    },
+    {
+     "text": "麵包",
+     "zhuyin": "ㄇㄧㄢˋㄅㄠ",
+     "meaning": "bread, rolls"
+    },
+    {
+     "text": "甜點",
+     "zhuyin": "ㄊㄧㄢˊㄉㄧㄢˇ",
+     "meaning": "dessert"
+    },
+    {
+     "text": "南瓜派",
+     "zhuyin": "ㄋㄢˊㄍㄨㄚㄆㄞˋ",
+     "meaning": "pumpkin pie"
+    },
+    {
+     "text": "好像",
+     "zhuyin": "ㄏㄠˇㄒㄧㄤˋ",
+     "meaning": "it seems that…"
+    },
+    {
+     "text": "或是",
+     "zhuyin": "ㄏㄨㄛˋㄕˋ",
+     "meaning": "or…"
+    },
+    {
+     "text": "開心",
+     "zhuyin": "ㄎㄞㄒㄧㄣ",
+     "meaning": "happy"
+    },
+    {
+     "text": "晚",
+     "zhuyin": "ㄨㄢˇ",
+     "meaning": "late"
+    },
+    {
+     "text": "回家",
+     "zhuyin": "ㄏㄨㄟˊㄐㄧㄚ",
+     "meaning": "go home"
+    },
+    {
+     "text": "過節",
+     "zhuyin": "ㄍㄨㄛˋㄐㄧㄝˊ",
+     "meaning": "spend/celebrate a holiday"
+    },
+    {
+     "text": "早一點",
+     "zhuyin": "ㄗㄠˇㄧˋㄉㄧㄢˇ",
+     "meaning": "a bit early"
+    },
+    {
+     "text": "烤火雞",
+     "zhuyin": "ㄎㄠˇㄏㄨㄛˇㄐㄧ",
+     "meaning": "roast turkey"
+    }
+   ]
+  },
+  {
+   "id": "B3L04",
+   "title": "第三冊 第四課 公司派我到這裡工作",
+   "words": [
+    {
+     "text": "派",
+     "zhuyin": "ㄆㄞˋ",
+     "meaning": "send, post"
+    },
+    {
+     "text": "還",
+     "zhuyin": "ㄏㄞˊ",
+     "meaning": "still"
+    },
+    {
+     "text": "記得",
+     "zhuyin": "ㄐㄧˋ˙ㄉㄜ",
+     "meaning": "remember"
+    },
+    {
+     "text": "哇",
+     "zhuyin": "˙ㄨㄚ",
+     "meaning": "Wow!"
+    },
+    {
+     "text": "當然",
+     "zhuyin": "ㄉㄤㄖㄢˊ",
+     "meaning": "of course"
+    },
+    {
+     "text": "分公司",
+     "zhuyin": "ㄈㄣㄍㄨㄥㄙ",
+     "meaning": "branch company"
+    },
+    {
+     "text": "科技",
+     "zhuyin": "ㄎㄜㄐㄧˋ",
+     "meaning": "technology"
+    },
+    {
+     "text": "對",
+     "zhuyin": "ㄉㄨㄟˋ",
+     "meaning": "to"
+    },
+    {
+     "text": "情形",
+     "zhuyin": "ㄑㄧㄥˊㄒㄧㄥˊ",
+     "meaning": "situation"
+    },
+    {
+     "text": "了解",
+     "zhuyin": "ㄌㄧㄠˇㄐㄧㄝˇ",
+     "meaning": "understand"
+    },
+    {
+     "text": "至少",
+     "zhuyin": "ㄓˋㄕㄠˇ",
+     "meaning": "at least"
+    },
+    {
+     "text": "知道",
+     "zhuyin": "ㄓㄉㄠˋ",
+     "meaning": "know"
+    },
+    {
+     "text": "方面",
+     "zhuyin": "ㄈㄤㄇㄧㄢˋ",
+     "meaning": "aspect"
+    },
+    {
+     "text": "發展",
+     "zhuyin": "ㄈㄚㄓㄢˇ",
+     "meaning": "develop"
+    },
+    {
+     "text": "相當",
+     "zhuyin": "ㄒㄧㄤㄉㄤ",
+     "meaning": "considerably"
+    },
+    {
+     "text": "有名",
+     "zhuyin": "ㄧㄡˇㄇㄧㄥˊ",
+     "meaning": "famous, prominent"
+    },
+    {
+     "text": "合作",
+     "zhuyin": "ㄏㄜˊㄗㄨㄛˋ",
+     "meaning": "cooperate"
+    },
+    {
+     "text": "產品",
+     "zhuyin": "ㄔㄢˇㄆㄧㄣˇ",
+     "meaning": "product"
+    },
+    {
+     "text": "世界",
+     "zhuyin": "ㄕˋㄐㄧㄝˋ",
+     "meaning": "world"
+    },
+    {
+     "text": "以為",
+     "zhuyin": "ㄧˇㄨㄟˊ",
+     "meaning": "suppose, presume"
+    },
+    {
+     "text": "一直",
+     "zhuyin": "ㄧˋㄓˊ",
+     "meaning": "consistently, all the way through"
+    },
+    {
+     "text": "經驗",
+     "zhuyin": "ㄐㄧㄥㄧㄢˋ",
+     "meaning": "experience"
+    },
+    {
+     "text": "未來",
+     "zhuyin": "ㄨㄟˋㄌㄞˊ",
+     "meaning": "future"
+    },
+    {
+     "text": "幫助",
+     "zhuyin": "ㄅㄤㄓㄨˋ",
+     "meaning": "help, assist"
+    },
+    {
+     "text": "剛",
+     "zhuyin": "ㄍㄤ",
+     "meaning": "just"
+    },
+    {
+     "text": "約",
+     "zhuyin": "ㄩㄝ",
+     "meaning": "make an appointment, agree a date"
+    },
+    {
+     "text": "見面",
+     "zhuyin": "ㄐㄧㄢˋㄇㄧㄢˋ",
+     "meaning": "meet up [with someone]"
+    }
+   ]
+  },
+  {
+   "id": "B3L05",
+   "title": "第三冊 第五課 烏龍茶很香",
+   "words": [
+    {
+     "text": "烏龍茶",
+     "zhuyin": "ㄨㄌㄨㄥˊㄔㄚˊ",
+     "meaning": "oolong tea"
+    },
+    {
+     "text": "香",
+     "zhuyin": "ㄒㄧㄤ",
+     "meaning": "aromatic, fragrant"
+    },
+    {
+     "text": "後天",
+     "zhuyin": "ㄏㄡˋㄊㄧㄢ",
+     "meaning": "the day after tomorrow"
+    },
+    {
+     "text": "聞",
+     "zhuyin": "ㄨㄣˊ",
+     "meaning": "smell, sniff"
+    },
+    {
+     "text": "麻煩",
+     "zhuyin": "ㄇㄚˊㄈㄢˊ",
+     "meaning": "please; \"Can I trouble you to…\""
+    },
+    {
+     "text": "味道",
+     "zhuyin": "ㄨㄟˋㄉㄠˋ",
+     "meaning": "flavor, taste"
+    },
+    {
+     "text": "不同",
+     "zhuyin": "ㄅㄨˋㄊㄨㄥˊ",
+     "meaning": "different"
+    },
+    {
+     "text": "濃",
+     "zhuyin": "ㄋㄨㄥˊ",
+     "meaning": "thick, rich, concentrated"
+    },
+    {
+     "text": "淡",
+     "zhuyin": "ㄉㄢˋ",
+     "meaning": "light, bland, diluted"
+    },
+    {
+     "text": "選",
+     "zhuyin": "ㄒㄩㄢˇ",
+     "meaning": "choose, select"
+    },
+    {
+     "text": "泡",
+     "zhuyin": "ㄆㄠˋ",
+     "meaning": "steep, soak"
+    },
+    {
+     "text": "華人",
+     "zhuyin": "ㄏㄨㄚˊㄖㄣˊ",
+     "meaning": "Chinese people as an ethnic group"
+    },
+    {
+     "text": "習慣",
+     "zhuyin": "ㄒㄧˊㄍㄨㄢˋ",
+     "meaning": "custom, habit, mores"
+    },
+    {
+     "text": "不用",
+     "zhuyin": "ㄅㄨˊㄩㄥˋ",
+     "meaning": "no need to..."
+    },
+    {
+     "text": "說明",
+     "zhuyin": "ㄕㄨㄛㄇㄧㄥˊ",
+     "meaning": "explain"
+    },
+    {
+     "text": "有趣",
+     "zhuyin": "ㄧㄡˇㄑㄩˋ",
+     "meaning": "interesting"
+    },
+    {
+     "text": "品質",
+     "zhuyin": "ㄆㄧㄣˇㄓˊ",
+     "meaning": "quality"
+    },
+    {
+     "text": "嗯",
+     "zhuyin": "˙ㄣ",
+     "meaning": "um, hmm (agreeing)"
+    },
+    {
+     "text": "苦",
+     "zhuyin": "ㄎㄨˇ",
+     "meaning": "bitter"
+    },
+    {
+     "text": "甜",
+     "zhuyin": "ㄊㄧㄢˊ",
+     "meaning": "sweet"
+    },
+    {
+     "text": "特別",
+     "zhuyin": "ㄊㄜˋㄅㄧㄝˊ",
+     "meaning": "particular"
+    },
+    {
+     "text": "要是",
+     "zhuyin": "ㄧㄠˋㄕˋ",
+     "meaning": "if..."
+    },
+    {
+     "text": "喝茶",
+     "zhuyin": "ㄏㄜㄔㄚˊ",
+     "meaning": "drink tea"
+    }
+   ]
+  },
+  {
+   "id": "B3L06",
+   "title": "第三冊 第六課 同事對我很好",
+   "words": [
+    {
+     "text": "一切",
+     "zhuyin": "ㄧˊㄑㄧㄝˋ",
+     "meaning": "everything, all"
+    },
+    {
+     "text": "完",
+     "zhuyin": "ㄨㄢˊ",
+     "meaning": "complete, finish [an action]"
+    },
+    {
+     "text": "不過",
+     "zhuyin": "ㄅㄨˊㄍㄨㄛˋ",
+     "meaning": "however"
+    },
+    {
+     "text": "適應",
+     "zhuyin": "ㄕˋㄧㄥˋ",
+     "meaning": "adapt, acclimate to [a situation]"
+    },
+    {
+     "text": "壓力",
+     "zhuyin": "ㄧㄚㄌㄧˋ",
+     "meaning": "pressure"
+    },
+    {
+     "text": "還好",
+     "zhuyin": "ㄏㄞˊㄏㄠˇ",
+     "meaning": "fortunately"
+    },
+    {
+     "text": "熱心",
+     "zhuyin": "ㄖㄜˋㄒㄧㄣ",
+     "meaning": "enthusiastic"
+    },
+    {
+     "text": "願意",
+     "zhuyin": "ㄩㄢˋㄧˋ",
+     "meaning": "willing [to do something]"
+    },
+    {
+     "text": "懂",
+     "zhuyin": "ㄉㄨㄥˇ",
+     "meaning": "understand"
+    },
+    {
+     "text": "資料",
+     "zhuyin": "ㄗㄌㄧㄠˋ",
+     "meaning": "data, material"
+    },
+    {
+     "text": "解決",
+     "zhuyin": "ㄐㄧㄝˇㄐㄩㄝˊ",
+     "meaning": "solve"
+    },
+    {
+     "text": "部門",
+     "zhuyin": "ㄅㄨˋㄇㄣˊ",
+     "meaning": "department"
+    },
+    {
+     "text": "年輕",
+     "zhuyin": "ㄋㄧㄢˊㄑㄧㄥ",
+     "meaning": "young"
+    },
+    {
+     "text": "個性",
+     "zhuyin": "ㄍㄜˋㄒㄧㄥˋ",
+     "meaning": "personality"
+    },
+    {
+     "text": "活潑",
+     "zhuyin": "ㄏㄨㄛˊㄆㄛ",
+     "meaning": "lively, vivacious"
+    },
+    {
+     "text": "親切",
+     "zhuyin": "ㄑㄧㄣㄑㄧㄝˋ",
+     "meaning": "kind, nice"
+    },
+    {
+     "text": "相處",
+     "zhuyin": "ㄒㄧㄤㄔㄨˇ",
+     "meaning": "get along [with someone]"
+    },
+    {
+     "text": "滿意",
+     "zhuyin": "ㄇㄢˇㄧˋ",
+     "meaning": "satisfy"
+    },
+    {
+     "text": "環境",
+     "zhuyin": "ㄏㄨㄢˊㄐㄧㄥˋ",
+     "meaning": "environment"
+    },
+    {
+     "text": "認真",
+     "zhuyin": "ㄖㄣˋㄓㄣ",
+     "meaning": "earnest, ardent"
+    },
+    {
+     "text": "互相",
+     "zhuyin": "ㄏㄨˋㄒㄧㄤ",
+     "meaning": "mutually, each other"
+    },
+    {
+     "text": "得到",
+     "zhuyin": "ㄉㄜˊㄉㄠˋ",
+     "meaning": "get, receive, obtain"
+    },
+    {
+     "text": "相信",
+     "zhuyin": "ㄒㄧㄤㄒㄧㄣˋ",
+     "meaning": "believe, have faith in, accept as true"
+    },
+    {
+     "text": "好處",
+     "zhuyin": "ㄏㄠˇㄔㄨˋ",
+     "meaning": "advantage, benefit, good point"
+    },
+    {
+     "text": "告訴",
+     "zhuyin": "ㄍㄠˋㄙㄨˋ",
+     "meaning": "tell, inform"
+    },
+    {
+     "text": "照顧",
+     "zhuyin": "ㄓㄠˋㄍㄨˋ",
+     "meaning": "take care of, look after [someone]"
+    },
+    {
+     "text": "放心",
+     "zhuyin": "ㄈㄤˋㄒㄧㄣ",
+     "meaning": "rest assured, be at ease"
+    },
+    {
+     "text": "沒做完",
+     "zhuyin": "ㄇㄟˊㄗㄨㄛˋㄨㄢˊ",
+     "meaning": "not [yet] finished, not completed"
+    },
+    {
+     "text": "聽不懂",
+     "zhuyin": "ㄊㄧㄥㄅㄨˋㄉㄨㄥˇ",
+     "meaning": "cannot understand [what is said]"
+    },
+    {
+     "text": "看不懂",
+     "zhuyin": "ㄎㄢˋㄅㄨˋㄉㄨㄥˇ",
+     "meaning": "cannot understand [what is read]"
+    },
+    {
+     "text": "有的",
+     "zhuyin": "ㄧㄡˇ˙ㄉㄜ",
+     "meaning": "some [N]"
+    },
+    {
+     "text": "好好地",
+     "zhuyin": "ㄏㄠˇㄏㄠˇ˙ㄉㄜ",
+     "meaning": "properly, thoroughly, really"
+    },
+    {
+     "text": "本",
+     "zhuyin": "ㄅㄣˇ",
+     "meaning": "[measure word for] books"
+    },
+    {
+     "text": "慢",
+     "zhuyin": "ㄇㄢˋ",
+     "meaning": "slow"
+    }
+   ]
+  },
+  {
+   "id": "B3L07",
+   "title": "第三冊 第七課 我去歐洲出差",
+   "words": [
+    {
+     "text": "出差",
+     "zhuyin": "ㄔㄨㄔㄞ",
+     "meaning": "take a business trip"
+    },
+    {
+     "text": "順便",
+     "zhuyin": "ㄕㄨㄣˋㄅㄧㄢˋ",
+     "meaning": "casually"
+    },
+    {
+     "text": "親戚",
+     "zhuyin": "ㄑㄧㄣㄑㄧ",
+     "meaning": "relatives"
+    },
+    {
+     "text": "談",
+     "zhuyin": "ㄊㄢˊ",
+     "meaning": "discuss"
+    },
+    {
+     "text": "順利",
+     "zhuyin": "ㄕㄨㄣˋㄌㄧˋ",
+     "meaning": "smoothly"
+    },
+    {
+     "text": "老闆",
+     "zhuyin": "ㄌㄠˇㄅㄢˇ",
+     "meaning": "boss, proprietor"
+    },
+    {
+     "text": "投資",
+     "zhuyin": "ㄊㄡˊㄗ",
+     "meaning": "invest"
+    },
+    {
+     "text": "開",
+     "zhuyin": "ㄎㄞ",
+     "meaning": "open"
+    },
+    {
+     "text": "句",
+     "zhuyin": "ㄐㄩˋ",
+     "meaning": "Measure word for phrase, sentence, or utterance"
+    },
+    {
+     "text": "用",
+     "zhuyin": "ㄩㄥˋ",
+     "meaning": "use"
+    },
+    {
+     "text": "溝通",
+     "zhuyin": "ㄍㄡㄊㄨㄥ",
+     "meaning": "communicate"
+    },
+    {
+     "text": "阿姨",
+     "zhuyin": "ㄚㄧˊ",
+     "meaning": "aunt"
+    },
+    {
+     "text": "表妹",
+     "zhuyin": "ㄅㄧㄠˇㄇㄟˋ",
+     "meaning": "[younger female] cousin"
+    },
+    {
+     "text": "火車",
+     "zhuyin": "ㄏㄨㄛˇㄔㄜ",
+     "meaning": "train"
+    },
+    {
+     "text": "才",
+     "zhuyin": "ㄘㄞˊ",
+     "meaning": "merely, only"
+    },
+    {
+     "text": "交通",
+     "zhuyin": "ㄐㄧㄠㄊㄨㄥ",
+     "meaning": "transportation, traffic"
+    },
+    {
+     "text": "地鐵",
+     "zhuyin": "ㄉㄧˋㄊㄧㄝˇ",
+     "meaning": "subway, underground"
+    },
+    {
+     "text": "公車",
+     "zhuyin": "ㄍㄨㄥㄔㄜ",
+     "meaning": "bus, coach"
+    },
+    {
+     "text": "其他",
+     "zhuyin": "ㄑㄧˊㄊㄚ",
+     "meaning": "other"
+    },
+    {
+     "text": "文化",
+     "zhuyin": "ㄨㄣˊㄏㄨㄚˋ",
+     "meaning": "culture"
+    },
+    {
+     "text": "請教",
+     "zhuyin": "ㄑㄧㄥˇㄐㄧㄠˋ",
+     "meaning": "consult [someone], ask for advice"
+    },
+    {
+     "text": "好玩",
+     "zhuyin": "ㄏㄠˇㄨㄢˊ",
+     "meaning": "fun"
+    },
+    {
+     "text": "沒看到",
+     "zhuyin": "ㄇㄟˊㄎㄢˋㄉㄠˋ",
+     "meaning": "did not see"
+    },
+    {
+     "text": "談好了",
+     "zhuyin": "ㄊㄢˊㄏㄠˇ˙ㄌㄜ",
+     "meaning": "finished discussing"
+    },
+    {
+     "text": "越來越",
+     "zhuyin": "ㄩㄝˋㄌㄞˊㄩㄝˋ",
+     "meaning": "more and more…"
+    },
+    {
+     "text": "歐洲",
+     "zhuyin": "ㄡㄓㄡ",
+     "meaning": "Europe"
+    },
+    {
+     "text": "德國",
+     "zhuyin": "ㄉㄜˊㄍㄨㄛˊ",
+     "meaning": "Germany"
+    },
+    {
+     "text": "德文",
+     "zhuyin": "ㄉㄜˊㄨㄣˊ",
+     "meaning": "the German language"
+    }
+   ]
+  },
+  {
+   "id": "B3L08",
+   "title": "第三冊 第八課 我做錯事了",
+   "words": [
+    {
+     "text": "錯",
+     "zhuyin": "ㄘㄨㄛˋ",
+     "meaning": "mistake, error"
+    },
+    {
+     "text": "心情",
+     "zhuyin": "ㄒㄧㄣㄑㄧㄥˊ",
+     "meaning": "mood, frame of mind"
+    },
+    {
+     "text": "被",
+     "zhuyin": "ㄅㄟˋ",
+     "meaning": "[passive verb tense marker]"
+    },
+    {
+     "text": "經理",
+     "zhuyin": "ㄐㄧㄥㄌㄧˇ",
+     "meaning": "manager"
+    },
+    {
+     "text": "罵",
+     "zhuyin": "ㄇㄚˋ",
+     "meaning": "scold, criticize, reprimand, admonish"
+    },
+    {
+     "text": "發生",
+     "zhuyin": "ㄈㄚㄕㄥ",
+     "meaning": "occur, happen"
+    },
+    {
+     "text": "唉",
+     "zhuyin": "ㄞ",
+     "meaning": "Ugh, alas"
+    },
+    {
+     "text": "清楚",
+     "zhuyin": "ㄑㄧㄥㄔㄨˇ",
+     "meaning": "clear"
+    },
+    {
+     "text": "合約",
+     "zhuyin": "ㄏㄜˊㄩㄝ",
+     "meaning": "contract, agreement"
+    },
+    {
+     "text": "價錢",
+     "zhuyin": "ㄐㄧㄚˋㄑㄧㄢˊ",
+     "meaning": "price"
+    },
+    {
+     "text": "問題",
+     "zhuyin": "ㄨㄣˋㄊㄧˊ",
+     "meaning": "problem"
+    },
+    {
+     "text": "嚴重",
+     "zhuyin": "ㄧㄢˊㄓㄨㄥˋ",
+     "meaning": "severe"
+    },
+    {
+     "text": "發現",
+     "zhuyin": "ㄈㄚㄒㄧㄢˋ",
+     "meaning": "discover"
+    },
+    {
+     "text": "零",
+     "zhuyin": "ㄌㄧㄥˊ",
+     "meaning": "the number zero"
+    },
+    {
+     "text": "生氣",
+     "zhuyin": "ㄕㄥㄑㄧˋ",
+     "meaning": "mad, angry"
+    },
+    {
+     "text": "頓",
+     "zhuyin": "ㄉㄨㄣˋ",
+     "meaning": "measure word for meals, or for a scolding"
+    },
+    {
+     "text": "感覺",
+     "zhuyin": "ㄍㄢˇㄐㄩㄝˊ",
+     "meaning": "feeling"
+    },
+    {
+     "text": "讓",
+     "zhuyin": "ㄖㄤˋ",
+     "meaning": "cause/make/let"
+    },
+    {
+     "text": "難過",
+     "zhuyin": "ㄋㄢˊㄍㄨㄛˋ",
+     "meaning": "sad"
+    },
+    {
+     "text": "小心",
+     "zhuyin": "ㄒㄧㄠˇㄒㄧㄣ",
+     "meaning": "careful"
+    },
+    {
+     "text": "別",
+     "zhuyin": "ㄅㄧㄝˊ",
+     "meaning": "do not V"
+    },
+    {
+     "text": "翻譯",
+     "zhuyin": "ㄈㄢㄧˋ",
+     "meaning": "translate"
+    },
+    {
+     "text": "份",
+     "zhuyin": "ㄈㄣˋ",
+     "meaning": "measure word for documents, reports, etc."
+    },
+    {
+     "text": "交",
+     "zhuyin": "ㄐㄧㄠ",
+     "meaning": "hand in, turn in"
+    },
+    {
+     "text": "存",
+     "zhuyin": "ㄘㄨㄣˊ",
+     "meaning": "save"
+    },
+    {
+     "text": "檔案",
+     "zhuyin": "ㄉㄤˇㄢˋ",
+     "meaning": "document"
+    },
+    {
+     "text": "檢查",
+     "zhuyin": "ㄐㄧㄢˇㄔㄚˊ",
+     "meaning": "examine, check, inspect"
+    },
+    {
+     "text": "要不然",
+     "zhuyin": "ㄧㄠˋㄅㄨˋㄖㄢˊ",
+     "meaning": "otherwise"
+    },
+    {
+     "text": "做錯了",
+     "zhuyin": "ㄗㄨㄛˋㄘㄨㄛˋ˙ㄌㄜ",
+     "meaning": "made a mistake, did something wrong, botched/bungled something"
+    },
+    {
+     "text": "看清楚",
+     "zhuyin": "ㄎㄢˋㄑㄧㄥㄔㄨˇ",
+     "meaning": "see clearly, discern"
+    },
+    {
+     "text": "有一次",
+     "zhuyin": "ㄧㄡˇㄧˊㄘˋ",
+     "meaning": "once, one time (when…)"
+    },
+    {
+     "text": "不見了",
+     "zhuyin": "ㄅㄨˊㄐㄧㄢˋ˙ㄌㄜ",
+     "meaning": "disappear, be missing, be gone"
+    },
+    {
+     "text": "打",
+     "zhuyin": "ㄉㄚˇ",
+     "meaning": "hit, strike, beat"
+    }
+   ]
+  },
+  {
+   "id": "B3L09",
+   "title": "第三冊 第九課 週末的活動",
+   "words": [
+    {
+     "text": "活動",
+     "zhuyin": "ㄏㄨㄛˊㄉㄨㄥˋ",
+     "meaning": "activity"
+    },
+    {
+     "text": "書房",
+     "zhuyin": "ㄕㄨㄈㄤˊ",
+     "meaning": "study"
+    },
+    {
+     "text": "下來",
+     "zhuyin": "ㄒㄧㄚˋㄌㄞˊ",
+     "meaning": "come down"
+    },
+    {
+     "text": "整理",
+     "zhuyin": "ㄓㄥˇㄌㄧˇ",
+     "meaning": "tidy up, arrange"
+    },
+    {
+     "text": "上來",
+     "zhuyin": "ㄕㄤˋㄌㄞˊ",
+     "meaning": "come up"
+    },
+    {
+     "text": "打掃",
+     "zhuyin": "ㄉㄚˇㄙㄠˇ",
+     "meaning": "clean up"
+    },
+    {
+     "text": "割草",
+     "zhuyin": "ㄍㄜㄘㄠˇ",
+     "meaning": "mow the lawn"
+    },
+    {
+     "text": "畫",
+     "zhuyin": "ㄏㄨㄚˋ",
+     "meaning": "painting"
+    },
+    {
+     "text": "拿",
+     "zhuyin": "ㄋㄚˊ",
+     "meaning": "take"
+    },
+    {
+     "text": "擦",
+     "zhuyin": "ㄘㄚ",
+     "meaning": "wipe"
+    },
+    {
+     "text": "院子",
+     "zhuyin": "ㄩㄢˋ˙ㄗ",
+     "meaning": "courtyard, yard"
+    },
+    {
+     "text": "烤肉",
+     "zhuyin": "ㄎㄠˇㄖㄡˋ",
+     "meaning": "grill meat"
+    },
+    {
+     "text": "把",
+     "zhuyin": "ㄅㄚˇ",
+     "meaning": "[definite object marker]"
+    },
+    {
+     "text": "出去",
+     "zhuyin": "ㄔㄨㄑㄩˋ",
+     "meaning": "go out"
+    },
+    {
+     "text": "無聊",
+     "zhuyin": "ㄨˊㄌㄧㄠˊ",
+     "meaning": "boring, tedious"
+    },
+    {
+     "text": "山",
+     "zhuyin": "ㄕㄢ",
+     "meaning": "mountain, hill"
+    },
+    {
+     "text": "爬",
+     "zhuyin": "ㄆㄚˊ",
+     "meaning": "climb"
+    },
+    {
+     "text": "上去",
+     "zhuyin": "ㄕㄤˋㄑㄩˋ",
+     "meaning": "go up"
+    },
+    {
+     "text": "大概",
+     "zhuyin": "ㄉㄚˋㄍㄞˋ",
+     "meaning": "perhaps, approximately, generally, roughly"
+    },
+    {
+     "text": "棒球",
+     "zhuyin": "ㄅㄤˋㄑㄧㄡˊ",
+     "meaning": "baseball"
+    },
+    {
+     "text": "比賽",
+     "zhuyin": "ㄅㄧˇㄙㄞˋ",
+     "meaning": "competition, contest, game"
+    },
+    {
+     "text": "下山",
+     "zhuyin": "ㄒㄧㄚˋㄕㄢ",
+     "meaning": "descend a mountain, hill"
+    },
+    {
+     "text": "安排",
+     "zhuyin": "ㄢㄆㄞˊ",
+     "meaning": "arrange"
+    },
+    {
+     "text": "拿下來",
+     "zhuyin": "ㄋㄚˊㄒㄧㄚˋㄌㄞˊ",
+     "meaning": "bring down [from above]"
+    },
+    {
+     "text": "拿出去",
+     "zhuyin": "ㄋㄚˊㄔㄨㄑㄩˋ",
+     "meaning": "take outside"
+    },
+    {
+     "text": "爬上去",
+     "zhuyin": "ㄆㄚˊㄕㄤˋㄑㄩˋ",
+     "meaning": "climb up"
+    },
+    {
+     "text": "走下來",
+     "zhuyin": "ㄗㄡˇㄒㄧㄚˋㄌㄞˊ",
+     "meaning": "go down"
+    },
+    {
+     "text": "紐約",
+     "zhuyin": "ㄋㄧㄡˇㄩㄝ",
+     "meaning": "New York"
+    },
+    {
+     "text": "垃圾",
+     "zhuyin": "ㄌㄜˋㄙㄜˋ",
+     "meaning": "trash, garbage"
+    },
+    {
+     "text": "桌子",
+     "zhuyin": "ㄓㄨㄛ˙ㄗ",
+     "meaning": "table"
+    },
+    {
+     "text": "椅子",
+     "zhuyin": "ㄧˇ˙ㄗ",
+     "meaning": "chair"
+    }
+   ]
+  },
+  {
+   "id": "B3L10",
+   "title": "第三冊 第十課 我的華語進步了",
+   "words": [
+    {
+     "text": "進步",
+     "zhuyin": "ㄐㄧㄣˋㄅㄨˋ",
+     "meaning": "to make progress, to improve"
+    },
+    {
+     "text": "結束",
+     "zhuyin": "ㄐㄧㄝˊㄕㄨˋ",
+     "meaning": "conclude, come to an end"
+    },
+    {
+     "text": "最後",
+     "zhuyin": "ㄗㄨㄟˋㄏㄡˋ",
+     "meaning": "final"
+    },
+    {
+     "text": "考試",
+     "zhuyin": "ㄎㄠˇㄕˋ",
+     "meaning": "take a test, give a test/test"
+    },
+    {
+     "text": "考卷",
+     "zhuyin": "ㄎㄠˇㄐㄩㄢˋ",
+     "meaning": "test paper, test booklet"
+    },
+    {
+     "text": "還",
+     "zhuyin": "ㄏㄨㄢˊ",
+     "meaning": "return, give back"
+    },
+    {
+     "text": "仔細",
+     "zhuyin": "ㄗˇㄒㄧˋ",
+     "meaning": "careful, meticulous"
+    },
+    {
+     "text": "緊張",
+     "zhuyin": "ㄐㄧㄣˇㄓㄤ",
+     "meaning": "tense, nervous"
+    },
+    {
+     "text": "用功",
+     "zhuyin": "ㄩㄥˋㄍㄨㄥ",
+     "meaning": "studious, hard-working"
+    },
+    {
+     "text": "聽力",
+     "zhuyin": "ㄊㄧㄥㄌㄧˋ",
+     "meaning": "listening comprehension"
+    },
+    {
+     "text": "能力",
+     "zhuyin": "ㄋㄥˊㄌㄧˋ",
+     "meaning": "ability, capability"
+    },
+    {
+     "text": "漢字",
+     "zhuyin": "ㄏㄢˋㄗˋ",
+     "meaning": "traditional characters"
+    },
+    {
+     "text": "流利",
+     "zhuyin": "ㄌㄧㄡˊㄌㄧˋ",
+     "meaning": "fluent"
+    },
+    {
+     "text": "更",
+     "zhuyin": "ㄍㄥˋ",
+     "meaning": "[even] more [Adj], [Adj]er"
+    },
+    {
+     "text": "句子",
+     "zhuyin": "ㄐㄩˋ˙ㄗ",
+     "meaning": "sentence"
+    },
+    {
+     "text": "作業",
+     "zhuyin": "ㄗㄨㄛˋㄧㄝˋ",
+     "meaning": "homework"
+    },
+    {
+     "text": "聲調",
+     "zhuyin": "ㄕㄥㄉㄧㄠˋ",
+     "meaning": "tone"
+    },
+    {
+     "text": "正確",
+     "zhuyin": "ㄓㄥˋㄑㄩㄝˋ",
+     "meaning": "accurate"
+    },
+    {
+     "text": "成績",
+     "zhuyin": "ㄔㄥˊㄐㄧ",
+     "meaning": "grades, report card"
+    },
+    {
+     "text": "學習",
+     "zhuyin": "ㄒㄩㄝˊㄒㄧˊ",
+     "meaning": "learn"
+    },
+    {
+     "text": "不但",
+     "zhuyin": "ㄅㄨˊㄉㄢˋ",
+     "meaning": "not only..."
+    },
+    {
+     "text": "而且",
+     "zhuyin": "ㄦˊㄑㄧㄝˇ",
+     "meaning": "but also..."
+    },
+    {
+     "text": "努力",
+     "zhuyin": "ㄋㄨˇㄌㄧˋ",
+     "meaning": "work hard at [doing something]"
+    },
+    {
+     "text": "同意",
+     "zhuyin": "ㄊㄨㄥˊㄧˋ",
+     "meaning": "agree"
+    },
+    {
+     "text": "想法",
+     "zhuyin": "ㄒㄧㄤˇㄈㄚˇ",
+     "meaning": "way of thinking, thoughts"
+    },
+    {
+     "text": "主管",
+     "zhuyin": "ㄓㄨˇㄍㄨㄢˇ",
+     "meaning": "supervisor"
+    },
+    {
+     "text": "適合",
+     "zhuyin": "ㄕˋㄏㄜˊ",
+     "meaning": "be appropriate"
+    },
+    {
+     "text": "小吃",
+     "zhuyin": "ㄒㄧㄠˇㄔ",
+     "meaning": "snacks"
+    },
+    {
+     "text": "友善",
+     "zhuyin": "ㄧㄡˇㄕㄢˋ",
+     "meaning": "kind, friendly, courteous"
+    },
+    {
+     "text": "沒錯",
+     "zhuyin": "ㄇㄟˊㄘㄨㄛˋ",
+     "meaning": "That’s true, you have that right"
+    },
+    {
+     "text": "外國人",
+     "zhuyin": "ㄨㄞˋㄍㄨㄛˊㄖㄣˊ",
+     "meaning": "foreigner"
+    },
+    {
+     "text": "放",
+     "zhuyin": "ㄈㄤˋ",
+     "meaning": "place [somewhere], let go of"
+    }
+   ]
+  }
+ ]
+}

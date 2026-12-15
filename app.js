@@ -102,7 +102,8 @@
 
     // 比對答案用：去掉空白、一聲符號 ˉ，並忽略輕聲 ˙ 的位置(放在字前或字後都算對)
     function normalizeAnswer(str) {
-      const s = cleanFormat(str).replace(/ˉ/g, '');
+      // 舊題目裡有些「ㄧ」誤打成國字「一」，學生用注音鍵盤打不出來，比對時視為同一個
+      const s = cleanFormat(str).replace(/ˉ/g, '').replace(/一/g, 'ㄧ');
       const lightCount = (s.match(/˙/g) || []).length;
       return s.replace(/˙/g, '') + '|' + lightCount;
     }
@@ -223,14 +224,14 @@
       '0':'ㄢ','p':'ㄣ',';':'ㄤ','/':'ㄥ','-':'ㄦ','6':'ˊ','3':'ˇ','4':'ˋ','7':'˙'
     };
     function handlePhysicalKey(e) {
-      if (isAdmin || currentPracticeMode !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (isAdmin || (currentPracticeMode !== 1 && currentPracticeMode !== 4) || e.ctrlKey || e.metaKey || e.altKey) return;
       const tag = (e.target && e.target.tagName) || '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (document.querySelector('.modal-overlay.active')) return;
       const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
       if (PHYSICAL_KEY_MAP[k]) { e.preventDefault(); virtualKeyPress(PHYSICAL_KEY_MAP[k]); }
       else if (k === 'Backspace') { e.preventDefault(); virtualKeyBackspace(); }
-      else if (k === 'Enter') { e.preventDefault(); checkAnswer(); }
+      else if (k === 'Enter') { e.preventDefault(); submitAnswer(); }
       else if (k === 'ArrowLeft') { e.preventDefault(); virtualCursorPos = Math.max(0, virtualCursorPos - 1); renderCustomInput(); }
       else if (k === 'ArrowRight') { e.preventDefault(); virtualCursorPos = Math.min(virtualInputText.length, virtualCursorPos + 1); renderCustomInput(); }
     }
@@ -244,13 +245,117 @@
       }
     }
 
+    /* ================= 📚 課本自學模式 =================
+       老師沒有發佈題目的日子，自動改用網站裡 course.json 的課本字庫，一次一課：
+       Part 1 全部答對 → 解鎖下一課。學生的課本進度存在 studentCompletions/{學生}/course。
+       作答進度、錄音以「課」為單位保存(course-<課號>)，隔天回來同一課的進度還在。 */
+    let courseData = null;          // course.json 內容；null = 沒有字庫
+    let courseLoadTried = false;
+    let courseMode = false;         // 目前畫面是不是課本模式
+    let courseState = { current: 0, unlocked: 0 };
+    let courseStateFor = null;
+
+    async function ensureCourseLoaded() {
+      if (courseLoadTried) return courseData;
+      courseLoadTried = true;
+      try {
+        const res = await fetch('course.json?v=20261215c', { cache: 'no-cache' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.lessons) && data.lessons.length) courseData = data;
+        }
+      } catch (e) { console.error('讀取課本字庫失敗:', e); }
+      return courseData;
+    }
+
+    async function loadCourseState(student) {
+      if (courseStateFor === student) return courseState;
+      const start = Math.max(0, Math.min((courseData && courseData.startLesson) || 0, courseData.lessons.length - 1));
+      let st = null;
+      try {
+        const res = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${encodeURIComponent(student)}/course.json`);
+        if (res.ok) st = await res.json();
+      } catch (e) { console.error('讀取課本進度失敗:', e); }
+      const max = courseData.lessons.length - 1;
+      courseState = {
+        current: Math.min(max, st && Number.isInteger(st.current) ? st.current : start),
+        unlocked: Math.min(max, st && Number.isInteger(st.unlocked) ? st.unlocked : start)
+      };
+      courseStateFor = student;
+      return courseState;
+    }
+
+    async function saveCourseState() {
+      try {
+        const resp = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${encodeURIComponent(currentStudent)}/course.json`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(courseState)
+        });
+        if (!resp.ok) console.error('課本進度寫入失敗:', resp.status, await resp.text().catch(() => ''));
+      } catch (e) { console.error('課本進度寫入發生例外:', e); }
+    }
+
+    function currentLesson() { return courseMode && courseData ? courseData.lessons[courseState.current] : null; }
+
+    // 進度、錄音存放的範圍：每日任務用日期，課本模式用課號
+    function progressScope() {
+      const lesson = currentLesson();
+      return lesson ? `course-${lesson.id}` : formatDateStr(selectedDateObj);
+    }
+
+    function lessonToTasks(lesson) {
+      const tasks = {};
+      lesson.words.forEach((w, i) => {
+        tasks[`${lesson.id}-${String(i + 1).padStart(2, '0')}`] = { text: w.text, zhuyin: cleanFormat(w.zhuyin || ''), meaning: w.meaning || '' };
+      });
+      return tasks;
+    }
+
+    function renderCourseBanner() {
+      const banner = document.getElementById('courseBanner');
+      if (!banner) return;
+      const lesson = currentLesson();
+      if (!lesson) { banner.style.display = 'none'; return; }
+      banner.style.display = 'block';
+      const correct = taskKeysArr.filter(id => taskStatusMap[id] === 'correct').length;
+      const options = courseData.lessons.slice(0, courseState.unlocked + 1)
+        .map((l, i) => `<option value="${i}" ${i === courseState.current ? 'selected' : ''}>${escapeHtml(l.title)}</option>`).join('');
+      const canGoNext = courseState.current < courseState.unlocked;
+      const isLast = courseState.current === courseData.lessons.length - 1;
+      banner.innerHTML = `
+        <div style="font-weight:bold; color:#6d28d9; margin-bottom:6px;">📚 Self-study: ${escapeHtml(courseData.title || 'Textbook')}</div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <select id="courseLessonSelect" onchange="setCourseLesson(parseInt(this.value,10))" style="padding:4px 8px; border-radius:6px; font-weight:bold; max-width:100%;">${options}</select>
+          <span style="font-size:13px; color:#475569;">✍️ ${correct} / ${taskKeysArr.length} correct</span>
+          ${canGoNext ? `<button class="btn-primary" style="padding:4px 10px; font-size:13px;" onclick="setCourseLesson(${courseState.current + 1})">Next lesson ➡️</button>` : ''}
+        </div>
+        <div style="font-size:12px; color:#64748b; margin-top:4px;">${correct === taskKeysArr.length ? (isLast ? '🏆 You finished the whole book!' : '✅ Lesson done! Tap “Next lesson” when you are ready.') : 'Get every word right in Part 1 to unlock the next lesson.'}</div>`;
+    }
+
+    async function setCourseLesson(idx) {
+      if (!courseData || idx < 0 || idx > courseState.unlocked) return;
+      courseState.current = idx;
+      await saveCourseState();
+      loadStudentTasks();
+    }
+
+    async function completeCourseLesson() {
+      const lesson = currentLesson();
+      if (!lesson) return false;
+      const hasNext = courseState.current < courseData.lessons.length - 1;
+      if (hasNext && courseState.unlocked <= courseState.current) {
+        courseState.unlocked = courseState.current + 1;
+        await saveCourseState();
+      }
+      renderCourseBanner();
+      return hasNext;
+    }
+
     function getLocalStorageKey() {
-      const date = formatDateStr(selectedDateObj);
-      return `zuyin_practice_${currentStudent}_${date}`;
+      return `zuyin_practice_${currentStudent}_${progressScope()}`;
     }
 
     function saveLocalProgress() {
-      if (!currentTaskId) return;
+      if (!currentTaskId || currentPracticeMode === 4) return;
       const key = getLocalStorageKey();
       // 注意：錄音檔(base64)不放進 localStorage —— 瀏覽器本機儲存空間有限(通常 5~10MB)，
       // 錄音檔案案很容易就把配額塞爆，一旦寫入失敗會連 taskStatusMap 這些小資料也一起存不進去。
@@ -274,7 +379,7 @@
        (localStorage 只存在單一瀏覽器裡) */
     let progressSyncTimer = null;
     function scheduleProgressSync() {
-      const student = currentStudent, date = formatDateStr(selectedDateObj);
+      const student = currentStudent, date = progressScope();
       const payload = { taskStatusMap: { ...taskStatusMap }, matchMatchedIds: Array.from(matchMatchedIds) };
       clearTimeout(progressSyncTimer);
       progressSyncTimer = setTimeout(async () => {
@@ -498,6 +603,7 @@
 
     function changeCurrentStudent() {
       currentStudent = document.getElementById('studentSelect').value;
+      courseStateFor = null;
       try { localStorage.setItem('lastStudent', currentStudent); } catch(e){}
       document.getElementById('targetPrompt').textContent = `👦 ${currentStudent}, enter Zhuyin for:`;
       loadStudentTasks();
@@ -552,11 +658,28 @@
       document.getElementById('btnMode1').classList.toggle('active', mode === 1);
       document.getElementById('btnMode2').classList.toggle('active', mode === 2);
       document.getElementById('btnMode3').classList.toggle('active', mode === 3);
+      document.getElementById('btnMode4').classList.toggle('active', mode === 4);
 
       document.getElementById('practiceMode0').style.display = mode === 0 ? 'block' : 'none';
       document.getElementById('practiceMode1').style.display = mode === 1 ? 'block' : 'none';
       document.getElementById('practiceMode2').style.display = mode === 2 ? 'block' : 'none';
       document.getElementById('practiceMode3').style.display = mode === 3 ? 'block' : 'none';
+      document.getElementById('practiceMode4').style.display = mode === 4 ? 'block' : 'none';
+
+      // 輸入框和注音鍵盤只有一組：Part 1 和複習共用，切換時搬過去
+      const answerArea = document.getElementById('sharedAnswerArea');
+      const keyboard = document.getElementById('virtualKeyboard');
+      if (mode === 4) {
+        const slot = document.getElementById('reviewAnswerSlot');
+        if (answerArea.parentNode !== slot) { slot.appendChild(answerArea); slot.appendChild(keyboard); }
+        virtualInputText = ""; virtualCursorPos = 0; renderCustomInput();
+        startReviewSession();
+      } else if (mode === 1) {
+        const p1 = document.getElementById('practiceMode1');
+        const msg = document.getElementById('resultMessage');
+        answerArea.style.display = ''; keyboard.style.display = '';
+        if (answerArea.parentNode !== p1) { p1.insertBefore(answerArea, msg); p1.insertBefore(keyboard, msg); virtualInputText = ""; virtualCursorPos = 0; renderCustomInput(); }
+      }
 
       if (mode === 0) updateFlashcardUI();
       if (mode === 2) initMatchGame();
@@ -803,7 +926,7 @@
     }
 
     async function uploadAudioToFirebase(taskId, base64Audio) {
-      const selectedDate = formatDateStr(selectedDateObj);
+      const selectedDate = progressScope();
       recordedAudioMap[taskId] = base64Audio;
       saveLocalProgress();
 
@@ -826,7 +949,7 @@
     }
 
     async function loadAudioFromFirebase() {
-      const selectedDate = formatDateStr(selectedDateObj);
+      const selectedDate = progressScope();
       loadLocalProgress();
 
       try {
@@ -860,19 +983,23 @@
     }
 
     async function saveCompletionToFirebase(partKey, isDone) {
-      const selectedDate = formatDateStr(selectedDateObj);
-      try {
-        const resp = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${currentStudent}/${selectedDate}/${partKey}.json`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(isDone)
-        });
-        if (!resp.ok) {
-          const errBody = await resp.text().catch(() => '');
-          console.error('saveCompletionToFirebase 寫入失敗:', resp.status, errBody);
-        }
-      } catch(e){ console.error('saveCompletionToFirebase 發生例外:', e); }
+      const scopes = [formatDateStr(selectedDateObj)];       // 日期：給日曆顯示 ✅ Done
+      if (currentLesson()) scopes.push(progressScope());     // 課號：隔天回來同一課也知道做完了
+      for (const scope of scopes) {
+        try {
+          const resp = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${encodeURIComponent(currentStudent)}/${scope}/${partKey}.json`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(isDone)
+          });
+          if (!resp.ok) {
+            const errBody = await resp.text().catch(() => '');
+            console.error('saveCompletionToFirebase 寫入失敗:', resp.status, errBody);
+          }
+        } catch(e){ console.error('saveCompletionToFirebase 發生例外:', e); }
+      }
     }
 
     async function recordFirebaseStat(date, taskId, partKey, field) {
+      if (courseMode) return; // 課本模式的題目不在 dailyTasks 裡，不寫統計(避免在後台產生空白題目)
       try {
         // 用 Firebase 伺服器端的 increment，不會因為兩次點太快而少算
         const resp = await fetchWithAuthRetry(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}/studentStats/${encodeURIComponent(currentStudent)}/${partKey}_${field}.json`, {
@@ -901,8 +1028,17 @@
       const myLoadCallId = ++loadStudentTasksCallId;
       try {
         const res = await fetch(`${FIREBASE_ROOT}/dailyTasks/${selectedDate}.json`);
-        const data = await res.json() || {};
+        let data = await res.json() || {};
         if (myLoadCallId !== loadStudentTasksCallId) return; // 有更新的讀取請求已經開始，這次讀取的結果已經過期，放棄套用
+
+        // 老師這天沒有出題 → 改用課本字庫(如果網站上有 course.json)
+        courseMode = false;
+        if (Object.keys(data).length === 0 && await ensureCourseLoaded()) {
+          await loadCourseState(currentStudent);
+          if (myLoadCallId !== loadStudentTasksCallId) return;
+          courseMode = true;
+          data = lessonToTasks(courseData.lessons[courseState.current]);
+        }
         // 舊題目的「注音」欄如果其實是拼音(之前自動帶入的 bug)，學生端先臨時換成正確注音，避免怎麼答都錯
         Object.values(data).forEach(t => {
           if (t && t.text && looksLikePinyin(t.zhuyin)) {
@@ -915,7 +1051,7 @@
         taskStatusMap = {}; taskWrongCountMap = {}; matchMatchedIds.clear(); recordedAudioMap = {};
 
         try {
-          const compRes = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${currentStudent}/${selectedDate}.json`);
+          const compRes = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${encodeURIComponent(currentStudent)}/${progressScope()}.json`);
           const compData = await compRes.json() || {};
           remoteProgress = compData.progress || null;
           isPart1Completed = !!compData.p1;
@@ -924,6 +1060,7 @@
         } catch(e){ isPart1Completed = false; isPart2Completed = false; isPart3Completed = false; }
 
         await loadAudioFromFirebase();
+        loadSrsData(); // 不用等：複習資料在背景載入
         const savedProgress = loadLocalProgress();
         mergeRemoteProgress(remoteProgress);
 
@@ -949,6 +1086,7 @@
           updateFlashcardUI();
           if (currentPracticeMode === 2) initMatchGame();
           if (currentPracticeMode === 3) updatePart3UI();
+          renderCourseBanner();
           return;
         }
 
@@ -972,6 +1110,7 @@
 
         flashcardIndex = 0; 
         switchPracticeMode(currentPracticeMode);
+        renderCourseBanner();
 
       } catch(e){
         console.error('loadStudentTasks failed:', e);
@@ -1042,6 +1181,7 @@
       if (isCorrect) {
         playSfx('correct'); msgEl.className = "message success"; msgEl.innerHTML = "🎉 Excellent! Correct!";
         taskStatusMap[currentTaskId] = 'correct'; recordFirebaseStat(selectedDate, currentTaskId, 'part1', 'correct');
+        srsRecordAttempt(currentTasks[currentTaskId], true);
         saveLocalProgress();
 
         if (currentTasks[currentTaskId].meaning) {
@@ -1051,6 +1191,7 @@
         }
 
         renderTaskChip('taskSelectorPart1', currentTaskId, taskKeysArr.indexOf(currentTaskId), currentTasks[currentTaskId]);
+        renderCourseBanner();
 
         if (taskKeysArr.every(id => taskStatusMap[id] === 'correct')) {
           isPart1Completed = true;
@@ -1059,6 +1200,12 @@
           renderWeekCalendar();
           document.getElementById('modalTitle').textContent = `🎉 Awesome, ${currentStudent}!`;
           document.getElementById('completionSummary').textContent = `You completed all Zhuyin tasks!`;
+          if (courseMode) {
+            const hasNext = await completeCourseLesson();
+            document.getElementById('completionSummary').textContent = hasNext
+              ? `Lesson complete! The next lesson is unlocked 🔓`
+              : `You finished the whole book! 🏆`;
+          }
           speakTTS(`Awesome ${currentStudent}! You got all the answers right!`);
           setTimeout(() => document.getElementById('completionModal').classList.add('active'), 600);
         } else {
@@ -1067,6 +1214,7 @@
       } else {
         playSfx('wrong'); msgEl.className = "message error"; taskStatusMap[currentTaskId] = 'wrong';
         recordFirebaseStat(selectedDate, currentTaskId, 'part1', 'wrong');
+        srsRecordAttempt(currentTasks[currentTaskId], false);
         taskWrongCountMap[currentTaskId] = (taskWrongCountMap[currentTaskId] || 0) + 1;
         msgEl.innerHTML = taskWrongCountMap[currentTaskId] === 1 ? `❌ Not quite, try again!` : `❌ Incorrect!<br><button class="btn-show-answer" onclick="revealAnswer()">💡 Show Answer</button>`;
         renderTaskChip('taskSelectorPart1', currentTaskId, taskKeysArr.indexOf(currentTaskId), currentTasks[currentTaskId]);
@@ -1307,6 +1455,199 @@
       const zyInput = document.getElementById('newTaskZhuyin');
       if (zyInput.dataset.manual === '1') return; // 老師自己打過注音就不覆蓋
       zyInput.value = text ? cleanFormat(textToZhuyin(text)) : '';
+    }
+
+    /* ================= 🔁 間隔複習 (Spaced Repetition) =================
+       資料存在 studentCompletions/{學生}/srs/{詞語}：
+         { text, zhuyin, meaning, box, due, lastReviewed, correct, wrong }
+       同一個詞語不管出現在哪一天，都算同一個字(用詞語文字當 key)。
+       每個字有一個「盒子」0~5，盒子越高代表越熟，下次複習隔越久：
+         答錯 → 回到盒子 0，明天再複習
+         答對(當天第一次作答就對) → 往上一格，間隔 1→3→7→14→30→60 天
+       一個字一天只有「當天第一次作答」會影響排程，避免重試把它算成熟了。 */
+    const SRS_INTERVALS = [1, 3, 7, 14, 30, 60];
+    const SRS_MAX_PER_DAY = 20;
+    let srsData = {};
+    let srsLoadedFor = null;
+    let srsLoadCallId = 0;
+    let reviewQueue = [];
+    let reviewIndex = 0;
+    let reviewWrongCount = 0;
+    let reviewDoneToday = 0;
+    let reviewBusy = false; // 答對後等待跳下一題的那 1 秒內，不接受作答(不然會算到下一個字頭上)
+
+    function todayStr() { return formatDateStr(new Date()); }
+    function addDays(dateStr, n) { const d = parseDateStr(dateStr); d.setDate(d.getDate() + n); return formatDateStr(d); }
+    function srsKey(text) { return cleanFormat(text).replace(/[.#$\[\]\/]/g, '_'); }
+    function srsUrl(student, key) {
+      return `${FIREBASE_ROOT}/studentCompletions/${encodeURIComponent(student)}/srs${key ? '/' + encodeURIComponent(key) : ''}.json`;
+    }
+
+    async function loadSrsData() {
+      const student = currentStudent;
+      const myCallId = ++srsLoadCallId;
+      try {
+        const res = await fetchWithAuthRetry(srsUrl(student));
+        const data = res.ok ? (await res.json()) || {} : {};
+        if (myCallId !== srsLoadCallId) return;
+        srsData = data; srsLoadedFor = student;
+      } catch (e) {
+        console.error('讀取複習資料失敗:', e);
+        if (myCallId !== srsLoadCallId) return;
+        srsData = {}; srsLoadedFor = null;
+      }
+      updateReviewBadge();
+      if (currentPracticeMode === 4) startReviewSession();
+    }
+
+    function getDueWords() {
+      const today = todayStr();
+      return Object.entries(srsData)
+        .filter(([, w]) => w && w.text && w.zhuyin && w.due <= today && w.lastReviewed !== today)
+        .sort((a, b) => a[1].due.localeCompare(b[1].due) || (a[1].box || 0) - (b[1].box || 0))
+        .slice(0, SRS_MAX_PER_DAY)
+        .map(([key, w]) => ({ key, ...w }));
+    }
+
+    function updateReviewBadge() {
+      const badge = document.getElementById('badgeReview');
+      if (!badge) return;
+      const n = getDueWords().length;
+      badge.textContent = n;
+      badge.style.display = n > 0 ? 'inline-block' : 'none';
+    }
+
+    // 練習(Part 1 或複習)時每次作答都會呼叫；只有當天第一次作答會改排程
+    async function srsRecordAttempt(task, isCorrect) {
+      if (!task || !task.text || srsLoadedFor !== currentStudent) return;
+      const key = srsKey(task.text);
+      const today = todayStr();
+      const prev = srsData[key];
+      if (prev && prev.lastReviewed === today) {
+        // 今天已經排過了：只累計次數
+        prev[isCorrect ? 'correct' : 'wrong'] = (prev[isCorrect ? 'correct' : 'wrong'] || 0) + 1;
+      } else {
+        const oldBox = prev ? (prev.box || 0) : -1;
+        const box = isCorrect ? Math.min(oldBox + 1, SRS_INTERVALS.length - 1) : 0;
+        srsData[key] = {
+          text: task.text,
+          zhuyin: task.zhuyin || (prev && prev.zhuyin) || '',
+          meaning: task.meaning || (prev && prev.meaning) || '',
+          box,
+          due: addDays(today, SRS_INTERVALS[box]),
+          lastReviewed: today,
+          correct: ((prev && prev.correct) || 0) + (isCorrect ? 1 : 0),
+          wrong: ((prev && prev.wrong) || 0) + (isCorrect ? 0 : 1)
+        };
+      }
+      updateReviewBadge();
+      try {
+        const resp = await fetchWithAuthRetry(srsUrl(currentStudent, key), {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(srsData[key])
+        });
+        if (!resp.ok) console.error('複習排程寫入失敗:', resp.status, await resp.text().catch(() => ''));
+      } catch (e) { console.error('複習排程寫入發生例外:', e); }
+    }
+
+    function startReviewSession() {
+      reviewQueue = getDueWords();
+      reviewIndex = 0;
+      reviewDoneToday = 0;
+      showReviewWord();
+    }
+
+    function nextDueInfo() {
+      const upcoming = Object.values(srsData).filter(w => w && w.due).map(w => w.due).sort();
+      const today = todayStr();
+      const next = upcoming.find(d => d > today);
+      return next ? `下次複習：${next.slice(5).replace('-', '/')}` : '';
+    }
+
+    function showReviewWord() {
+      const info = document.getElementById('reviewInfo');
+      const wordEl = document.getElementById('reviewWord');
+      const meaningEl = document.getElementById('reviewMeaning');
+      const msgEl = document.getElementById('reviewMessage');
+      meaningEl.classList.remove('active');
+      msgEl.textContent = ''; msgEl.className = 'message';
+      reviewWrongCount = 0;
+      reviewBusy = false;
+      virtualInputText = ""; virtualCursorPos = 0; renderCustomInput();
+      const answerArea = document.getElementById('sharedAnswerArea');
+      const keyboard = document.getElementById('virtualKeyboard');
+      const hasWord = srsLoadedFor === currentStudent && reviewIndex < reviewQueue.length;
+      document.getElementById('reviewPrompt').style.display = hasWord ? '' : 'none';
+      document.getElementById('reviewTtsBtn').style.display = hasWord ? '' : 'none';
+
+      if (srsLoadedFor !== currentStudent) {
+        info.textContent = '載入中...'; wordEl.textContent = '—';
+        answerArea.style.display = 'none'; keyboard.style.display = 'none';
+        return;
+      }
+      if (reviewIndex >= reviewQueue.length) {
+        const total = Object.keys(srsData).length;
+        wordEl.textContent = reviewDoneToday > 0 ? '🎉 今天的複習完成！' : '🎉 今天沒有要複習的字';
+        info.textContent = total === 0
+          ? '在 Part 1 練習過的字，之後會自動出現在這裡複習。'
+          : `已經在複習名單裡的字：${total} 個。${nextDueInfo()}`;
+        answerArea.style.display = 'none'; keyboard.style.display = 'none';
+        if (reviewDoneToday > 0) {
+          document.getElementById('modalTitle').textContent = `🎉 Review done, ${currentStudent}!`;
+          document.getElementById('completionSummary').textContent = `You reviewed ${reviewDoneToday} word${reviewDoneToday > 1 ? 's' : ''} today!`;
+          setTimeout(() => document.getElementById('completionModal').classList.add('active'), 400);
+          reviewDoneToday = 0;
+        }
+        updateReviewBadge();
+        return;
+      }
+      answerArea.style.display = ''; keyboard.style.display = '';
+      const w = reviewQueue[reviewIndex];
+      wordEl.textContent = w.text;
+      info.textContent = `第 ${reviewIndex + 1} / ${reviewQueue.length} 個`;
+    }
+
+    function playReviewTTS() {
+      const w = reviewQueue[reviewIndex];
+      if (w) speakTTS(w.text);
+    }
+
+    function checkReviewAnswer() {
+      const w = reviewQueue[reviewIndex];
+      const msgEl = document.getElementById('reviewMessage');
+      if (!w || reviewBusy) return;
+      if (!virtualInputText) { msgEl.textContent = "⚠️ Please enter Zhuyin first!"; return; }
+      const isCorrect = normalizeAnswer(virtualInputText) === normalizeAnswer(w.zhuyin);
+      srsRecordAttempt(w, isCorrect);
+      if (isCorrect) {
+        playSfx('correct');
+        msgEl.className = 'message success'; msgEl.textContent = '🎉 Correct!';
+        if (w.meaning) {
+          const meaningEl = document.getElementById('reviewMeaning');
+          meaningEl.innerHTML = `📖 <b>Meaning:</b> ${escapeHtml(w.meaning)}`;
+          meaningEl.classList.add('active');
+        }
+        reviewDoneToday++;
+        reviewBusy = true;
+        reviewIndex++;
+        setTimeout(() => { if (currentPracticeMode === 4) showReviewWord(); }, 1100);
+      } else {
+        playSfx('wrong');
+        reviewWrongCount++;
+        msgEl.className = 'message error';
+        msgEl.innerHTML = reviewWrongCount === 1
+          ? '❌ Not quite, try again!'
+          : `❌ Incorrect!<br><button class="btn-show-answer" onclick="revealReviewAnswer()">💡 Show Answer</button>`;
+      }
+    }
+
+    function revealReviewAnswer() {
+      const w = reviewQueue[reviewIndex];
+      if (w) document.getElementById('reviewMessage').innerHTML = `💡 Answer: <b>${escapeHtml(w.zhuyin)}</b>（打一次正確的就能繼續）`;
+    }
+
+    function submitAnswer() {
+      if (currentPracticeMode === 4) checkReviewAnswer();
+      else checkAnswer();
     }
 
     window.onload = init;
