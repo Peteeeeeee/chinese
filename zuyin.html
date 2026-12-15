@@ -193,9 +193,8 @@
           <div id="recStatus" style="font-size:13px; color:#64748b;">Press red button to start</div>
 
           <div id="audioPlaybackBox" style="display:none; margin-top:10px; width:100%; text-align:center;">
-            <button class="btn-play-audio" onclick="playMyRecording()" style="margin:0 auto;">
-              ▶️ Play My Recording
-            </button>
+            <div style="font-size:12px; color:#64748b; margin-bottom:4px;">▶️ My Recording</div>
+            <audio id="myRecordingPlayer" controls style="width:100%; max-width:320px;"></audio>
           </div>
         </div>
       </div>
@@ -221,6 +220,7 @@
               <input type="text" id="newTaskInput" placeholder="中文/英文（例如：蘋果 / Apple）" oninput="autoFillZhuyin()" style="flex:1;">
               <input type="text" id="newTaskZhuyin" placeholder="注音（例如：ㄆㄧㄥˊㄍㄨㄛˇ）" style="flex:1;">
             </div>
+            <div style="font-size:12px; color:#64748b;">💡 注音會依詞語自動產生（大陸讀音，輕聲常標不到），送出前請確認；自己改過注音就不會再被覆蓋。</div>
             <div style="display:flex; gap:8px;">
               <input type="text" id="newTaskMeaning" placeholder="詞語意思/英文解釋（例如：甜甜的水果）" style="flex:2;">
               <button class="btn-primary" onclick="addTask()">新增任務</button>
@@ -229,7 +229,7 @@
         </div>
 
         <div id="tabBatch" class="tab-content">
-          <textarea id="batchInput" style="width:100%; height:80px; box-sizing:border-box; margin-bottom:8px;" placeholder="蘋果  ㄆㄧㄥˊㄍㄨㄛˇ  甜甜的水果"></textarea>
+          <textarea id="batchInput" style="width:100%; height:80px; box-sizing:border-box; margin-bottom:8px;" placeholder="一行一題：詞語、注音、意思（用 Tab、兩個空格或逗號分隔；注音可省略，會自動產生）&#10;蘋果  ㄆㄧㄥˊㄍㄨㄛˇ  甜甜的水果&#10;學校, ㄒㄩㄝˊㄒㄧㄠˋ, school"></textarea>
           <button class="btn-primary" onclick="addBatchTasks()" style="width:100%; background:#059669;">🚀 批次匯入</button>
         </div>
       </div>

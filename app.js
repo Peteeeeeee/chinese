@@ -99,6 +99,62 @@
     let teacherReviewsMap = {};
 
     function cleanFormat(str) { return str ? str.replace(/\s+/g, '').normalize('NFC') : ''; }
+
+    // 比對答案用：去掉空白、一聲符號 ˉ，並忽略輕聲 ˙ 的位置(放在字前或字後都算對)
+    function normalizeAnswer(str) {
+      const s = cleanFormat(str).replace(/ˉ/g, '');
+      const lightCount = (s.match(/˙/g) || []).length;
+      return s.replace(/˙/g, '') + '|' + lightCount;
+    }
+
+    // 把 "2026-12-15" 當成「本地時間」的日期解析。
+    // 直接 new Date("2026-12-15") 會被當成 UTC 午夜，在美國等 UTC 負時區會變成前一天。
+    function parseDateStr(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    }
+
+    /* 拼音 → 注音 轉換(pinyin-pro 本身只會輸出拼音，沒有注音模式) */
+    const PY_INITIALS = {b:'ㄅ',p:'ㄆ',m:'ㄇ',f:'ㄈ',d:'ㄉ',t:'ㄊ',n:'ㄋ',l:'ㄌ',g:'ㄍ',k:'ㄎ',h:'ㄏ',j:'ㄐ',q:'ㄑ',x:'ㄒ',zh:'ㄓ',ch:'ㄔ',sh:'ㄕ',r:'ㄖ',z:'ㄗ',c:'ㄘ',s:'ㄙ'};
+    const PY_FINALS = {a:'ㄚ',o:'ㄛ',e:'ㄜ','ê':'ㄝ',ai:'ㄞ',ei:'ㄟ',ao:'ㄠ',ou:'ㄡ',an:'ㄢ',en:'ㄣ',ang:'ㄤ',eng:'ㄥ',er:'ㄦ',ong:'ㄨㄥ',
+      i:'ㄧ',ia:'ㄧㄚ',ie:'ㄧㄝ',iao:'ㄧㄠ',iu:'ㄧㄡ',iou:'ㄧㄡ',ian:'ㄧㄢ',in:'ㄧㄣ',iang:'ㄧㄤ',ing:'ㄧㄥ',iong:'ㄩㄥ',io:'ㄧㄛ',
+      u:'ㄨ',ua:'ㄨㄚ',uo:'ㄨㄛ',uai:'ㄨㄞ',ui:'ㄨㄟ',uei:'ㄨㄟ',uan:'ㄨㄢ',un:'ㄨㄣ',uen:'ㄨㄣ',uang:'ㄨㄤ',ueng:'ㄨㄥ',
+      'ü':'ㄩ','üe':'ㄩㄝ','üan':'ㄩㄢ','ün':'ㄩㄣ'};
+    const PY_TONES = {'1':'','2':'ˊ','3':'ˇ','4':'ˋ','5':'˙','0':'˙'};
+
+    function pinyinSyllableToZhuyin(syl) {
+      const m = /^([a-zü]+)([0-5])?$/.exec(String(syl).toLowerCase().replace(/v/g, 'ü'));
+      if (!m) return '';
+      let s = m[1]; const tone = m[2] || '1';
+      if (['m','n','ng','hm','hng'].includes(s)) return '';
+      if (s.startsWith('y')) s = (s === 'yi' || s === 'yin' || s === 'ying') ? s.slice(1) : (s.startsWith('yu') ? 'ü' + s.slice(2) : 'i' + s.slice(1));
+      else if (s.startsWith('w')) s = (s === 'wu') ? 'u' : 'u' + s.slice(1);
+      let ini = '';
+      for (const k of ['zh','ch','sh']) if (s.startsWith(k)) { ini = k; break; }
+      if (!ini && PY_INITIALS[s[0]] && s.length > 1) ini = s[0];
+      let fin = s.slice(ini.length);
+      if (['j','q','x'].includes(ini) && fin.startsWith('u')) fin = 'ü' + fin.slice(1);
+      let z;
+      if (fin === 'i' && ['zh','ch','sh','r','z','c','s'].includes(ini)) z = PY_INITIALS[ini];
+      else { if (!(fin in PY_FINALS)) return ''; z = (ini ? PY_INITIALS[ini] : '') + PY_FINALS[fin]; }
+      const t = PY_TONES[tone];
+      return t === '˙' ? '˙' + z : z + t;
+    }
+
+    function textToZhuyin(text) {
+      if (!text || !window.pinyinPro) return '';
+      try {
+        const syllables = window.pinyinPro.pinyin(text, { toneType: 'num', type: 'array', nonZh: 'removed' });
+        return syllables.map(pinyinSyllableToZhuyin).join('');
+      } catch (e) { console.error('textToZhuyin 失敗:', e); return ''; }
+    }
+
+    // 舊資料裡有些「注音」欄位其實存成了拼音(之前自動帶入的 bug)，偵測出來
+    function looksLikePinyin(str) { return /[a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]/.test(str || ''); }
     function formatDateStr(d) {
       const year = d.getFullYear();
       const month = String(d.getMonth() + 1).padStart(2, '0');
@@ -148,7 +204,7 @@
     }
 
     function focusCustomInput(e) {
-      virtualCursorPos = 0;
+      virtualCursorPos = virtualInputText.length;
       renderCustomInput();
     }
 
@@ -158,6 +214,25 @@
       virtualCursorPos += sym.length;
       renderCustomInput();
       saveLocalProgress();
+    }
+
+    const PHYSICAL_KEY_MAP = {
+      '1':'ㄅ','q':'ㄆ','a':'ㄇ','z':'ㄈ','2':'ㄉ','w':'ㄊ','s':'ㄋ','x':'ㄌ','e':'ㄍ','d':'ㄎ','c':'ㄏ',
+      'r':'ㄐ','f':'ㄑ','v':'ㄒ','5':'ㄓ','t':'ㄔ','g':'ㄕ','b':'ㄖ','y':'ㄗ','h':'ㄘ','n':'ㄙ',
+      'u':'ㄧ','j':'ㄨ','m':'ㄩ','8':'ㄚ','i':'ㄛ','k':'ㄜ',',':'ㄝ','9':'ㄞ','o':'ㄟ','l':'ㄠ','.':'ㄡ',
+      '0':'ㄢ','p':'ㄣ',';':'ㄤ','/':'ㄥ','-':'ㄦ','6':'ˊ','3':'ˇ','4':'ˋ','7':'˙'
+    };
+    function handlePhysicalKey(e) {
+      if (isAdmin || currentPracticeMode !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (document.querySelector('.modal-overlay.active')) return;
+      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (PHYSICAL_KEY_MAP[k]) { e.preventDefault(); virtualKeyPress(PHYSICAL_KEY_MAP[k]); }
+      else if (k === 'Backspace') { e.preventDefault(); virtualKeyBackspace(); }
+      else if (k === 'Enter') { e.preventDefault(); checkAnswer(); }
+      else if (k === 'ArrowLeft') { e.preventDefault(); virtualCursorPos = Math.max(0, virtualCursorPos - 1); renderCustomInput(); }
+      else if (k === 'ArrowRight') { e.preventDefault(); virtualCursorPos = Math.min(virtualInputText.length, virtualCursorPos + 1); renderCustomInput(); }
     }
 
     function virtualKeyBackspace() {
@@ -251,8 +326,13 @@
     }
 
     async function init() {
-      await authReady;
+      // 匿名登入失敗(網路不穩等)時不要讓整個頁面卡住：最多等 8 秒，公開資料照樣可以載入
+      await Promise.race([authReady, new Promise(r => setTimeout(r, 8000))]);
+      try { const last = localStorage.getItem('lastStudent'); if (last) currentStudent = last; } catch(e){}
       autoDetectDevice();
+      document.addEventListener('keydown', handlePhysicalKey);
+      const zyInput = document.getElementById('newTaskZhuyin');
+      if (zyInput) zyInput.addEventListener('input', () => { zyInput.dataset.manual = zyInput.value.trim() ? '1' : ''; });
       Object.keys(ZHUYIN_AUDIO_MAP).forEach(sym => {
         try { audioCache[sym] = new Audio(AUDIO_BASE + ZHUYIN_AUDIO_MAP[sym] + ".WAV"); } catch(e){}
       });
@@ -283,45 +363,53 @@
       renderWeekCalendar();
     }
 
+    let renderCalendarCallId = 0;
     async function renderWeekCalendar() {
+      const myCallId = ++renderCalendarCallId;
       const grid = document.getElementById('weekDaysGrid');
-      grid.innerHTML = '';
       const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
       document.getElementById('weekTitle').textContent = `${currentWeekStartDate.getFullYear()}/${String(currentWeekStartDate.getMonth() + 1).padStart(2,'0')}`;
 
+      // 先把 7 天的卡片畫出來(不用等網路)，完成狀態再一起非同步補上
+      const days = [];
+      const frag = document.createDocumentFragment();
       for (let i = 0; i < 7; i++) {
         const d = new Date(currentWeekStartDate);
         d.setDate(d.getDate() + i);
         const dateStr = formatDateStr(d);
-
         const card = document.createElement('div');
-        const isSelected = dateStr === formatDateStr(selectedDateObj);
-        card.className = `day-card ${isSelected ? 'active' : ''}`;
+        card.className = `day-card ${dateStr === formatDateStr(selectedDateObj) ? 'active' : ''}`;
         card.onclick = () => selectCalendarDate(dateStr);
-
-        let statusText = '';
-        let statusClass = '';
-
-        try {
-          const compRes = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${currentStudent}/${dateStr}.json`);
-          const compData = await compRes.json();
-          if (compData) {
-            if (compData.p1 && compData.p2 && compData.p3) { statusText = '🏆 All Clear'; statusClass = 'status-badge-complete'; }
-            else if (compData.p1 || compData.p2 || compData.p3) { statusText = '✅ Done'; statusClass = 'status-badge-part'; }
-          }
-        } catch(e){}
-
         card.innerHTML = `
           <div class="day-name">${dayNames[i]}</div>
           <div class="day-date">${d.getDate()}</div>
-          <div class="day-status ${statusClass}">${statusText}</div>
+          <div class="day-status"></div>
         `;
-        grid.appendChild(card);
+        frag.appendChild(card);
+        days.push({ dateStr, statusEl: card.querySelector('.day-status') });
       }
+      grid.innerHTML = '';
+      grid.appendChild(frag);
+
+      const student = currentStudent;
+      const results = await Promise.all(days.map(async ({ dateStr }) => {
+        try {
+          const compRes = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${encodeURIComponent(student)}/${dateStr}.json`);
+          return compRes.ok ? await compRes.json() : null;
+        } catch (e) { return null; }
+      }));
+      if (myCallId !== renderCalendarCallId) return; // 已經有更新的日曆重畫請求，這次結果作廢
+
+      results.forEach((compData, i) => {
+        const el = days[i].statusEl;
+        if (!compData) return;
+        if (compData.p1 && compData.p2 && compData.p3) { el.textContent = '🏆 All Clear'; el.classList.add('status-badge-complete'); }
+        else if (compData.p1 || compData.p2 || compData.p3) { el.textContent = '✅ Done'; el.classList.add('status-badge-part'); }
+      });
     }
 
     function selectCalendarDate(dateStr) {
-      selectedDateObj = new Date(dateStr);
+      selectedDateObj = parseDateStr(dateStr);
       document.getElementById('studentDatePicker').value = dateStr;
       loadStudentTasks();
     }
@@ -329,7 +417,7 @@
     function syncDateFromPicker() {
       const val = document.getElementById('studentDatePicker').value;
       if (val) {
-        selectedDateObj = new Date(val);
+        selectedDateObj = parseDateStr(val);
         setWeekStartFromDate(selectedDateObj);
         loadStudentTasks();
       }
@@ -354,6 +442,7 @@
         const opt = document.createElement('option'); opt.value = name; opt.textContent = name; select.appendChild(opt);
         const opt2 = document.createElement('option'); opt2.value = name; opt2.textContent = `👦 ${name} 的數據`; filter.appendChild(opt2);
       });
+      if (!studentsList.includes(currentStudent)) currentStudent = studentsList[0] || "Evan";
       select.value = currentStudent;
       document.getElementById('targetPrompt').textContent = `👦 ${currentStudent}, enter Zhuyin for:`;
     }
@@ -362,15 +451,25 @@
       const name = prompt("Enter new student's name:");
       if (!name || !name.trim()) return;
       const cleanName = name.trim();
-      if (!studentsList.includes(cleanName)) {
-        studentsList.push(cleanName);
-        await fetchWithAuthRetry(`${FIREBASE_ROOT}/students.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(studentsList) });
-        currentStudent = cleanName; renderStudentDropdowns(); loadStudentTasks();
-      }
+      if (/[.#$\[\]\/]/.test(cleanName)) return alert('名字不能包含 . # $ [ ] / 這些符號');
+      if (studentsList.includes(cleanName)) return alert('這位學生已經存在了！');
+      const newList = [...studentsList, cleanName];
+      try {
+        const resp = await fetchWithAuthRetry(`${FIREBASE_ROOT}/students.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newList) });
+        if (!resp.ok) {
+          console.error('addNewStudent 寫入失敗:', resp.status, await resp.text().catch(() => ''));
+          return alert('新增學生失敗：只有老師登入後台後才能新增學生。');
+        }
+      } catch (e) { console.error('addNewStudent 發生例外:', e); return alert('新增學生失敗，請檢查網路連線。'); }
+      studentsList = newList;
+      currentStudent = cleanName;
+      try { localStorage.setItem('lastStudent', currentStudent); } catch(e){}
+      renderStudentDropdowns(); loadStudentTasks();
     }
 
     function changeCurrentStudent() {
       currentStudent = document.getElementById('studentSelect').value;
+      try { localStorage.setItem('lastStudent', currentStudent); } catch(e){}
       document.getElementById('targetPrompt').textContent = `👦 ${currentStudent}, enter Zhuyin for:`;
       loadStudentTasks();
     }
@@ -485,14 +584,15 @@
         return;
       }
 
-      const shuffledWords = [...validTasks].sort(() => Math.random() - 0.5);
-      const shuffledMeanings = [...validTasks].sort(() => Math.random() - 0.5);
+      const shuffle = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      const shuffledWords = shuffle(validTasks);
+      const shuffledMeanings = shuffle(validTasks);
 
       shuffledWords.forEach(item => {
         const card = document.createElement('div');
         card.className = `match-card ${matchMatchedIds.has(item.id) ? 'matched' : ''}`;
         card.dataset.id = item.id;
-        card.innerHTML = `<div>${item.text}</div><div style="font-size:12px; color:#64748b;">(${item.zhuyin||''})</div>`;
+        card.innerHTML = `<div>${escapeHtml(item.text)}</div><div style="font-size:12px; color:#64748b;">(${escapeHtml(item.zhuyin||'')})</div>`;
         card.onclick = () => selectWordCard(card);
         wordsCol.appendChild(card);
       });
@@ -501,7 +601,7 @@
         const card = document.createElement('div');
         card.className = `match-card ${matchMatchedIds.has(item.id) ? 'matched' : ''}`;
         card.dataset.id = item.id;
-        card.innerHTML = `<div>📖 ${item.meaning}</div>`;
+        card.innerHTML = `<div>📖 ${escapeHtml(item.meaning)}</div>`;
         card.onclick = () => selectMeaningCard(card);
         meaningsCol.appendChild(card);
       });
@@ -565,8 +665,16 @@
       if (!currentTaskId || !currentTasks[currentTaskId]) {
         document.getElementById('displayWordPart3').textContent = "🎉 今天沒有任務";
         document.getElementById('displayZhuyinPart3').textContent = '';
+        // 沒有題目時，把上一個日期留下的「Re-record / saved」狀態清掉，錄音鈕也停用
+        document.getElementById('audioPlaybackBox').style.display = 'none';
+        document.getElementById('recBtn').classList.remove('recording');
+        document.getElementById('recBtn').disabled = true;
+        document.getElementById('recIcon').textContent = '🎙️';
+        document.getElementById('recText').textContent = 'Start Recording';
+        document.getElementById('recStatus').textContent = '今天沒有要錄音的字';
         return;
       }
+      document.getElementById('recBtn').disabled = false;
       document.getElementById('displayWordPart3').textContent = currentTasks[currentTaskId].text;
       document.getElementById('displayZhuyinPart3').textContent = currentTasks[currentTaskId].zhuyin || '';
 
@@ -604,47 +712,65 @@
       }
     }
 
+    const MAX_RECORDING_MS = 20000;
+    let recordingTimer = null;
+
+    function stopRecording() {
+      if (!isRecording || !mediaRecorder) return;
+      clearTimeout(recordingTimer);
+      isRecording = false;
+      try { mediaRecorder.stop(); } catch(e) { console.error('停止錄音失敗:', e); }
+      mediaRecorder.stream.getTracks().forEach(track => track.stop());
+      document.getElementById('recBtn').classList.remove('recording');
+      document.getElementById('recIcon').textContent = "🎙️";
+      document.getElementById('recText').textContent = "Re-record";
+      document.getElementById('recStatus').textContent = "⏳ Saving...";
+    }
+
     async function toggleRecording() {
-      if (!isRecording) {
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          mediaRecorder = new MediaRecorder(stream);
-          audioChunks = [];
-
-          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
-          mediaRecorder.onstop = async () => {
-            const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
-            const reader = new FileReader();
-            reader.readAsDataURL(audioBlob);
-            reader.onloadend = async () => {
-              const base64Audio = reader.result;
-              await uploadAudioToFirebase(currentTaskId, base64Audio);
-              updatePart3UI();
-              await checkPart3Completion();
-              if (!isPart3Completed) {
-                setTimeout(autoNextPart3Task, 900);
-              }
-            };
-          };
-
-          mediaRecorder.start();
-          isRecording = true;
-          document.getElementById('recBtn').classList.add('recording');
-          document.getElementById('recIcon').textContent = "⏹️";
-          document.getElementById('recText').textContent = "Stop Recording";
-          document.getElementById('recStatus').textContent = "🔴 Recording... Click to finish.";
-        } catch(e) {
-          alert("無法存取麥克風，請確保已為瀏覽器開啓麥克風權限！");
-        }
-      } else {
-        mediaRecorder.stop();
-        mediaRecorder.stream.getTracks().forEach(track => track.stop());
-        isRecording = false;
-        document.getElementById('recBtn').classList.remove('recording');
-        document.getElementById('recIcon').textContent = "🎙️";
-        document.getElementById('recText').textContent = "Re-record";
-        document.getElementById('recStatus').textContent = "✅ Recording saved successfully!";
+      if (isRecording) return stopRecording();
+      if (!currentTaskId) return;
+      if (!window.MediaRecorder || !navigator.mediaDevices) {
+        return alert("這個瀏覽器不支援錄音，請改用最新版的 Chrome 或 Safari。");
       }
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch(e) {
+        console.error('getUserMedia 失敗:', e);
+        return alert("無法存取麥克風，請確保已為瀏覽器開啓麥克風權限！");
+      }
+      // 錄音開始時就記住是哪個字，避免錄完前切換題目導致錄音存到別的字
+      const recordingTaskId = currentTaskId;
+      mediaRecorder = new MediaRecorder(stream);
+      audioChunks = [];
+
+      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+      mediaRecorder.onstop = () => {
+        // iPad/Safari 錄出來是 audio/mp4，不能硬寫成 webm，不然在 iPad 上會播不出來
+        const mime = mediaRecorder.mimeType || (audioChunks[0] && audioChunks[0].type) || 'audio/webm';
+        const audioBlob = new Blob(audioChunks, { type: mime });
+        const reader = new FileReader();
+        reader.onloadend = async () => {
+          const ok = await uploadAudioToFirebase(recordingTaskId, reader.result);
+          if (currentTaskId === recordingTaskId) updatePart3UI();
+          renderTaskChip('taskSelectorPart3', recordingTaskId, taskKeysArr.indexOf(recordingTaskId), currentTasks[recordingTaskId]);
+          document.getElementById('recStatus').textContent = ok
+            ? "✅ Recording saved successfully!"
+            : "⚠️ 錄音只存在這台裝置，上傳失敗(請檢查網路後重錄一次)";
+          await checkPart3Completion();
+          if (!isPart3Completed) setTimeout(autoNextPart3Task, 900);
+        };
+        reader.readAsDataURL(audioBlob);
+      };
+
+      mediaRecorder.start();
+      isRecording = true;
+      recordingTimer = setTimeout(stopRecording, MAX_RECORDING_MS); // 忘記按停止時自動停，避免檔案過大
+      document.getElementById('recBtn').classList.add('recording');
+      document.getElementById('recIcon').textContent = "⏹️";
+      document.getElementById('recText').textContent = "Stop Recording";
+      document.getElementById('recStatus').textContent = "🔴 Recording... Click to finish.";
     }
 
     async function uploadAudioToFirebase(taskId, base64Audio) {
@@ -661,9 +787,12 @@
         if (!resp.ok) {
           const errBody = await resp.text().catch(() => '');
           console.error('uploadAudioToFirebase 寫入失敗:', resp.status, errBody);
+          return false;
         }
+        return true;
       } catch(e) {
         console.error("Audio sync failed, saved locally", e);
+        return false;
       }
     }
 
@@ -716,10 +845,9 @@
 
     async function recordFirebaseStat(date, taskId, partKey, field) {
       try {
-        const statRes = await fetch(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}/studentStats/${currentStudent}/${partKey}_${field}.json`);
-        const currentCount = (await statRes.json()) || 0;
-        const resp = await fetchWithAuthRetry(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}/studentStats/${currentStudent}/${partKey}_${field}.json`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(currentCount + 1)
+        // 用 Firebase 伺服器端的 increment，不會因為兩次點太快而少算
+        const resp = await fetchWithAuthRetry(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}/studentStats/${encodeURIComponent(currentStudent)}/${partKey}_${field}.json`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ '.sv': { increment: 1 } })
         });
         if (!resp.ok) {
           const errBody = await resp.text().catch(() => '');
@@ -746,6 +874,13 @@
         const res = await fetch(`${FIREBASE_ROOT}/dailyTasks/${selectedDate}.json`);
         const data = await res.json() || {};
         if (myLoadCallId !== loadStudentTasksCallId) return; // 有更新的讀取請求已經開始，這次讀取的結果已經過期，放棄套用
+        // 舊題目的「注音」欄如果其實是拼音(之前自動帶入的 bug)，學生端先臨時換成正確注音，避免怎麼答都錯
+        Object.values(data).forEach(t => {
+          if (t && t.text && looksLikePinyin(t.zhuyin)) {
+            const fixed = textToZhuyin(t.text);
+            if (fixed) t.zhuyin = fixed;
+          }
+        });
         currentTasks = data; taskKeysArr = Object.keys(data);
         taskStatusMap = {}; taskWrongCountMap = {}; matchMatchedIds.clear(); recordedAudioMap = {};
 
@@ -834,11 +969,15 @@
       }
 
       chip.className = `task-chip ${id === currentTaskId ? 'active' : ''}`;
-      chip.innerHTML = `<span>${idx + 1}. ${taskData.text}</span> ${statusHtml}`;
+      chip.innerHTML = `<span>${idx + 1}. ${escapeHtml(taskData.text)}</span> ${statusHtml}`;
       chip.onclick = () => selectTask(id);
     }
 
     function selectTask(id) {
+      if (isRecording) {
+        document.getElementById('recStatus').textContent = '⏹️ 請先按停止，錄完這個字再換下一個';
+        return;
+      }
       currentTaskId = id;
       taskKeysArr.forEach((k, idx) => {
         renderTaskChip('taskSelectorPart1', k, idx, currentTasks[k]);
@@ -851,7 +990,7 @@
 
       const meaningEl = document.getElementById('meaningDisplay');
       if (taskStatusMap[id] === 'correct' && currentTasks[id].meaning) {
-        meaningEl.innerHTML = `📖 <b>Meaning:</b> ${currentTasks[id].meaning}`;
+        meaningEl.innerHTML = `📖 <b>Meaning:</b> ${escapeHtml(currentTasks[id].meaning)}`;
         meaningEl.classList.add('active');
       } else meaningEl.classList.remove('active');
 
@@ -866,7 +1005,7 @@
       const msgEl = document.getElementById('resultMessage');
       if (!virtualInputText || !currentTaskId) return msgEl.textContent = "⚠️ Please enter Zhuyin first!";
       const selectedDate = formatDateStr(selectedDateObj);
-      const isCorrect = (cleanFormat(virtualInputText) === cleanFormat(correctZhuyinAnswer));
+      const isCorrect = (normalizeAnswer(virtualInputText) === normalizeAnswer(correctZhuyinAnswer));
 
       if (isCorrect) {
         playSfx('correct'); msgEl.className = "message success"; msgEl.innerHTML = "🎉 Excellent! Correct!";
@@ -875,7 +1014,7 @@
 
         if (currentTasks[currentTaskId].meaning) {
           const meaningEl = document.getElementById('meaningDisplay');
-          meaningEl.innerHTML = `📖 <b>Meaning:</b> ${currentTasks[currentTaskId].meaning}`;
+          meaningEl.innerHTML = `📖 <b>Meaning:</b> ${escapeHtml(currentTasks[currentTaskId].meaning)}`;
           meaningEl.classList.add('active');
         }
 
@@ -916,7 +1055,7 @@
       for (let i = 0; i < currIdx; i++) if (!recordedAudioMap[taskKeysArr[i]]) return selectTask(taskKeysArr[i]);
     }
 
-    function revealAnswer() { document.getElementById('resultMessage').innerHTML = `💡 Answer: <b>${correctZhuyinAnswer}</b>`; }
+    function revealAnswer() { document.getElementById('resultMessage').innerHTML = `💡 Answer: <b>${escapeHtml(correctZhuyinAnswer)}</b>`; }
     function playZhuyinAudio(sym) { if (audioCache[sym]) { audioCache[sym].currentTime = 0; audioCache[sym].play().catch(() => speakTTS(sym)); } else speakTTS(sym); }
     
     function speakTTS(text) {
@@ -938,6 +1077,25 @@
 
     function playWordTTS() { if (currentTaskText) speakTTS(currentTaskText); }
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+    let editingTaskId = null;
+
+    // 後台寫入共用：失敗時跳出提示，而不是默默沒存到
+    async function adminWrite(url, opts, actionName) {
+      try {
+        const resp = await fetchWithAuthRetry(url, opts);
+        if (!resp.ok) {
+          console.error(`${actionName} 失敗:`, resp.status, await resp.text().catch(() => ''));
+          alert(`${actionName}失敗(${resp.status})，可能是登入過期，請重新登入後台再試一次。`);
+          return false;
+        }
+        return true;
+      } catch (e) {
+        console.error(`${actionName} 發生例外:`, e);
+        alert(`${actionName}失敗，請檢查網路連線。`);
+        return false;
+      }
+    }
 
     /* 後台管理數據載入 */
     async function loadAdminTasks() {
@@ -982,8 +1140,9 @@
             <div style="display:flex; align-items:center; gap:8px;">
               <input type="checkbox" class="task-checkbox" data-id="${id}">
               <div>
-                <b>${index + 1}. ${item.text}</b> <span style="font-size:12px; color:#64748b;">(${item.zhuyin || '未設定'})</span>
-                <br><span style="font-size:12px; color:#475569;">📖 ${item.meaning || '無解釋'}</span>
+                <b>${index + 1}. ${escapeHtml(item.text)}</b> <span style="font-size:12px; color:#64748b;">(${escapeHtml(item.zhuyin || '未設定')})</span>
+                ${looksLikePinyin(item.zhuyin) ? `<span style="font-size:11px; color:#dc2626; font-weight:bold;">⚠️ 注音欄是拼音，學生端暫時自動轉成「${escapeHtml(textToZhuyin(item.text))}」，請按編輯確認</span>` : ''}
+                <br><span style="font-size:12px; color:#475569;">📖 ${escapeHtml(item.meaning || '無解釋')}</span>
                 <div style="margin-top:4px;">
                   <span style="font-size:11px; font-weight:bold; color:#475569;">Part 1 (注音):</span>
                   <span class="stat-badge badge-correct">對:${p1_c}</span><span class="stat-badge badge-wrong">錯:${p1_w}</span> | 
@@ -999,7 +1158,10 @@
           `;
           listEl.appendChild(li);
         });
-      } catch(e){}
+      } catch(e){
+        console.error('loadAdminTasks failed:', e);
+        listEl.innerHTML = "<li style='color:#dc2626;'>⚠️ 載入失敗，請檢查網路後重新選擇日期</li>";
+      }
     }
 
     function toggleSelectAll(masterCb) { document.querySelectorAll('.task-checkbox').forEach(cb => cb.checked = masterCb.checked); }
@@ -1010,14 +1172,18 @@
       if (!confirm(`確定要刪除選取的 ${cbs.length} 筆題目嗎？`)) return;
 
       const date = document.getElementById('adminDatePicker').value;
-      const promises = Array.from(cbs).map(cb => fetchWithAuthRetry(`${FIREBASE_ROOT}/dailyTasks/${date}/${cb.dataset.id}.json`, { method: 'DELETE' }));
-      await Promise.all(promises); loadAdminTasks();
+      // 一次送出：用 PATCH 把要刪的題目設成 null
+      const updates = {};
+      Array.from(cbs).forEach(cb => { updates[cb.dataset.id] = null; });
+      await adminWrite(`${FIREBASE_ROOT}/dailyTasks/${date}.json`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(updates) }, '刪除題目');
+      document.getElementById('selectAllCheckbox').checked = false;
+      loadAdminTasks();
     }
 
     function openTaskEdit(taskId) {
       editingTaskId = taskId; const task = currentTasks[taskId]; if (!task) return;
       document.getElementById('editTaskText').value = task.text || "";
-      document.getElementById('editTaskZhuyin').value = task.zhuyin || "";
+      document.getElementById('editTaskZhuyin').value = looksLikePinyin(task.zhuyin) ? textToZhuyin(task.text) : (task.zhuyin || "");
       document.getElementById('editTaskMeaning').value = task.meaning || "";
       document.getElementById('editModal').classList.add('active');
     }
@@ -1025,15 +1191,15 @@
     async function saveTaskEdit() {
       if (!editingTaskId) return;
       const date = document.getElementById('adminDatePicker').value;
-      await fetchWithAuthRetry(`${FIREBASE_ROOT}/dailyTasks/${date}/${editingTaskId}.json`, {
+      const ok = await adminWrite(`${FIREBASE_ROOT}/dailyTasks/${date}/${editingTaskId}.json`, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           text: document.getElementById('editTaskText').value.trim(),
           zhuyin: cleanFormat(document.getElementById('editTaskZhuyin').value.trim()),
           meaning: document.getElementById('editTaskMeaning').value.trim()
         })
-      });
-      closeModal('editModal'); loadAdminTasks();
+      }, '儲存編輯');
+      if (ok) { closeModal('editModal'); loadAdminTasks(); }
     }
 
     async function addTask() {
@@ -1042,34 +1208,60 @@
       const zhuyin = cleanFormat(document.getElementById('newTaskZhuyin').value.trim());
       const meaning = document.getElementById('newTaskMeaning').value.trim();
       if (!text || !zhuyin) return alert("請填寫詞語與注音！");
+      if (looksLikePinyin(zhuyin)) return alert("注音欄裡有英文字母/拼音，請改成注音符號！");
 
-      await fetchWithAuthRetry(`${FIREBASE_ROOT}/dailyTasks/${date}.json`, {
+      const ok = await adminWrite(`${FIREBASE_ROOT}/dailyTasks/${date}.json`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text, zhuyin, meaning, timestamp: Date.now() })
-      });
-      document.getElementById('newTaskInput').value = ""; document.getElementById('newTaskZhuyin').value = ""; document.getElementById('newTaskMeaning').value = "";
+      }, '新增任務');
+      if (!ok) return;
+      const zyInput = document.getElementById('newTaskZhuyin');
+      document.getElementById('newTaskInput').value = ""; zyInput.value = ""; zyInput.dataset.manual = ""; document.getElementById('newTaskMeaning').value = "";
       loadAdminTasks();
+    }
+
+    // 每行：詞語 + 注音(可省略) + 意思。欄位之間用 Tab(從 Excel 複製)、兩個以上空格或逗號分隔。
+    // 意思欄裡如果有逗號(例如英文解釋 "sweet, red fruit")會完整保留。
+    function parseBatchLine(line) {
+      const trimmed = line.trim();
+      if (!trimmed) return null;
+      let cols;
+      if (trimmed.includes('\t')) cols = trimmed.split('\t');
+      else if (/\s{2,}/.test(trimmed)) cols = trimmed.split(/\s{2,}/);
+      else cols = trimmed.split(/[,，]/);
+      cols = cols.map(c => c.trim());
+      const text = cols[0];
+      if (!text) return null;
+      let zhuyin = cols[1] || '';
+      let meaning = cols.slice(2).join(trimmed.includes('\t') || /\s{2,}/.test(trimmed) ? ' ' : ', ').trim();
+      // 第二欄看起來不是注音(例如只填了詞語+意思)，就當成意思，注音自動產生
+      if (zhuyin && !/[ㄅ-ㄩˊˇˋ˙]/.test(zhuyin)) { meaning = [zhuyin, meaning].filter(Boolean).join(', '); zhuyin = ''; }
+      zhuyin = cleanFormat(zhuyin) || cleanFormat(textToZhuyin(text));
+      return { text, zhuyin, meaning };
     }
 
     async function addBatchTasks() {
       const date = document.getElementById('adminDatePicker').value;
-      const lines = document.getElementById('batchInput').value.trim().split('\n');
-      for (let line of lines) {
-        const cols = line.trim().split(/\t|,/); if (!cols[0]) continue;
-        let zhuyin = cols[1] ? cleanFormat(cols[1].trim()) : '';
-        if (!zhuyin && window.pinyinpro) zhuyin = cleanFormat(window.pinyinpro.pinyin(cols[0].trim(), { type: 'zhuyin' }));
-        await fetchWithAuthRetry(`${FIREBASE_ROOT}/dailyTasks/${date}.json`, {
+      const rows = document.getElementById('batchInput').value.split('\n').map(parseBatchLine).filter(Boolean);
+      if (rows.length === 0) return alert('請先貼上題目！');
+      let okCount = 0;
+      const failed = [];
+      for (let i = 0; i < rows.length; i++) {
+        const ok = await adminWrite(`${FIREBASE_ROOT}/dailyTasks/${date}.json`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: cols[0].trim(), zhuyin, meaning: cols[2] ? cols[2].trim() : "", timestamp: Date.now() })
-        });
+          body: JSON.stringify({ ...rows[i], timestamp: Date.now() + i })
+        }, `匯入「${rows[i].text}」`);
+        if (ok) okCount++; else failed.push(rows[i].text);
       }
-      document.getElementById('batchInput').value = ""; loadAdminTasks();
+      if (failed.length === 0) document.getElementById('batchInput').value = "";
+      alert(`✅ 成功匯入 ${okCount} 筆${failed.length ? `\n❌ 失敗：${failed.join('、')}` : ''}\n\n自動產生的注音是大陸讀音(例如 蘋 會是 ㄆㄧㄣˊ)，輕聲也常標不到，請在列表確認一下。`);
+      loadAdminTasks();
     }
 
     async function deleteTask(taskId) {
       if (!confirm("確定刪除？")) return;
       const date = document.getElementById('adminDatePicker').value;
-      await fetchWithAuthRetry(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}.json`, { method: 'DELETE' }); loadAdminTasks();
+      await adminWrite(`${FIREBASE_ROOT}/dailyTasks/${date}/${taskId}.json`, { method: 'DELETE' }, '刪除題目'); loadAdminTasks();
     }
 
     function switchAddTab(type) {
@@ -1080,7 +1272,9 @@
 
     function autoFillZhuyin() {
       const text = document.getElementById('newTaskInput').value.trim();
-      if (text && window.pinyinpro) document.getElementById('newTaskZhuyin').value = cleanFormat(window.pinyinpro.pinyin(text, { type: 'zhuyin' }));
+      const zyInput = document.getElementById('newTaskZhuyin');
+      if (zyInput.dataset.manual === '1') return; // 老師自己打過注音就不覆蓋
+      zyInput.value = text ? cleanFormat(textToZhuyin(text)) : '';
     }
 
     window.onload = init;
