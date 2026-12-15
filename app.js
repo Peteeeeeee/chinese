@@ -267,6 +267,35 @@
       } catch(e){
         console.error('saveLocalProgress 寫入 localStorage 失敗(可能容量已滿):', e);
       }
+      scheduleProgressSync();
+    }
+
+    /* 作答進度同步到 Firebase：換手機/平板/瀏覽器也看得到每一題的 ✓ 和配對進度
+       (localStorage 只存在單一瀏覽器裡) */
+    let progressSyncTimer = null;
+    function scheduleProgressSync() {
+      const student = currentStudent, date = formatDateStr(selectedDateObj);
+      const payload = { taskStatusMap: { ...taskStatusMap }, matchMatchedIds: Array.from(matchMatchedIds) };
+      clearTimeout(progressSyncTimer);
+      progressSyncTimer = setTimeout(async () => {
+        try {
+          const resp = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${encodeURIComponent(student)}/${date}/progress.json`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+          });
+          if (!resp.ok) console.error('同步作答進度失敗:', resp.status, await resp.text().catch(() => ''));
+        } catch (e) { console.error('同步作答進度發生例外:', e); }
+      }, 800);
+    }
+
+    // 合併雲端進度：任一邊答對過就算答對、配對成功的取聯集
+    function mergeRemoteProgress(remote) {
+      if (!remote) return;
+      const remoteStatus = remote.taskStatusMap || {};
+      Object.keys(remoteStatus).forEach(id => {
+        if (!currentTasks[id]) return;
+        if (remoteStatus[id] === 'correct' || !taskStatusMap[id]) taskStatusMap[id] = remoteStatus[id];
+      });
+      (remote.matchMatchedIds || []).forEach(id => { if (currentTasks[id]) matchMatchedIds.add(id); });
     }
 
     function loadLocalProgress() {
@@ -882,11 +911,13 @@
           }
         });
         currentTasks = data; taskKeysArr = Object.keys(data);
+        let remoteProgress = null;
         taskStatusMap = {}; taskWrongCountMap = {}; matchMatchedIds.clear(); recordedAudioMap = {};
 
         try {
           const compRes = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${currentStudent}/${selectedDate}.json`);
           const compData = await compRes.json() || {};
+          remoteProgress = compData.progress || null;
           isPart1Completed = !!compData.p1;
           isPart2Completed = !!compData.p2;
           isPart3Completed = !!compData.p3;
@@ -894,6 +925,7 @@
 
         await loadAudioFromFirebase();
         const savedProgress = loadLocalProgress();
+        mergeRemoteProgress(remoteProgress);
 
         document.getElementById('badgePart1').style.display = isPart1Completed ? 'inline-block' : 'none';
         document.getElementById('badgePart2').style.display = isPart2Completed ? 'inline-block' : 'none';
