@@ -178,7 +178,7 @@
         placeholder.style.color = '#94a3b8';
         placeholder.style.fontSize = '16px';
         placeholder.style.letterSpacing = 'normal';
-        placeholder.textContent = ' 點選下方鍵盤輸入...';
+        placeholder.textContent = ' Tap the keyboard below...';
         box.appendChild(placeholder);
         return;
       }
@@ -259,7 +259,7 @@
       if (courseLoadTried) return courseData;
       courseLoadTried = true;
       try {
-        const res = await fetch('course.json?v=20261215c', { cache: 'no-cache' });
+        const res = await fetch('course.json?v=20261215d', { cache: 'no-cache' });
         if (res.ok) {
           const data = await res.json();
           if (data && Array.isArray(data.lessons) && data.lessons.length) courseData = data;
@@ -538,8 +538,29 @@
         const el = days[i].statusEl;
         if (!compData) return;
         if (compData.p1 && compData.p2 && compData.p3) { el.textContent = '🏆 All Clear'; el.classList.add('status-badge-complete'); }
-        else if (compData.p1 || compData.p2 || compData.p3) { el.textContent = '✅ Done'; el.classList.add('status-badge-part'); }
+        else if (compData.p1 || compData.p2 || compData.p3 || compData.rv) { el.textContent = '✅ Done'; el.classList.add('status-badge-part'); }
       });
+      renderStudyStats(student, myCallId);
+    }
+
+    // 🔥 連續天數 + ✅ 累積天數(讓學生有累積的感覺)
+    async function renderStudyStats(student, callId) {
+      const el = document.getElementById('studyStats');
+      if (!el) return;
+      let days = {};
+      try {
+        const res = await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${encodeURIComponent(student)}/days.json`);
+        if (res.ok) days = (await res.json()) || {};
+      } catch (e) { console.error('讀取練習日失敗:', e); }
+      if (callId !== renderCalendarCallId) return;
+      const total = Object.keys(days).length;
+      // 今天還沒練不會中斷連續紀錄：從今天(或昨天)往回數
+      let d = new Date(); if (!days[formatDateStr(d)]) d.setDate(d.getDate() - 1);
+      let streak = 0;
+      while (days[formatDateStr(d)]) { streak++; d.setDate(d.getDate() - 1); }
+      el.textContent = total === 0
+        ? '✨ Finish a part today to get your first ✅!'
+        : `🔥 ${streak}-day streak · ✅ ${total} day${total > 1 ? 's' : ''} practiced`;
     }
 
     function selectCalendarDate(dateStr) {
@@ -585,14 +606,14 @@
       const name = prompt("Enter new student's name:");
       if (!name || !name.trim()) return;
       const cleanName = name.trim();
-      if (/[.#$\[\]\/]/.test(cleanName)) return alert('名字不能包含 . # $ [ ] / 這些符號');
-      if (studentsList.includes(cleanName)) return alert('這位學生已經存在了！');
+      if (/[.#$\[\]\/]/.test(cleanName)) return alert('Names cannot contain . # $ [ ] /');
+      if (studentsList.includes(cleanName)) return alert('This student already exists!');
       const newList = [...studentsList, cleanName];
       try {
         const resp = await fetchWithAuthRetry(`${FIREBASE_ROOT}/students.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newList) });
         if (!resp.ok) {
           console.error('addNewStudent 寫入失敗:', resp.status, await resp.text().catch(() => ''));
-          return alert('新增學生失敗：只有老師登入後台後才能新增學生。');
+          return alert('Could not add the student. Only the teacher can add students (log in to Admin first).');
         }
       } catch (e) { console.error('addNewStudent 發生例外:', e); return alert('新增學生失敗，請檢查網路連線。'); }
       studentsList = newList;
@@ -615,7 +636,7 @@
         document.getElementById('adminView').classList.remove('active');
         document.getElementById('studentView').classList.add('active');
         document.getElementById('userSelectBar').style.display = 'flex';
-        document.getElementById('toggleAdminBtn').textContent = "👑 後台";
+        document.getElementById('toggleAdminBtn').textContent = "👑 Admin";
         document.getElementById('appTitle').textContent = "🎮 Learning Center";
         fbAuth.signOut().then(() => fbAuth.signInAnonymously()).catch(e => console.error('登出/重新匿名登入失敗:', e));
         loadStudentTasks();
@@ -688,9 +709,9 @@
 
     function updateFlashcardUI() {
       if (taskKeysArr.length === 0) {
-        document.getElementById('fcWord').textContent = "🎉 今天沒有安排任務";
+        document.getElementById('fcWord').textContent = "🎉 No words today";
         document.getElementById('fcZhuyin').textContent = "";
-        document.getElementById('fcMeaning').textContent = "先休息一下，明天再來練習吧！";
+        document.getElementById('fcMeaning').textContent = "Take a break and come back tomorrow!";
         document.getElementById('cardProgress').textContent = "0 / 0";
         return;
       }
@@ -713,7 +734,7 @@
     }
 
     function resetMatchGame() {
-      if (!confirm('確定要清除目前的配對進度，重新開始嗎？')) return;
+      if (!confirm('Clear your matching progress and start over?')) return;
       matchMatchedIds.clear();
       selectedWordCard = null; selectedMeaningCard = null;
       const msgEl = document.getElementById('matchResultMessage');
@@ -815,7 +836,7 @@
     /* Part 3 錄音邏輯及介面更新 */
     function updatePart3UI() {
       if (!currentTaskId || !currentTasks[currentTaskId]) {
-        document.getElementById('displayWordPart3').textContent = "🎉 今天沒有任務";
+        document.getElementById('displayWordPart3').textContent = "🎉 No words today";
         document.getElementById('displayZhuyinPart3').textContent = '';
         // 沒有題目時，把上一個日期留下的「Re-record / saved」狀態清掉，錄音鈕也停用
         document.getElementById('audioPlaybackBox').style.display = 'none';
@@ -823,7 +844,7 @@
         document.getElementById('recBtn').disabled = true;
         document.getElementById('recIcon').textContent = '🎙️';
         document.getElementById('recText').textContent = 'Start Recording';
-        document.getElementById('recStatus').textContent = '今天沒有要錄音的字';
+        document.getElementById('recStatus').textContent = 'Nothing to record today';
         return;
       }
       document.getElementById('recBtn').disabled = false;
@@ -883,14 +904,14 @@
       if (isRecording) return stopRecording();
       if (!currentTaskId) return;
       if (!window.MediaRecorder || !navigator.mediaDevices) {
-        return alert("這個瀏覽器不支援錄音，請改用最新版的 Chrome 或 Safari。");
+        return alert("This browser can't record audio. Please use the latest Chrome or Safari.");
       }
       let stream;
       try {
         stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       } catch(e) {
         console.error('getUserMedia 失敗:', e);
-        return alert("無法存取麥克風，請確保已為瀏覽器開啓麥克風權限！");
+        return alert("Can't use the microphone. Please allow microphone access for this browser.");
       }
       // 錄音開始時就記住是哪個字，避免錄完前切換題目導致錄音存到別的字
       const recordingTaskId = currentTaskId;
@@ -909,7 +930,7 @@
           renderTaskChip('taskSelectorPart3', recordingTaskId, taskKeysArr.indexOf(recordingTaskId), currentTasks[recordingTaskId]);
           document.getElementById('recStatus').textContent = ok
             ? "✅ Recording saved successfully!"
-            : "⚠️ 錄音只存在這台裝置，上傳失敗(請檢查網路後重錄一次)";
+            : "⚠️ Upload failed — check your internet and record again.";
           await checkPart3Completion();
           if (!isPart3Completed) setTimeout(autoNextPart3Task, 900);
         };
@@ -982,7 +1003,17 @@
       }
     }
 
+    // 記錄「有完成練習的日子」：給日曆打勾、連續天數和累積天數用
+    async function markStudyDay() {
+      try {
+        await fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${encodeURIComponent(currentStudent)}/days/${todayStr()}.json`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: 'true'
+        });
+      } catch (e) { console.error('記錄練習日失敗:', e); }
+    }
+
     async function saveCompletionToFirebase(partKey, isDone) {
+      markStudyDay();
       const scopes = [formatDateStr(selectedDateObj)];       // 日期：給日曆顯示 ✅ Done
       if (currentLesson()) scopes.push(progressScope());     // 課號：隔天回來同一課也知道做完了
       for (const scope of scopes) {
@@ -1017,13 +1048,13 @@
       const selectorPart1 = document.getElementById('taskSelectorPart1');
       const selectorPart3 = document.getElementById('taskSelectorPart3');
 
-      document.getElementById('fcWord').textContent = "載入中...";
+      document.getElementById('fcWord').textContent = "Loading...";
       document.getElementById('fcZhuyin').textContent = "";
       document.getElementById('fcMeaning').textContent = "";
-      document.getElementById('displayWord').textContent = "載入中...";
-      document.getElementById('displayWordPart3').textContent = "載入中...";
-      if (selectorPart1) selectorPart1.innerHTML = "<span style='color:#64748b; font-size:13px;'>載入中...</span>";
-      if (selectorPart3) selectorPart3.innerHTML = "<span style='color:#64748b; font-size:13px;'>載入中...</span>";
+      document.getElementById('displayWord').textContent = "Loading...";
+      document.getElementById('displayWordPart3').textContent = "Loading...";
+      if (selectorPart1) selectorPart1.innerHTML = "<span style='color:#64748b; font-size:13px;'>Loading...</span>";
+      if (selectorPart3) selectorPart3.innerHTML = "<span style='color:#64748b; font-size:13px;'>Loading...</span>";
 
       const myLoadCallId = ++loadStudentTasksCallId;
       try {
@@ -1076,10 +1107,10 @@
         if (selectorPart3) selectorPart3.innerHTML = "";
 
         if (taskKeysArr.length === 0) {
-          if (selectorPart1) selectorPart1.innerHTML = "<span style='color:#64748b; font-size:13px;'>🎉 今天沒有安排任務</span>";
-          if (selectorPart3) selectorPart3.innerHTML = "<span style='color:#64748b; font-size:13px;'>🎉 今天沒有安排任務</span>";
-          document.getElementById('displayWord').textContent = "🎉 今天沒有任務";
-          document.getElementById('displayWordPart3').textContent = "🎉 今天沒有任務";
+          if (selectorPart1) selectorPart1.innerHTML = "<span style='color:#64748b; font-size:13px;'>🎉 No words today</span>";
+          if (selectorPart3) selectorPart3.innerHTML = "<span style='color:#64748b; font-size:13px;'>🎉 No words today</span>";
+          document.getElementById('displayWord').textContent = "🎉 No words today";
+          document.getElementById('displayWordPart3').textContent = "🎉 No words today";
           currentTaskId = null; 
           virtualInputText = ""; virtualCursorPos = 0;
           renderCustomInput();
@@ -1114,13 +1145,13 @@
 
       } catch(e){
         console.error('loadStudentTasks failed:', e);
-        document.getElementById('fcWord').textContent = "⚠️ 載入失敗";
+        document.getElementById('fcWord').textContent = "⚠️ Could not load";
         document.getElementById('fcZhuyin').textContent = "";
-        document.getElementById('fcMeaning').textContent = "請檢查網路連線後重新整理頁面";
-        document.getElementById('displayWord').textContent = "⚠️ 載入失敗";
-        document.getElementById('displayWordPart3').textContent = "⚠️ 載入失敗";
-        if (selectorPart1) selectorPart1.innerHTML = "<span style='color:#dc2626; font-size:13px;'>⚠️ 載入失敗，請重新整理頁面</span>";
-        if (selectorPart3) selectorPart3.innerHTML = "<span style='color:#dc2626; font-size:13px;'>⚠️ 載入失敗，請重新整理頁面</span>";
+        document.getElementById('fcMeaning').textContent = "Please check your internet and refresh the page.";
+        document.getElementById('displayWord').textContent = "⚠️ Could not load";
+        document.getElementById('displayWordPart3').textContent = "⚠️ Could not load";
+        if (selectorPart1) selectorPart1.innerHTML = "<span style='color:#dc2626; font-size:13px;'>⚠️ Could not load. Please refresh the page.</span>";
+        if (selectorPart3) selectorPart3.innerHTML = "<span style='color:#dc2626; font-size:13px;'>⚠️ Could not load. Please refresh the page.</span>";
       }
     }
 
@@ -1146,7 +1177,7 @@
 
     function selectTask(id) {
       if (isRecording) {
-        document.getElementById('recStatus').textContent = '⏹️ 請先按停止，錄完這個字再換下一個';
+        document.getElementById('recStatus').textContent = '⏹️ Stop recording first, then switch words.';
         return;
       }
       currentTaskId = id;
@@ -1560,7 +1591,7 @@
       const upcoming = Object.values(srsData).filter(w => w && w.due).map(w => w.due).sort();
       const today = todayStr();
       const next = upcoming.find(d => d > today);
-      return next ? `下次複習：${next.slice(5).replace('-', '/')}` : '';
+      return next ? `Next review: ${next.slice(5).replace('-', '/')}` : '';
     }
 
     function showReviewWord() {
@@ -1580,18 +1611,22 @@
       document.getElementById('reviewTtsBtn').style.display = hasWord ? '' : 'none';
 
       if (srsLoadedFor !== currentStudent) {
-        info.textContent = '載入中...'; wordEl.textContent = '—';
+        info.textContent = 'Loading...'; wordEl.textContent = '—';
         answerArea.style.display = 'none'; keyboard.style.display = 'none';
         return;
       }
       if (reviewIndex >= reviewQueue.length) {
         const total = Object.keys(srsData).length;
-        wordEl.textContent = reviewDoneToday > 0 ? '🎉 今天的複習完成！' : '🎉 今天沒有要複習的字';
+        wordEl.textContent = reviewDoneToday > 0 ? '🎉 Review done for today!' : '🎉 Nothing to review today';
         info.textContent = total === 0
-          ? '在 Part 1 練習過的字，之後會自動出現在這裡複習。'
-          : `已經在複習名單裡的字：${total} 個。${nextDueInfo()}`;
+          ? 'Words you practice in Part 1 will show up here for review later.'
+          : `Words in your review list: ${total}. ${nextDueInfo()}`;
         answerArea.style.display = 'none'; keyboard.style.display = 'none';
         if (reviewDoneToday > 0) {
+          markStudyDay();
+          fetchWithAuthRetry(`${FIREBASE_ROOT}/studentCompletions/${encodeURIComponent(currentStudent)}/${todayStr()}/rv.json`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: 'true'
+          }).then(() => renderWeekCalendar()).catch(e => console.error('記錄複習完成失敗:', e));
           document.getElementById('modalTitle').textContent = `🎉 Review done, ${currentStudent}!`;
           document.getElementById('completionSummary').textContent = `You reviewed ${reviewDoneToday} word${reviewDoneToday > 1 ? 's' : ''} today!`;
           setTimeout(() => document.getElementById('completionModal').classList.add('active'), 400);
@@ -1603,7 +1638,7 @@
       answerArea.style.display = ''; keyboard.style.display = '';
       const w = reviewQueue[reviewIndex];
       wordEl.textContent = w.text;
-      info.textContent = `第 ${reviewIndex + 1} / ${reviewQueue.length} 個`;
+      info.textContent = `Word ${reviewIndex + 1} of ${reviewQueue.length}`;
     }
 
     function playReviewTTS() {
@@ -1642,7 +1677,7 @@
 
     function revealReviewAnswer() {
       const w = reviewQueue[reviewIndex];
-      if (w) document.getElementById('reviewMessage').innerHTML = `💡 Answer: <b>${escapeHtml(w.zhuyin)}</b>（打一次正確的就能繼續）`;
+      if (w) document.getElementById('reviewMessage').innerHTML = `💡 Answer: <b>${escapeHtml(w.zhuyin)}</b> (type it correctly once to continue)`;
     }
 
     function submitAnswer() {

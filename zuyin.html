@@ -28,7 +28,7 @@
       <div class="app-title" id="appTitle">🎮 Learning Center</div>
       <button class="device-switch-tag" onclick="showDeviceSelectModal()"><span id="currentDeviceIcon">📱</span> <span id="currentDeviceLabel">Phone</span> ⚙️</button>
     </div>
-    <button class="admin-toggle-btn" id="toggleAdminBtn" onclick="handleAdminAccess()">👑 後台</button>
+    <button class="admin-toggle-btn" id="toggleAdminBtn" onclick="handleAdminAccess()">👑 Admin</button>
   </div>
 
   <div class="container">
@@ -47,6 +47,7 @@
           <button class="week-nav-btn" onclick="changeWeek(1)">Next ➡️</button>
         </div>
         <div class="week-days-grid" id="weekDaysGrid"></div>
+        <div id="studyStats" style="text-align:center; font-size:13px; font-weight:bold; color:#0369a1; margin-top:8px;"></div>
       </div>
 
       <div id="courseBanner" style="display:none; background:#f5f3ff; border:2px solid #c4b5fd; border-radius:12px; padding:10px 12px; margin-bottom:12px;"></div>
@@ -107,7 +108,7 @@
 
         <div class="custom-input-container" id="sharedAnswerArea">
           <div class="custom-input-box focused" id="customInputBox" onclick="focusCustomInput(event)"></div>
-          <button class="btn-submit-answer" onclick="submitAnswer()">送出 ✔</button>
+          <button class="btn-submit-answer" onclick="submitAnswer()">Submit ✔</button>
         </div>
 
         <div class="keyboard-container" id="virtualKeyboard">
@@ -161,8 +162,8 @@
           </div>
           <div class="keyboard-row">
             <button class="key-btn" onclick="virtualKeyPress('ㄦ')">ㄦ</button>
-            <button class="key-btn tone" onclick="virtualKeyPress(' ')">␣ 空格</button>
-            <button class="key-btn action" onclick="virtualKeyBackspace()">⌫ 刪除</button>
+            <button class="key-btn tone" onclick="virtualKeyPress(' ')">␣ Space</button>
+            <button class="key-btn action" onclick="virtualKeyBackspace()">⌫ Delete</button>
           </div>
         </div>
         
@@ -185,7 +186,7 @@
       <div id="practiceMode2" style="display:none;">
         <h2 style="text-align:center; font-size:15px; color:#475569;">🧩 Match each word with its meaning!</h2>
         <div style="text-align:center; margin-bottom:10px;">
-          <button class="sound-btn" style="background:#f59e0b;" onclick="resetMatchGame()">🔄 重新開始配對</button>
+          <button class="sound-btn" style="background:#f59e0b;" onclick="resetMatchGame()">🔄 Restart Matching</button>
         </div>
         <div class="message" id="matchResultMessage"></div>
         <div class="match-game-container">
@@ -307,6 +308,6 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
-  <script src="app.js?v=20261215c"></script>
+  <script src="app.js?v=20261215e"></script>
 </body>
 </html>
